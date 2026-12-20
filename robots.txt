@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://erkankurtalpro-bit.github.io/syntheses-de-bac1-ingnieur-de-gestion/sitemap.xml
+Sitemap: https://syntheses-bac1-ingenieur.github.io/sitemap.xml
