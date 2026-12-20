@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Synthèses Bac 1 IG</title>
+<meta name="claude:search" content="Site de révision qui regroupe des synthèses de cours de première année d'ingénieur de gestion : comptabilité, mathématiques, microéconomie, statistique, droit civil, anglais et néerlandais. Onglets Accueil, Cours, Vidéos et Commentaires : on cherche une notion, on ouvre une synthèse ou une série de vidéos, on laisse un commentaire. Couleurs de la finance, bleu marine, vert et or, avec une courbe boursière animée derrière une pile de fiches.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0c0c0e);--soft:light-dark(#f5f5f6,#151518);--ink:light-dark(#0b0b0c,#ececee);--mute:light-dark(#5c5f66,#9a9ca3);
+  --line:light-dark(#e4e4e7,#26262b);--navy:#000000;--navy2:#000000;--green:#14a56f;--gink:light-dark(#0b7a50,#4fd39b);--gsoft:light-dark(#e7f6ef,#0f2a22);
+  --gold:#d4a72c;--red:light-dark(#b42318,#ff8a7a);--ease:cubic-bezier(.2,.7,.2,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.1;margin:0;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,38px);font-weight:700}
+h3{font-size:18px;font-weight:600;line-height:1.3;letter-spacing:-.005em}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:4px}
+.in{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(56px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.lbl{display:block;font-size:14px;font-weight:600;color:var(--gink);margin-bottom:12px}
+.lead{font-size:17px;color:var(--mute);max-width:60ch;margin-top:14px}
+.dot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--c)}
+
+/* Navigation par onglets */
+nav{position:sticky;top:0;z-index:30;background:#000000e6;backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);color:#fff;transition:box-shadow .3s}
+nav.sc{box-shadow:0 1px 0 #ffffff14,0 8px 24px -12px #00000080}
+nav .in{display:flex;align-items:center;gap:16px;height:64px;padding-inline:max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 16px/1 "Inter Tight",sans-serif;white-space:nowrap}
+.logo i{width:30px;height:30px;border-radius:8px;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font:700 13px/1 "Inter Tight",sans-serif;font-style:normal;transition:background .3s,color .3s}
+.logo:hover i{background:var(--gold);color:var(--navy2)}
+.tabs{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{position:relative;flex:none;text-decoration:none;font-weight:500;font-size:15px;color:#a9abb2;padding:0 13px;height:44px;display:inline-flex;align-items:center;gap:7px;transition:color .25s}
+.tabs a::after{content:"";position:absolute;left:13px;right:13px;bottom:6px;height:2px;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.tabs a:hover{color:#fff}
+.tabs a[aria-current=page]{color:#fff}
+.tabs a[aria-current=page]::after{transform:scaleX(1)}
+.tabs a small{font-size:12px;font-weight:600;background:#ffffff1a;border-radius:999px;padding:1px 7px;color:#dfe6f3}
+.tabs a small:empty{display:none}
+@media(max-width:640px){.logo span{display:none}nav .in{gap:6px}.tabs a{padding:0 9px;font-size:14px}.tabs a::after{left:9px;right:9px}}
+
+/* Vues */
+.view{display:none}
+.view.on{display:block;animation:vw .5s var(--ease) both}
+@keyframes vw{from{opacity:0;transform:translateY(8px)}}
+
+/* Héros et en-têtes de page */
+.hero,.phead{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero::before,.phead::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 80% at 80% 30%,#1f1f24 0,transparent 70%);pointer-events:none}
+.fade{height:clamp(90px,12vw,170px);background:linear-gradient(180deg,#000 0%,#2a2a2e 35%,color-mix(in srgb,var(--bg) 70%,#000) 70%,var(--bg) 100%)}
+.fade.s{height:clamp(60px,8vw,110px)}
+.fade.r{background:linear-gradient(0deg,#000 0%,#2a2a2e 35%,color-mix(in srgb,var(--bg) 70%,#000) 70%,var(--bg) 100%)}
+.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero .lbl,.phead .lbl{color:#5fd3a2}
+.hero h1{font-size:clamp(36px,5.2vw,54px);font-weight:700;letter-spacing:-.025em;line-height:1.05}
+.hero .lead,.phead .lead{color:#b4b6bd}
+.phead .in{position:relative}
+.phead h1{font-size:clamp(32px,4.4vw,46px);font-weight:700;letter-spacing:-.02em}
+.phead.band{padding-block:clamp(44px,6vw,72px) clamp(20px,3vw,32px)}
+.hero.band{padding-bottom:clamp(24px,3vw,40px)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;font:600 15.5px/1 Inter,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .25s var(--ease),filter .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn.p{background:var(--green);color:#fff}
+.btn.p:hover{filter:brightness(1.08)}
+.hero .btn.p{background:#fff;color:#000}
+.hero .btn.p:hover{background:#e9e9ec}
+.btn.s{border-color:#ffffff40;color:#fff;background:transparent}
+.btn.s:hover{border-color:#fff}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.btn .ar{transition:transform .3s var(--ease)}
+.btn:hover .ar{transform:translateX(4px)}
+.stats{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:12px 48px;margin-top:44px;padding-top:28px;border-top:1px solid #ffffff1f}
+.stats b{display:block;font:700 clamp(30px,3.6vw,40px)/1 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.stats span{display:block;margin-top:6px;font-size:14px;color:#9a9ca3}
+.stats div::after{content:"";display:block;width:24px;height:2px;background:var(--gold);margin-top:10px;transform:scaleX(0);transform-origin:left;animation:grow .8s var(--ease) 1.4s forwards}
+@keyframes grow{to{transform:scaleX(1)}}
+@media(max-width:420px){.stats{gap:12px 24px}}
+
+/* Courbe et éventail de fiches */
+.fan{position:relative;height:clamp(340px,38vw,470px)}
+.chart{position:absolute;inset:4% -4% 10% -4%;width:108%;height:86%;overflow:visible;pointer-events:none}
+.chart .g{stroke:#ffffff12;stroke-width:1}
+.chart .ln{fill:none;stroke:var(--green);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.2s var(--ease) .2s forwards}
+.chart .ar{fill:url(#fill);opacity:0;animation:fade 1.2s ease 1.4s forwards}
+.chart circle{fill:var(--gold);opacity:0;animation:fade .4s ease 2.2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+.fiche{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;left:50%;top:54%;width:var(--w);aspect-ratio:3/4;border-radius:12px;background:#fff;color:#0b0b0c;transform-origin:50% 115%;transform:translate(-50%,-50%) translate(var(--x),var(--y)) rotate(var(--r));box-shadow:0 1px 2px #0000002a,0 22px 40px -18px #000000d0;padding:12px 12px 10px;display:flex;flex-direction:column;gap:6px;transition:transform .55s var(--ease),box-shadow .4s;animation:deal .9s var(--ease) both;animation-delay:calc(.5s + var(--i)*.08s)}
+.fan{--w:clamp(150px,15vw,186px)}
+.fiche:hover,.fiche:focus-visible{z-index:10;transform:translate(-50%,-50%) translate(calc(var(--x)*1.1),calc(var(--y) - 34px)) rotate(calc(var(--r)*.35)) scale(1.08);box-shadow:0 2px 4px #0000002a,0 34px 60px -20px #000}
+.fiche:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.fiche small{font:600 11.5px/1 Inter,sans-serif;color:#5c5f66;display:flex;align-items:center;gap:6px}
+.fiche strong{font:600 15px/1.15 "Inter Tight",sans-serif}
+.fiche svg{width:100%;height:auto;margin-top:auto;overflow:visible}
+.fiche .foot{font:500 11px/1.2 Inter,sans-serif;color:#5c5f66;border-top:1px solid #ececef;padding-top:6px}
+@keyframes deal{from{opacity:0;transform:translate(-50%,-30%) rotate(0deg)}}
+/* Illustrations communes */
+.fiche svg text{font:600 8.5px Inter,sans-serif;fill:#0b0b0c}
+.fiche svg .m{fill:#8a8d94;font-weight:500}
+.fiche svg .k{stroke:#c9cbd1;stroke-width:1;fill:none}
+.fiche svg .c{stroke:var(--c);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fiche svg .f{fill:var(--c)}
+.fiche svg *{transition:transform .6s var(--ease),opacity .4s,stroke-dashoffset .9s var(--ease)}
+/* Comptabilité : le total s'équilibre */
+.fi-cg .tot,.fi-cg .sum{opacity:0}
+.fi-cg .row{transform:translateX(-6px);opacity:.55}
+.fiche:hover .fi-cg .row,.fiche:focus-visible .fi-cg .row{transform:none;opacity:1}
+.fiche:hover .fi-cg .tot,.fiche:hover .fi-cg .sum,.fiche:focus-visible .fi-cg .tot,.fiche:focus-visible .fi-cg .sum{opacity:1;transition-delay:.25s}
+/* Maths : un point parcourt la fonction jusqu'au maximum */
+.fi-m .pt{offset-path:path("M8 62 Q 60 -22 112 62");offset-distance:12%;offset-rotate:0deg;transition:offset-distance .9s var(--ease)}
+.fi-m .tg,.fi-m .lab{opacity:0}
+.fiche:hover .fi-m .pt,.fiche:focus-visible .fi-m .pt{offset-distance:50%}
+.fiche:hover .fi-m .tg,.fiche:hover .fi-m .lab,.fiche:focus-visible .fi-m .tg,.fiche:focus-visible .fi-m .lab{opacity:1;transition-delay:.6s}
+/* Micro : la demande se déplace, nouvel équilibre */
+.fi-mi .dd{opacity:.25}
+.fiche:hover .fi-mi .d,.fiche:focus-visible .fi-mi .d{transform:translateX(14px)}
+.fiche:hover .fi-mi .eq,.fiche:focus-visible .fi-mi .eq{transform:translate(7px,-4.5px)}
+/* Statistique : l'histogramme se construit */
+.fi-st .b{transform-box:fill-box;transform-origin:50% 100%}
+.fi-st .bell{stroke-dasharray:1;stroke-dashoffset:1}
+.fiche:hover .fi-st .b,.fiche:focus-visible .fi-st .b{animation:bars .7s var(--ease) both;animation-delay:calc(var(--j)*.06s)}
+.fiche:hover .fi-st .bell,.fiche:focus-visible .fi-st .bell{stroke-dashoffset:0;transition-delay:.3s}
+@keyframes bars{from{transform:scaleY(.1)}}
+/* Droit civil : la balance penche */
+.fi-d .beam{transform-box:view-box;transform-origin:60px 18px}
+.fiche:hover .fi-d .beam,.fiche:focus-visible .fi-d .beam{transform:rotate(-9deg)}
+.fiche:hover .fi-d .pl,.fiche:focus-visible .fi-d .pl{transform:translate(1px,7px)}
+.fiche:hover .fi-d .pr,.fiche:focus-visible .fi-d .pr{transform:translate(-1px,-7px)}
+/* Langues : la réponse apparaît */
+.fi-l .ans{transform-box:fill-box;transform-origin:100% 100%;transform:scale(.4);opacity:0}
+.fi-l .q{transform-box:fill-box;transform-origin:0 100%}
+.fiche:hover .fi-l .ans,.fiche:focus-visible .fi-l .ans{transform:none;opacity:1;transition-delay:.15s}
+.fiche:hover .fi-l .q,.fiche:focus-visible .fi-l .q{transform:translateY(-4px)}
+@media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr)}.fan{height:300px;order:-1;margin:-12px 0 4px;--w:128px}.fiche{padding:9px 9px 8px}.fiche strong{font-size:13px}.fiche .foot{display:none}}
+@media(max-width:420px){.fan{--w:112px}}
+
+/* Animations d'entrée */
+.up{animation:up .8s var(--ease) both;animation-delay:calc(var(--d,0)*.08s)}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--d,0)*.07s)}
+.js .rv.vis{opacity:1;transform:none}
+
+/* Avertissement */
+.note{display:flex;gap:12px;align-items:flex-start;max-width:1180px;margin:0 auto;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft);font-size:15px;color:var(--mute)}
+.note svg{flex:none;width:20px;height:20px;stroke:var(--gink);margin-top:2px}
+.note a{color:var(--gink);font-weight:600;text-underline-offset:3px}
+.nb{padding-block:28px 0}
+
+/* Matières */
+.subj{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin-top:36px}
+.subj button{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:12px;border:1px solid var(--line);background:var(--bg);overflow:hidden;transition:border-color .3s,transform .3s var(--ease),box-shadow .3s}
+.subj button::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--green);transform:scaleY(0);transition:transform .35s var(--ease)}
+.subj button:hover{border-color:color-mix(in srgb,var(--green) 45%,var(--line));transform:translateY(-3px);box-shadow:0 12px 24px -16px #0000004d}
+.subj button:hover::before{transform:scaleY(1)}
+.subj button:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.subj span.t{flex:1;display:grid;gap:2px}
+.subj h3{font-size:17px}
+.subj small{color:var(--mute);font-size:14px}
+.subj .ar{color:var(--mute);transition:transform .3s var(--ease),color .3s}
+.subj button:hover .ar{transform:translateX(4px);color:var(--gink)}
+
+/* Méthode */
+.meth{background:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-top:44px;border-top:1px solid var(--line)}
+.step{position:relative;padding:26px 24px 8px 0}
+.step::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:100%;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform 1s var(--ease);transition-delay:calc(var(--d,0)*.15s + .2s)}
+.step.vis::before{transform:scaleX(1)}
+.step b{display:block;font:600 14px/1 "Inter Tight",sans-serif;color:var(--gink);margin-bottom:14px}
+.step p{color:var(--mute);font-size:15px;margin-top:8px}
+
+/* Contact */
+.contact .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.ig{display:flex;align-items:center;gap:16px;padding:22px;border-radius:14px;border:1px solid var(--line);text-decoration:none;transition:border-color .3s,transform .3s var(--ease),box-shadow .3s}
+.ig:hover{transform:translateY(-3px);border-color:var(--green);box-shadow:0 14px 28px -18px #00000059}
+.ig i{width:48px;height:48px;border-radius:12px;flex:none;background:var(--navy);display:grid;place-items:center}
+.ig i svg{width:24px;height:24px;stroke:#fff}
+.ig .t{flex:1}
+.ig b{display:block;font:600 18px/1.2 "Inter Tight",sans-serif}
+.ig small{color:var(--mute);font-size:14px}
+.ig .ar{color:var(--mute);transition:transform .3s var(--ease),color .3s}
+.ig:hover .ar{transform:translateX(5px);color:var(--gink)}
+@media(max-width:760px){.contact .in{grid-template-columns:minmax(0,1fr)}}
+
+/* Catalogue des cours */
+.tools{display:grid;gap:14px;margin-bottom:18px}
+.search{position:relative;display:block}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--mute);transition:stroke .25s}
+.search input{width:100%;font:inherit;font-size:16px;min-height:52px;padding:0 16px 0 46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);transition:border-color .25s,box-shadow .25s}
+.search input:focus,.cform textarea:focus,.cform select:focus{outline:0;border-color:var(--green);box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 18%,transparent)}
+.search:focus-within svg{stroke:var(--green)}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{font:500 14px/1 Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--mute);display:inline-flex;align-items:center;gap:8px;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.filters button:hover{color:var(--ink);border-color:var(--mute)}
+.filters button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.count{font-size:14px;color:var(--mute);margin-bottom:14px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.card{position:relative;display:flex;flex-direction:column;gap:8px;text-decoration:none;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px;transition:border-color .3s,transform .3s var(--ease),box-shadow .3s;animation:pop .5s var(--ease) both;animation-delay:calc(var(--d,0)*.04s)}
+.card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--green) 45%,var(--line));box-shadow:0 14px 28px -18px #00000059}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.985)}}
+.card .meta{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--mute)}
+.card p{color:var(--mute);font-size:15px}
+.card .go{margin-top:auto;padding-top:8px;font-weight:600;font-size:15px;color:var(--gink);display:inline-flex;align-items:center;gap:6px}
+.card .go i{font-style:normal;transition:transform .3s var(--ease)}
+.card:hover .go i{transform:translateX(5px)}
+.empty{display:none;color:var(--mute);padding:24px 0}
+
+/* Vidéos */
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.vid{display:flex;flex-direction:column;text-decoration:none;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg);transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
+.vid:hover{transform:translateY(-4px);box-shadow:0 18px 36px -20px #00000066;border-color:color-mix(in srgb,var(--green) 45%,var(--line))}
+.vid .scr{position:relative;aspect-ratio:16/9;background:var(--navy);display:grid;place-items:center;color:#fff;overflow:hidden}
+.vid .scr::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 90% at 80% 10%,color-mix(in srgb,var(--c) 50%,transparent),transparent 70%);transition:transform .6s var(--ease)}
+.vid:hover .scr::before{transform:scale(1.15)}
+.vid .play{position:relative;width:60px;height:60px;border-radius:50%;border:1px solid #ffffff59;display:grid;place-items:center;transition:transform .4s var(--ease),background .3s,border-color .3s}
+.vid .play svg{width:20px;height:20px;margin-left:3px}
+.vid:hover .play{transform:scale(1.1);background:var(--green);border-color:var(--green)}
+.vid .scr em{position:absolute;left:18px;bottom:14px;font:700 24px/1 "Inter Tight",sans-serif;font-style:normal}
+.vid .scr .du{position:absolute;right:16px;bottom:16px;font-size:13px;color:#c9d3e8}
+.vid .tx{padding:18px 20px 20px;display:grid;gap:6px}
+.vid .tx h3{display:flex;align-items:center;gap:8px}
+.vid .tx p{color:var(--mute);font-size:15px}
+.vid .tx .go{font-weight:600;font-size:15px;color:var(--gink);margin-top:4px}
+
+/* Commentaires */
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.cgrid.one{grid-template-columns:minmax(0,1fr);max-width:820px}
+.cform{display:grid;gap:14px;padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.cform label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--mute)}
+.cform select,.cform textarea{font:inherit;font-size:16px;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:10px 12px;transition:border-color .25s,box-shadow .25s}
+.cform select{min-height:48px}
+.cform textarea{min-height:130px;resize:vertical}
+.cform .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.cform .row small{color:var(--mute);font-size:13px}
+.cform fieldset{border:0;padding:0;margin:0;display:grid;gap:14px;min-width:0}
+.msg{font-size:15px;color:var(--mute);padding:14px 16px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.msg:empty{display:none}
+.msg.ok{color:var(--gink);border-color:color-mix(in srgb,var(--green) 40%,var(--line));background:var(--gsoft)}
+.msg.err{color:var(--red)}
+.chead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px}
+.chead h2{font-size:22px}
+.chead span{color:var(--mute);font-size:14px}
+.clist{display:grid;gap:10px}
+.com{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--bg);animation:pop .45s var(--ease) both}
+.com header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.com .av{width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:600 13px/1 "Inter Tight",sans-serif;flex:none}
+.com b{font-weight:600}
+.com time{color:var(--mute);font-size:13px}
+.com .tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.com p{white-space:pre-wrap;overflow-wrap:anywhere}
+.com .del{margin-left:auto;font:500 13px/1 Inter,sans-serif;background:none;border:0;color:var(--mute);cursor:pointer;min-height:36px;padding:0 6px;border-radius:6px;transition:color .2s}
+.com .del:hover,.com .del.sure{color:var(--red)}
+.cempty{color:var(--mute);padding:28px 20px;border:1px dashed var(--line);border-radius:12px;text-align:center}
+
+footer{background:#000;color:#9a9ca3;font-size:14px}
+footer strong{color:#fff}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
+footer.band{padding-block:28px}
+footer a{color:#9a9ca3;text-decoration:none;transition:color .25s}
+footer a:hover{color:#fff}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
+  .step::before,.stats div::after{transform:scaleX(1)}
+  .chart .ln{stroke-dashoffset:0}.chart .ar,.chart circle{opacity:1}
+  .fi-st .bell{stroke-dashoffset:0}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<nav id="nav" aria-label="Navigation principale"><div class="in">
+  <a class="logo" href="#accueil"><i>IG</i><span>Synthèses Bac 1</span></a>
+  <div class="tabs" id="tabs">
+    <a href="#accueil">Accueil</a><a href="#cours">Cours <small id="n-cours"></small></a><a href="#videos">Vidéos <small id="n-vid"></small></a><a href="#commentaires">Commentaires <small id="n-com"></small></a>
+  </div>
+</div></nav>
+
+<!-- ===== Accueil ===== -->
+<main class="view" id="v-accueil">
+  <header class="hero band"><div class="in">
+    <div>
+      <span class="lbl up" style="--d:0">Bachelier ingénieur de gestion · 2026–2027</span>
+      <h1 class="up" style="--d:1">Toutes les synthèses de Bac&nbsp;1, réunies en un seul endroit</h1>
+      <p class="lead up" style="--d:2">Théorie illustrée d’exemples, cas particuliers, pièges d’examen, exercices corrigés, quiz et vidéos de révision, matière par matière.</p>
+      <div class="cta up" style="--d:3">
+        <a class="btn p" href="#cours">Voir les cours <span class="ar">→</span></a>
+        <a class="btn s" href="#videos">Vidéos de révision</a>
+      </div>
+      <div class="stats up" style="--d:4" id="stats"></div>
+    </div>
+    <div class="fan" id="fan" role="group" aria-label="Les synthèses par matière">
+      <svg class="chart" viewBox="0 0 400 300" preserveAspectRatio="none">
+        <defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14a56f" stop-opacity=".28"/><stop offset="1" stop-color="#14a56f" stop-opacity="0"/></linearGradient></defs>
+        <path class="g" d="M0 60H400M0 130H400M0 200H400M0 270H400"/>
+        <path class="ar" d="M0 250 L40 238 L80 244 L120 214 L160 222 L200 176 L240 186 L280 132 L320 142 L360 88 L400 52 L400 300 L0 300Z"/>
+        <path class="ln" pathLength="1" d="M0 250 L40 238 L80 244 L120 214 L160 222 L200 176 L240 186 L280 132 L320 142 L360 88 L400 52"/>
+        <circle cx="400" cy="52" r="5"/>
+      </svg>
+    </div>
+  </div></header>
+  <div class="fade"></div>
+
+  <div class="band nb"><p class="note rv" role="note"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg><span>Ces synthèses peuvent contenir des erreurs : vérifie toujours avec ton cours. Une erreur repérée ? Signale-la dans l’onglet <a href="#commentaires">Commentaires</a> ou sur Instagram : <a href="https://www.instagram.com/krtl.erkan/" target="_blank" rel="noopener">@krtl.erkan</a>.</span></p></div>
+
+  <section class="band"><div class="in">
+    <div class="rv"><span class="lbl">Matières</span><h2>Choisis ta matière</h2><p class="lead">Un clic ouvre l’onglet Cours, filtré sur la matière.</p></div>
+    <div class="subj" id="subj"></div>
+  </div></section>
+
+  <section class="band meth"><div class="in">
+    <div class="rv"><span class="lbl">Méthode</span><h2>Comment les synthèses sont construites</h2><p class="lead">Chaque synthèse part uniquement des supports officiels du cours, sans recherche en ligne.</p></div>
+    <div class="steps">
+      <div class="step rv" style="--d:0"><b>Étape 1</b><h3>Les supports du cours</h3><p>Syllabus, slides et correctifs fournis par les professeurs, rien d’autre.</p></div>
+      <div class="step rv" style="--d:1"><b>Étape 2</b><h3>La théorie expliquée</h3><p>Chaque notion reprise avec des exemples concrets, les cas particuliers et les pièges d’examen.</p></div>
+      <div class="step rv" style="--d:2"><b>Étape 3</b><h3>L’entraînement</h3><p>Exercices corrigés pas à pas, QCM, calculateurs et examens blancs selon la matière.</p></div>
+      <div class="step rv" style="--d:3"><b>Étape 4</b><h3>Les erreurs signalées</h3><p>Les erreurs repérées dans les supports sont indiquées, et corrigées dès qu’on me les signale.</p></div>
+    </div>
+  </div></section>
+
+  <section class="band contact"><div class="in">
+    <div class="rv"><span class="lbl">Contact</span><h2>Une erreur, une matière manquante ?</h2>
+      <p class="lead">Le site est mis à jour à chaque nouvelle synthèse. Conserve ce lien et signale toute erreur : chaque correction profite à l’ensemble de la promotion.</p></div>
+    <a class="ig rv" style="--d:2" href="https://www.instagram.com/krtl.erkan/" target="_blank" rel="noopener">
+      <i><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></i>
+      <span class="t"><b>@krtl.erkan</b><small>Instagram · message privé</small></span><span class="ar">→</span>
+    </a>
+  </div></section>
+</main>
+
+<!-- ===== Cours ===== -->
+<section class="view" id="v-cours">
+  <header class="phead band"><div class="in">
+    <span class="lbl up">Cours</span>
+    <h1 class="up" style="--d:1">Synthèses et outils de révision</h1>
+    <p class="lead up" style="--d:2">Cherche une notion précise : la recherche porte sur les titres, les descriptions et les mots-clés de chaque synthèse.</p>
+  </div></header>
+  <div class="fade s"></div>
+  <div class="band"><div class="in">
+    <div class="tools">
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="q" type="search" placeholder="Bilan, élasticité, usufruit, déterminant…" autocomplete="off" aria-label="Rechercher une notion"></label>
+      <div class="filters" id="filters" role="group" aria-label="Filtrer par matière"></div>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="list" id="list"></div>
+    <p class="empty" id="empty">Aucune synthèse ne correspond à ta recherche.</p>
+  </div></div>
+</section>
+
+<!-- ===== Vidéos ===== -->
+<section class="view" id="v-videos">
+  <header class="phead band"><div class="in">
+    <span class="lbl up">Vidéos</span>
+    <h1 class="up" style="--d:1">Réviser en vidéo</h1>
+    <p class="lead up" style="--d:2">Des capsules courtes, une par notion, avec voix off, sous-titres, exemples du cours, pièges et quiz.</p>
+  </div></header>
+  <div class="fade s"></div>
+  <div class="band"><div class="in"><div class="vids" id="vids"></div></div></div>
+</section>
+
+<!-- ===== Commentaires ===== -->
+<section class="view" id="v-commentaires">
+  <header class="phead band"><div class="in">
+    <span class="lbl up">Commentaires</span>
+    <h1 class="up" style="--d:1">Avis, questions et erreurs repérées</h1>
+    <p class="lead up" style="--d:2">Signale une erreur, pose une question sur une synthèse ou propose une matière à ajouter.</p>
+  </div></header>
+  <div class="fade s"></div>
+  <div class="band"><div class="in cgrid" id="cgrid">
+    <form class="cform" id="cform" novalidate>
+      <h2 style="font-size:22px">Laisser un commentaire</h2>
+      <p class="msg" id="cstate">Chargement des commentaires…</p>
+      <fieldset id="cfields" disabled>
+        <label>Matière concernée<select id="c-sub"></select></label>
+        <label>Ton commentaire<textarea id="c-text" maxlength="1000" placeholder="Exemple : dans la synthèse de micro, chapitre 3, le signe de l’élasticité…"></textarea></label>
+        <div class="row"><small id="c-len">0 / 1000</small><button class="btn p" type="submit" id="c-send">Publier le commentaire</button></div>
+      </fieldset>
+      <p class="msg" id="cmsg" aria-live="polite"></p>
+    </form>
+    <div>
+      <div class="chead"><h2>Commentaires récents</h2><span id="c-count"></span></div>
+      <div class="clist" id="clist"></div>
+    </div>
+  </div></div>
+</section>
+
+<div class="fade r"></div>
+<footer class="band"><div class="in">
+  <p>Projet conçu et tenu à jour par <strong>Erkan</strong> · Dernière mise à jour : 19 décembre 2026</p>
+  <a href="#accueil">Retour à l’accueil ↑</a>
+</div></footer>
+
+<script>
+/* Réglages des commentaires sur le site en ligne (GitHub Pages). Vide = désactivé. */
+window.GISCUS={repo:"",repoId:"",category:"General",categoryId:""};
+</script>
+<script>
+{
+const HUB="https://claude.ai/artifact/SQNDuv4oLYbhoWkQHpQhVA";
+const S={
+ "Comptabilité générale":"#2f6fd6","Mathématiques 1":"#0e7c86","Microéconomie":"#d6562f",
+ "Statistique":"#2f8f6a","Droit civil":"#6b3fa0","Anglais":"#b3245e","Néerlandais":"#c48a00"};
+const D=[
+ {m:"Comptabilité générale",t:"Synthèse CG1 interactive",k:"Chapitres 1 à 7",d:"Principes de la comptabilité belge, PCMN, écritures au journal, TVA, stocks, salaires, immobilisés et fin d’exercice. Calculateurs inclus.",tags:"compta cg1 bilan journal pcmn écriture actif passif tva",u:"https://claude.ai/artifact/Dw3yRnTYZkJX6GMmyRUebU"},
+ {m:"Mathématiques 1",t:"Synthèse de Mathématiques 1",k:"Chapitres 1 à 4 · 109 fiches d’exercices corrigés",d:"Théorie complète avec exemples et cas particuliers, pièges d’examen, exercices du cours, des TP, du syllabus de remédiation et de l’interro corrigés, QCM, calculateurs et formulaires.",tags:"math maths mathématiques synthèse logarithme exponentielle pourcentage système gauss jordan matrice déterminant sarrus cofacteur inverse adjointe cramer fonction domaine variation élasticité dérivée tangente approximation extremum dérivée partielle",u:"https://claude.ai/artifact/AftqTkAkwJ3SSiRnyBvKTc"},
+ {m:"Mathématiques 1",t:"Math 1 · Syllabus d’exercices progressif",k:"Chapitres 1 à 4 · 242 exercices",d:"36 étapes pour apprendre pas à pas : pourcentages, logarithmes et ln (13 étapes), systèmes, matrices, fonctions et dérivées. Solutions détaillées masquées, suivi de progression, version imprimable.",tags:"math maths mathématiques exercices logarithme exponentielle équation système gauss jordan matrice déterminant inverse cramer fonction domaine variation élasticité dérivée tangente extremum dérivée partielle",u:"https://claude.ai/artifact/JUNnpUr7eg2ecxnJmmVxrB"},
+ {m:"Microéconomie",t:"Synthèse de microéconomie",k:"Chapitres 1 à 7",d:"Introduction à la microéconomie : offre, demande, marchés, choix du consommateur. Graphiques manipulables et QCM.",tags:"micro marché offre demande élasticité équilibre surplus qcm tp budget indifférence tms giffen consommateur",u:"https://claude.ai/artifact/WSEtHhG2S7PvAgAs2GRZiC"},
+ {m:"Statistique",t:"Statistique descriptive",k:"Chapitres 1 à 8",d:"Séries statistiques, tableaux, tendance centrale, dispersion, régression et corrélation. 4 calculateurs pas à pas.",tags:"stat statistique moyenne médiane mode variance écart-type quartile fréquence régression corrélation",u:"https://claude.ai/artifact/9X21BYM2qABP59d4AB7NQb"},
+ {m:"Néerlandais",t:"Nederlands Thema 1",k:"Nederlands op de werkvloer",d:"Vocabulaire et structures du premier thème du cours.",tags:"néerlandais nederlands nl vocabulaire thema werkvloer",u:"https://claude.ai/artifact/BB34r7hopSgPKYA7dpD7cW"},
+ {m:"Anglais",t:"Synthèse d’anglais B2",k:"Units 1 à 28 et livres",d:"Les 28 unités de Destination B2 (grammaire et vocabulaire), Reviews et Progress Tests corrigés, fiches du cours, The Firm, tableau des temps et conjugaison, test en ligne et vidéos.",tags:"anglais english test en ligne conjugaison verbes irréguliers present perfect past simple future will going to conditionals modals passive reported speech relative clauses wish inversion phrasal verbs destination b2 the firm grisham",u:"https://claude.ai/artifact/9h1kvxcqqxBaHqtBVYCfVZ"},
+ {m:"Anglais",t:"Anglais · Test en ligne",k:"Format du test du 8/12 · 97 questions",d:"47 questions de grammaire et 50 de vocabulaire, corrigées automatiquement avec explications. Dans la synthèse d’anglais, onglet Temps puis Test en ligne.",tags:"anglais english test en ligne questionnaire quiz qcm grammaire vocabulaire word formation phrasal verbs temps conjuguer",u:"https://claude.ai/artifact/9h1kvxcqqxBaHqtBVYCfVZ#temps"},
+ {m:"Anglais",t:"Anglais · Les prépositions",k:"Units 3 à 6 · test du 8/12",d:"15 tableaux par préposition, méthode en 3 questions, temps et lieu, verbes et adjectifs avec leur préposition, pièges d’examen, 34 exercices, QCM corrigé et formulaire.",tags:"anglais english prépositions prepositions at on in for since during proud of interested in good at keen on result in result from of off about with from",u:"https://claude.ai/artifact/1nHQ8xdSrbwW134G3E79o5"},
+ {m:"Droit civil",t:"Synthèse de droit civil",k:"Parties 1 à 7",d:"Introduction au droit, preuve, sûretés, biens, propriété, droits réels d’usage, obligations et contrats. Erreurs du syllabus signalées, calculateurs, QCM et exercices corrigés.",tags:"droit civil introduction sources tribunaux preuve facture sûretés hypothèque gage cautionnement privilège biens patrimoine possession copropriété propriété prescription accession usufruit servitude emphytéose superficie obligations contrat nullité vice consentement dol vente prêt dépôt mandat leasing",u:"https://claude.ai/artifact/RozWk5CUKRGDSjT26GiFP4"},
+ {m:"Droit civil",t:"Droit civil · Synthèse et examens blancs",k:"Parties 1 à 7 · 3 examens blancs",d:"Schémas, exemples concrets, cas particuliers et pièges. 54 exercices corrigés, 9 calculateurs, un examen blanc QCM de 15 questions par partie et 3 examens blancs généraux de 30 questions chronométrés, notés sur 20.",tags:"droit civil examen blanc qcm schéma sûretés hypothèque gage cautionnement biens possession propriété prescription trésor accession usufruit servitude emphytéose superficie obligations contrat nullité dol lésion vente échange prêt dépôt mandat leasing",u:"https://claude.ai/artifact/5oJFcGTMXPPgUTi72WrxKk"}
+];
+const VIDS=[
+ {m:"Microéconomie",n:24,dur:"3 à 4 min",d:"Une vidéo par grande notion des chapitres 1 à 7 : offre, demande, élasticités, taxes, coûts, marchés, théorie des jeux, choix du consommateur. Voix off, sous-titres, graphiques animés et quiz.",u:HUB+"#videos-micro"},
+ {m:"Droit civil",n:40,dur:"1 à 2 min",d:"34 capsules, une par thème du cours, avec la page du syllabus à réviser, et 6 bonus : schémas, pyramide des normes, pyramide judiciaire, astuces mnémotechniques.",u:"https://claude.ai/artifact/DzkoLNNgPWT3jEewowozzp"},
+ {m:"Anglais",n:3,dur:"3 à 5 min",d:"Les temps du passé, le futur avec will, shall et be going to, et le vocabulaire des Units 4 et 6, pour le test du 8/12. Dans la synthèse d’anglais, onglet Vidéos.",u:"https://claude.ai/artifact/9h1kvxcqqxBaHqtBVYCfVZ#videos"}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const $=id=>document.getElementById(id);
+const names=Object.keys(S);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const nVid=VIDS.reduce((a,x)=>a+x.n,0);
+$('n-cours').textContent=D.length;$('n-vid').textContent=nVid;
+
+/* Chiffres clés avec compteur */
+const ST=[[names.length,"matières"],[D.length,"synthèses et outils"],[nVid,"vidéos de révision"]];
+$('stats').innerHTML=ST.map(([n,l])=>`<div><b data-n="${n}">${n}</b><span>${l}</span></div>`).join('');
+if(!calm)$('stats').querySelectorAll('b').forEach(b=>{const n=+b.dataset.n,t0=performance.now()+400;b.textContent="0";
+ const step=t=>{const p=Math.min(1,Math.max(0,(t-t0)/1200));b.textContent=Math.round(n*(1-(1-p)**3));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+
+/* Éventail de fiches : une illustration et une animation par matière */
+const ART={
+ "Comptabilité générale":{cls:"fi-cg",foot:"Débit = Crédit",svg:`<text x="24" y="9">Débit</text><text x="78" y="9">Crédit</text><path class="k" d="M6 13H114M60 13V68"/>
+  <g class="row"><text class="m" x="10" y="25">Stock</text><text x="38" y="25">1 200</text><text class="m" x="66" y="25">Capital</text><text x="94" y="25">1 550</text>
+  <text class="m" x="10" y="37">Banque</text><text x="44" y="37">350</text></g>
+  <path class="c tot" d="M10 47H54M66 47H110"/><text class="sum" x="34" y="59">1 550</text><text class="sum" x="90" y="59">1 550</text>`},
+ "Mathématiques 1":{cls:"fi-m",foot:"Dérivée et extremum",svg:`<path class="k" d="M6 64H114M10 68V4"/><path class="c" d="M8 62 Q 60 -22 112 62"/>
+  <path class="tg" d="M36 20H84" stroke="#0b0b0c" stroke-width="1" stroke-dasharray="3 2"/><text class="lab m" x="66" y="14">f′(x) = 0</text>
+  <circle class="pt f" r="3.5"/>`},
+ "Microéconomie":{cls:"fi-mi",foot:"Offre, demande, équilibre",svg:`<path class="k" d="M10 4V66H114"/><text class="m" x="2" y="10">P</text><text class="m" x="108" y="74">Q</text>
+  <path class="c" d="M20 62L100 10" style="stroke:#0b0b0c"/><text x="102" y="10">O</text>
+  <path class="c dd" d="M20 10L100 62"/><g class="d"><path class="c" d="M20 10L100 62"/><text x="102" y="64">D</text></g>
+  <circle class="eq f" cx="60" cy="36" r="3.5"/>`},
+ "Statistique":{cls:"fi-st",foot:"Distribution et moyenne",svg:`<path class="k" d="M6 66H114"/>`+[10,22,38,52,40,24,12].map((h,j)=>`<rect class="b f" style="--j:${j};opacity:.85" x="${12+j*14}" y="${66-h}" width="11" height="${h}" rx="1.5"/>`).join('')+
+  `<path class="bell" pathLength="1" d="M8 62 C 34 60, 44 6, 60 6 S 86 60, 112 62" stroke="#0b0b0c" stroke-width="1.5" fill="none"/>`},
+ "Droit civil":{cls:"fi-d",foot:"Obligations et contrats",svg:`<path d="M60 18V64M44 66H76" stroke="#0b0b0c" stroke-width="2" stroke-linecap="round"/>
+  <g class="beam"><path d="M24 18H96" stroke="#0b0b0c" stroke-width="2" stroke-linecap="round"/><circle cx="60" cy="18" r="3" fill="#0b0b0c"/></g>
+  <g class="pl"><path class="k" d="M24 18L14 42M24 18L34 42"/><path class="f" d="M10 42H38Q24 54 10 42Z"/></g>
+  <g class="pr"><path class="k" d="M96 18L86 42M96 18L106 42"/><path class="f" d="M82 42H110Q96 54 82 42Z"/></g>
+  <text x="54" y="10" style="font-size:10px">§</text>`},
+ "Anglais":{cls:"fi-l",foot:"Destination B2",svg:`<g class="q"><rect x="4" y="6" width="74" height="22" rx="8" fill="#f0f0f2"/><text x="11" y="20">Have you ever…?</text></g>
+  <g class="ans"><rect x="40" y="36" width="76" height="22" rx="8" class="f"/><text x="48" y="50" style="fill:#fff">Yes, I have!</text></g>
+  <text class="m" x="4" y="72">present perfect</text>`},
+ "Néerlandais":{cls:"fi-l",foot:"Op de werkvloer",svg:`<g class="q"><rect x="4" y="6" width="72" height="22" rx="8" fill="#f0f0f2"/><text x="11" y="20">Hoe gaat het?</text></g>
+  <g class="ans"><rect x="36" y="36" width="80" height="22" rx="8" class="f"/><text x="43" y="50" style="fill:#fff">Goed, dank je!</text></g>
+  <text class="m" x="4" y="72">Thema 1</text>`}
+};
+const FAN=["Néerlandais","Anglais","Droit civil","Statistique","Microéconomie","Comptabilité générale","Mathématiques 1"];
+$('fan').insertAdjacentHTML('beforeend',FAN.map((m,i)=>{const o=i-3,a=ART[m];
+ return `<button type="button" class="fiche" data-m="${esc(m)}" aria-label="Voir les cours de ${esc(m)}" style="--i:${i};--c:${S[m]};--r:${o*8}deg;--x:calc(var(--w) * ${(o*0.24).toFixed(2)});--y:${Math.abs(o)*9}px"><small><span class="dot" style="--c:${S[m]}"></span>Synthèse</small><strong>${esc(m)}</strong><svg class="${a.cls}" viewBox="0 0 120 76" aria-hidden="true">${a.svg}</svg><span class="foot">${esc(a.foot)}</span></button>`}).join(''));
+$('fan').addEventListener('click',e=>{const b=e.target.closest('.fiche');if(!b)return;pick(b.dataset.m);location.hash="cours"});
+
+/* Matières */
+$('subj').innerHTML=names.map((m,i)=>{const n=D.filter(x=>x.m===m).length,v=VIDS.find(x=>x.m===m);
+ return `<button type="button" class="rv" data-m="${esc(m)}" style="--c:${S[m]};--d:${i}"><span class="dot"></span><span class="t"><h3>${esc(m)}</h3><small>${n} synthèse${n>1?"s":""}${v?" · "+v.n+" vidéos":""}</small></span><span class="ar">→</span></button>`}).join('');
+
+/* Vidéos */
+$('vids').innerHTML=VIDS.map((x,i)=>`<a class="vid rv" style="--c:${S[x.m]};--d:${i}" href="${x.u}" target="_blank" rel="noopener"><span class="scr"><span class="play"><svg viewBox="0 0 20 20"><path d="M5 3l12 7-12 7z" fill="#fff"/></svg></span><em>${x.n} vidéos</em><span class="du">${esc(x.dur)} chacune</span></span><span class="tx"><h3><span class="dot"></span>${esc(x.m)}</h3><p>${esc(x.d)}</p><span class="go">Regarder la série →</span></span></a>`).join('');
+
+/* Cours */
+let cur="Tout",q="";
+const drawFilters=()=>{$('filters').innerHTML=[["Tout",""],...names.map(m=>[m,S[m]])].map(([n,c])=>`<button type="button" data-m="${esc(n)}" aria-pressed="${n===cur}">${c?`<span class="dot" style="--c:${c}"></span>`:""}${esc(n)}</button>`).join('')};
+const render=()=>{
+ const s=norm(q.trim());
+ const r=D.filter(x=>(cur==="Tout"||x.m===cur)&&(!s||norm(x.t+" "+x.m+" "+x.d+" "+x.tags).includes(s)));
+ $('list').innerHTML=r.map((x,i)=>`<a class="card" style="--c:${S[x.m]};--d:${i}" href="${x.u}" target="_blank" rel="noopener"><span class="meta"><span class="dot"></span>${esc(x.m)} · ${esc(x.k)}</span><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><span class="go">Ouvrir la synthèse <i>→</i></span></a>`).join('');
+ $('empty').style.display=r.length?"none":"block";
+ $('count').textContent=r.length+" synthèse"+(r.length>1?"s":"")+(cur==="Tout"&&!s?" · "+names.length+" matières":"");
+};
+const pick=m=>{cur=m;drawFilters();render()};
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.m)});
+$('subj').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick(b.dataset.m);location.hash="cours"});
+let tq;$('q').addEventListener('input',e=>{q=e.target.value;clearTimeout(tq);tq=setTimeout(render,120)});
+addEventListener("claude:export",e=>e.detail.setRows("#list",D.map(x=>({"Matière":x.m,"Titre":x.t,"Contenu":x.k,"Description":x.d,"Lien":x.u}))));
+drawFilters();render();
+
+/* Apparition au défilement */
+const io='IntersectionObserver' in window&&!calm?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"}):null;
+const watch=()=>document.querySelectorAll('.rv:not(.vis)').forEach(el=>io?io.observe(el):el.classList.add('vis'));
+addEventListener("beforeprint",()=>document.querySelectorAll('.rv').forEach(el=>el.classList.add('vis')));
+
+/* Onglets */
+const VIEWS=["accueil","cours","videos","commentaires"];
+const route=()=>{
+ const h=location.hash.slice(1),v=VIEWS.includes(h)?h:"accueil";
+ VIEWS.forEach(n=>$('v-'+n).classList.toggle('on',n===v));
+ $('tabs').querySelectorAll('a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ scrollTo({top:0,behavior:"instant"});
+ watch();
+};
+addEventListener('hashchange',route);route();
+
+/* Ombre de la barre */
+const nav=$('nav');const onScroll=()=>nav.classList.toggle('sc',scrollY>8);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* ===== Commentaires ===== */
+$('c-sub').innerHTML=["Général",...names].map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
+const txt=$('c-text'),len=$('c-len'),state=$('cstate'),msg=$('cmsg'),fields=$('cfields'),clist=$('clist');
+const setLen=()=>{len.textContent=txt.value.length+" / 1000"};txt.addEventListener('input',setLen);setLen();
+const say=(el,t,k)=>{el.textContent=t;el.className="msg"+(k?" "+k:"")};
+const fmt=ms=>{const d=new Date(ms);return d.toLocaleDateString('fr-BE',{day:'numeric',month:'long',year:'numeric'})+" à "+d.toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'})};
+const C={db:null,user:null,me:null,admin:false,items:[],names:{}};
+const drawComments=async()=>{
+ const it=C.items;
+ $('n-com').textContent=it.length||"";
+ $('c-count').textContent=it.length?it.length+" commentaire"+(it.length>1?"s":""):"";
+ if(!it.length){clist.innerHTML=`<p class="cempty">Aucun commentaire pour l’instant.</p>`;return}
+ if(C.user){const ids=[...new Set(it.map(x=>x.author).filter(Boolean))];try{const ps=await C.user.profiles(ids);ids.forEach(id=>{C.names[id]=(ps&&ps[id]&&ps[id].name)||""})}catch(e){}}
+ clist.innerHTML=it.map(x=>{const n=C.names[x.author]||"Un étudiant",mine=C.me&&x.author===C.me;
+  return `<article class="com" data-id="${esc(x.id)}"><header><span class="av">${esc(n.trim().charAt(0).toUpperCase()||"?")}</span><b>${esc(n)}</b><time>${esc(typeof x.at==="number"?fmt(x.at):"")}</time>${S[x.sub]?`<span class="tag"><span class="dot" style="--c:${S[x.sub]}"></span>${esc(x.sub)}</span>`:""}${mine||C.admin?`<button type="button" class="del">Supprimer</button>`:""}</header><p>${esc(x.text||"")}</p></article>`}).join('');
+};
+const readOnly=t=>{fields.disabled=true;say(state,t)};
+(async()=>{
+ const tm=setTimeout(()=>say(state,"Les commentaires ne répondent pas pour le moment. Réessaie plus tard."),10000);
+ if(!window.claude||!window.claude.use){clearTimeout(tm);
+  /* Site en ligne hors claude.ai : commentaires Giscus (discussions GitHub) */
+  const G=window.GISCUS||{};
+  if(G.repo&&G.repoId&&G.categoryId){
+   $('cform').hidden=true;$('cgrid').classList.add('one');
+   const sc=document.createElement('script');sc.src="https://giscus.app/client.js";sc.async=true;sc.crossOrigin="anonymous";
+   Object.entries({repo:G.repo,"repo-id":G.repoId,category:G.category||"General","category-id":G.categoryId,mapping:"specific",term:"Commentaires du site","reactions-enabled":"1","emit-metadata":"0","input-position":"top",theme:"preferred_color_scheme",lang:"fr",loading:"lazy"}).forEach(([k,v])=>sc.setAttribute("data-"+k,v));
+   clist.innerHTML="";clist.appendChild(sc);$('c-count').textContent="";return}
+  readOnly("Les commentaires ne sont pas encore activés sur cette version du site. Pour un avis : Instagram @krtl.erkan.");clist.innerHTML="";return}
+ const [db,user]=await Promise.all([window.claude.use("db"),window.claude.use("user")]);
+ C.db=db;C.user=user;
+ if(!db){clearTimeout(tm);readOnly("Connecte-toi à claude.ai pour lire les commentaires. Pour un avis sans compte : Instagram @krtl.erkan.");clist.innerHTML="";return}
+ if(user){C.me=await user.id();C.admin=!!((await user.canEdit())||(await user.isOwner()))}
+ const cw=user?await user.can("data.write"):null;
+ db.collection("comments").orderBy("at","desc").limit(200).onSnapshot(s=>{
+   if(!s.metadata.fromCache)clearTimeout(tm);
+   C.items=s.docs.map(d=>Object.assign({id:d.id},d.data()));drawComments();
+   if(cw===false||!C.me)readOnly("Tu peux lire les commentaires, mais seules les personnes invitées peuvent écrire. Pour un avis : Instagram @krtl.erkan.");
+   else{fields.disabled=false;say(state,"")}
+ },e=>{clearTimeout(tm);say(state,"Impossible de charger les commentaires pour le moment.","err")});
+})();
+$('cform').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const t=txt.value.trim();
+ if(t.length<3){say(msg,"Écris au moins quelques mots.","err");txt.focus();return}
+ if(!C.db||!C.me)return;
+ const b=$('c-send');b.disabled=true;say(msg,"Envoi…");
+ try{await C.db.collection("comments").add({text:t.slice(0,1000),sub:$('c-sub').value,author:C.me,at:Date.now()});
+  txt.value="";setLen();say(msg,"Merci, ton commentaire est publié.","ok")}
+ catch(err){const c=err&&err.code;
+  if(c==="invalid_argument")readOnly("Ton compte n’a pas le droit d’écrire ici. Pour un avis : Instagram @krtl.erkan.");
+  say(msg,c==="quota_exceeded"?"L’espace des commentaires est plein. Préviens Erkan sur Instagram.":c==="invalid_argument"?"Commentaire non publié.":"Commentaire non publié, réessaie dans un instant.","err")}
+ b.disabled=false;
+});
+clist.addEventListener('click',async e=>{
+ const b=e.target.closest('.del');if(!b||!C.db)return;
+ if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent="Confirmer la suppression";setTimeout(()=>{if(b.isConnected){b.classList.remove('sure');b.textContent="Supprimer"}},4000);return}
+ b.disabled=true;
+ try{await C.db.doc("comments/"+b.closest('.com').dataset.id).delete()}catch(err){b.disabled=false;b.textContent="Échec, réessaie"}
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
