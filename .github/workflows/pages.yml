@@ -28,7 +28,9 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url || steps.second.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+      - name: Reconstruire les pages, au cas où une source a été envoyée sans l'être
+        run: node outils/build.mjs
       - name: Copie publiée, sans l'atelier ni les notes
         run: rsync -a --exclude=/_site --exclude=/.git --exclude=/.github --exclude=/outils --exclude='*.md' ./ _site/
       - name: Recenser les vidéos présentes
@@ -39,12 +41,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 outils/site/messages.py _site
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
         continue-on-error: true
       # une erreur passagère de GitHub laissait l'ancien site en ligne : un second essai, une minute plus tard
       - name: Attendre avant le second essai
@@ -52,4 +54,4 @@ jobs:
         run: sleep 60
       - id: second
         if: steps.deployment.outcome == 'failure'
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

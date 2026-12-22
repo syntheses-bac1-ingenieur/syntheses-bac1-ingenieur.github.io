@@ -62,7 +62,7 @@ export default {
     s=remplacer(s,/<section data-p="/g,'<section class="k-panel" data-p="');
     s=remplacer(s,'<summary>${t[0]}</summary><div class="sbody">${t[1]}</div>','<summary>${t[0].replace(/^([IV]+[.\\d]*(?:-[IV]+[.\\d]*)?)\\s+(.*)$/s,\'<span class="k-n">$1</span><h3>$2</h3>\')}</summary><div class="sbody k-sb">${t[1]}</div>');
     s=remplacer(s,'<li>${p}</li>','<li><span>${p}</span></li>');
-    s=remplacer(s,'<h4><span class="tag ${e.o}">${e.o}</span>${e.t}</h4>','<h4><span>${e.t}</span><span class="tag ${e.o}">${e.o}</span></h4>');
+    s=remplacer(s,'<h4><span class="tag ${e.o}">${e.o}</span>${e.t}</h4>','<h4 aria-level="3"><span>${e.t}</span><span class="tag ${e.o}">${e.o}</span></h4>');
     s=remplacer(s,/href="https:\/\/claude\.ai\/artifact\/JUNnpUr7eg2ecxnJmmVxrB" target="_blank" rel="noopener"/,'href="/cours/mathematiques-exercices/"');
     s=remplacer(s,'<button class="qbtn" id="qgo">Corriger</button> <button class="qbtn" id="qre">Recommencer</button><div class="qscore" id="qsc"></div>','<div class="actes"><button type="button" class="btn" id="qgo">Corriger</button><button type="button" class="btn ghost" id="qre">Recommencer</button></div><div class="qscore" id="qsc" role="status"></div>');
     s=remplacer(s,"if(b==null||s>b)S.set('q'+c.id,s);return","if(b==null||s>b){S.set('q'+c.id,s);titre(c)}return");

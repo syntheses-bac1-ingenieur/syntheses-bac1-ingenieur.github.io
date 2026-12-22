@@ -1,6 +1,6 @@
-// Contrôle du site construit, avant chaque envoi : node outils/essais/site.mjs (demande Playwright). Trois vérifications :
-// aucune erreur de script (chaque page, chaque chapitre, adresse abîmée), réponses gardées après un rechargement, un seul numéro de version.
-import fs from 'node:fs';import http from 'node:http';import {createRequire} from 'node:module';import {execSync} from 'node:child_process';import {fileURLToPath} from 'node:url';
+// Contrôle du site construit, avant chaque envoi : node outils/essais/site.mjs (demande Playwright). Quatre vérifications :
+// aucune erreur de script (chaque page, chaque chapitre, adresse abîmée), réponses gardées après un rechargement, un seul numéro de version, index de recherche à jour.
+import fs from 'node:fs';import http from 'node:http';import {createRequire} from 'node:module';import {execSync,execFile} from 'node:child_process';import {fileURLToPath} from 'node:url';
 import {SYNTHESES} from '../site/donnees.mjs';
 const req=createRequire(import.meta.url);let pw;try{pw=req('playwright')}catch{pw=req(execSync('npm root -g').toString().trim()+'/playwright')}
 const R=fileURLToPath(new URL('../..',import.meta.url)),fichier=u=>R+u.replace(/[?#].*/,'').replace(/\/$/,'/index.html'),mal=[];
@@ -12,6 +12,7 @@ if(Object.keys(V).length!==1)mal.push('Plusieurs versions : '+Object.entries(V).
 const TYPES={html:'text/html',js:'text/javascript',css:'text/css',json:'application/json',svg:'image/svg+xml'};
 const s=http.createServer((q,r)=>fs.readFile(fichier(q.url),(e,d)=>{r.writeHead(e?404:200,{'Content-Type':TYPES[fichier(q.url).split('.').pop()]||'application/octet-stream'});r.end(d)}));
 await new Promise(f=>s.listen(0,'127.0.0.1',f));
+const index=new Promise(f=>execFile(process.execPath,[R+'outils/recherche.mjs',`http://127.0.0.1:${s.address().port}`,'--verifier'],(e,sortie,err)=>{if(e)mal.push((sortie+err).trim());f()}));
 // QCM dont les réponses sont gardées alors que leur ordre d'affichage change à chaque chargement
 const QCM={'/cours/droit-civil/':'.qcm .q','/cours/statistique/':'#quiz .q'};
 const CASE='main :is(.k-pager,.k-done,.done,.ex) input[type=checkbox]',TEXTE='main textarea',b=await pw.chromium.launch();
@@ -32,4 +33,4 @@ await Promise.all([1,2,3,4].map(async()=>{for(let p;p=P.shift();){
   }
   await g.close();
 }}));
-await b.close();console.log(mal.join('\n')||'Site correct : aucune erreur de script, réponses gardées, une seule version.');process.exit(mal.length?1:0);
+await index;await b.close();console.log(mal.join('\n')||'Site correct : aucune erreur de script, réponses gardées, une seule version, recherche à jour.');process.exit(mal.length?1:0);

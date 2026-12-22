@@ -10,4 +10,7 @@ M = assembler([x(3, body=None), x(2, pull_request={}), x(1, user=None, body='<b>
 assert [m['title'] for m in M] == ['t3', 't1'], 'ni une demande de fusion ni un message écarté'
 assert [r['body'] for r in M[1]['R']] == ['première', 'seconde'] and M[0]['R'] == [], 'réponses rangées sous leur message, dans l’ordre'
 assert M[1]['user'] is None and M[1]['body'] == '<b>é</b>' and M[0]['user'] == {'login': 'a'}, 'compte supprimé, texte intact, rien de plus que le pseudo'
+for n in (3000, 3001):
+    corps = assembler([x(1, body='a' * n)], [])[0]['body']
+    assert corps.startswith('a' * 3000) and ('Message coupé' in corps) == (n > 3000) and len(corps) < 3100, 'un message trop long est coupé, pas les autres'
 print('messages : tout est bon')

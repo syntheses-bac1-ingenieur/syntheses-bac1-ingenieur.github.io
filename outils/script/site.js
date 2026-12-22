@@ -139,7 +139,8 @@ document.addEventListener('click', e => { const t = e.target.closest?.('.k-tabs 
 const etiqueter = () => { for (const c of $$('.stack :is(td,tbody th):not([data-l])')) { let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan; const t = c.closest('table').tHead?.rows[0]?.cells[i]; c.dataset.l = t && c.colSpan === 1 ? t.textContent.trim() : ''; if (!c.textContent.trim() && !$('input,select,button,img,svg', c)) c.classList.add('vide'); } };
 // un champ sans étiquette prend pour nom la question qui l'entoure, sans la solution ni ce qui est caché
 const CACHE = '[hidden],.sol,button,details>:not(summary)';
-const nommerChamps = () => { for (const c of $$('main :is(input,select,textarea):not([type=hidden],[aria-label],[aria-labelledby],[title])')) { if (c.labels?.length) continue; const z = c.closest('.it,.q,li,tr,.ex,p') || c.parentElement, k = z.cloneNode(true), K = $$(CACHE, k); $$(CACHE, z).forEach((x, i) => { if (!x.contains(c)) K[i].remove(); }); const t = k.textContent.replace(/\s+/g, ' ').trim(); c.setAttribute('aria-label', t ? 'Réponse : ' + t.slice(0, 160) : 'Réponse'); } };
+const vus = new WeakSet(); // chaque champ n'est examiné qu'une fois : la page change à chaque mouvement d'un curseur
+const nommerChamps = () => { for (const c of $$('main :is(input,select,textarea):not([type=hidden],[aria-label],[aria-labelledby],[title])')) { if (vus.has(c)) continue; vus.add(c); if (c.labels?.length) continue; const z = c.closest('.it,.q,li,tr,.ex,p') || c.parentElement, k = z.cloneNode(true), K = $$(CACHE, k); $$(CACHE, z).forEach((x, i) => { if (!x.contains(c)) K[i].remove(); }); const t = k.textContent.replace(/\s+/g, ' ').trim(); c.setAttribute('aria-label', t ? 'Réponse : ' + t.slice(0, 160) : 'Réponse'); } };
 if ($('main')) { const m = () => { etiqueter(); nommerChamps(); }; m(); new MutationObserver(m).observe($('main'), { childList: true, subtree: true }); }
 const LARGES = '.tw,.scroll,.tbl,.tbl-d,.mxwrap,.k-defile,.k-tabs,.fx';
 const fondu = e => { const d = e.scrollWidth - e.clientWidth; e.classList.toggle('suite', d - e.scrollLeft > 6);
@@ -162,11 +163,11 @@ if (btr) {
   let dlg, champ, liste, index, sel = -1;
   const monter = () => {
     dlg = document.createElement('dialog'); dlg.className = 'palette'; dlg.setAttribute('aria-label', 'Rechercher');
-    dlg.innerHTML = `<div class="palette-champ"><i class="ic" style="--i:var(--ic-loupe)"></i><input type="search" placeholder="Un chapitre, une notion, une vidéo" aria-label="Rechercher dans toutes les synthèses" autocomplete="off" spellcheck="false" enterkeyhint="go"><button type="button" aria-label="Fermer"><i class="ic" style="--i:var(--ic-croix)"></i></button></div><ul class="palette-res" role="listbox" aria-label="Résultats"></ul>`;
+    dlg.innerHTML = `<div class="palette-champ"><i class="ic" style="--i:var(--ic-loupe)"></i><input type="search" placeholder="Un chapitre, une notion, une vidéo" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="palette-res" aria-label="Rechercher dans toutes les synthèses" autocomplete="off" spellcheck="false" enterkeyhint="go"><button type="button" aria-label="Fermer"><i class="ic" style="--i:var(--ic-croix)"></i></button></div><ul class="palette-res" id="palette-res" role="listbox" aria-label="Résultats"></ul>`;
     B.append(dlg); champ = $('input', dlg); liste = $('ul', dlg);
     champ.addEventListener('input', chercher); $('button', dlg).addEventListener('click', () => dlg.close());
     dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); if (e.target.closest('a')) dlg.close(); });
-    dlg.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); dlg.close(); return; } const L = $$('li[role=option]', liste); if (!L.length) return; if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + L.length) % L.length; L.forEach((l, k) => l.classList.toggle('sel', k === sel)); L[sel].scrollIntoView({ block: 'nearest' }); } if (e.key === 'Enter' && e.target === champ) { e.preventDefault(); $('a', L[Math.max(sel, 0)])?.click(); } });
+    dlg.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); dlg.close(); return; } const L = $$('li[role=option]', liste); if (!L.length) return; if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + L.length) % L.length; L.forEach((l, k) => { l.classList.toggle('sel', k === sel); l.setAttribute('aria-selected', k === sel); }); champ.setAttribute('aria-activedescendant', L[sel].id); L[sel].scrollIntoView({ block: 'nearest' }); } if (e.key === 'Enter' && e.target === champ) { e.preventDefault(); $('a', L[Math.max(sel, 0)])?.click(); } });
   };
   const charger = async () => {
     try { const r = await fetch('/assets/index.json'); if (!r.ok) throw 0; index = (await r.json()).map(x => ({ t: x[0], o: x[1], u: x[2], n: sansAccent(x[0]), c: sansAccent(x[0] + ' ' + x[1]) })); chercher(); }
@@ -174,11 +175,11 @@ if (btr) {
   };
   const surligne = (t, mots) => { const n = sansAccent(t); if (n.length !== t.length) return ech(t); let m = [...t].map(() => 0); mots.forEach(w => { let k = n.indexOf(w); if (k >= 0) for (let j = k; j < k + w.length; j++) m[j] = 1; }); let s = '', on = 0; [...t].forEach((c, k) => { if (m[k] && !on) { s += '<mark>'; on = 1; } if (!m[k] && on) { s += '</mark>'; on = 0; } s += ech(c); }); return s + (on ? '</mark>' : ''); };
   const chercher = () => {
-    if (!index) return; sel = -1; const q = sansAccent(champ.value.trim()), mots = q.split(/\s+/).filter(Boolean);
+    if (!index) return; sel = -1; champ.removeAttribute('aria-activedescendant'); champ.setAttribute('aria-expanded', 'false'); const q = sansAccent(champ.value.trim()), mots = q.split(/\s+/).filter(Boolean);
     if (!mots.length) { liste.innerHTML = '<li class="palette-vide">Tape un mot du cours : médiane, TVA, hypothèque, élasticité…</li>'; return; }
     const tous = index.filter(x => mots.every(w => x.c.includes(w))), R = []; for (const x of tous.length ? tous : index.filter(x => mots.some(w => w.length > 3 && x.c.includes(w)))) { let p = 0; if (x.n.startsWith(q)) p += 6; if (x.n.includes(q)) p += 4; p += mots.filter(w => x.n.includes(w)).length * 2; p -= x.n.length / 200; R.push([p, x]); }
-    R.sort((a, b) => b[0] - a[0]);
-    liste.innerHTML = R.length ? R.slice(0, 40).map(([, x]) => `<li role="option"><a href="${x.u}">${surligne(x.t, mots)}<span>${ech(x.o)}</span></a></li>`).join('') : `<li class="palette-vide">Aucun résultat pour « ${ech(champ.value.trim())} ». Essaie un mot plus court.</li>`;
+    R.sort((a, b) => b[0] - a[0]); champ.setAttribute('aria-expanded', R.length > 0);
+    liste.innerHTML = R.length ? R.slice(0, 40).map(([, x], k) => `<li role="option" id="palette-${k}" aria-selected="false"><a href="${x.u}" tabindex="-1">${surligne(x.t, mots)}<span>${ech(x.o)}</span></a></li>`).join('') : `<li class="palette-vide">Aucun résultat pour « ${ech(champ.value.trim())} ». Essaie un mot plus court.</li>`;
   };
   const ouvre = () => { if (!dlg) monter(); if (!index) charger(); if (!dlg.open) dlg.showModal(); champ.focus(); champ.select(); };
   btr.addEventListener('click', ouvre);

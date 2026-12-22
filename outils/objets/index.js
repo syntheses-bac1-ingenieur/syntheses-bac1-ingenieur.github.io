@@ -1,4 +1,5 @@
-import {T,ombre,studio,studioEtapes,eclairer} from './atelier.js';
+import * as T from 'three';
+import {ombre,studio,studioEtapes,eclairer} from './atelier.js';
 import {OBJETS} from './collection.js';
 let R=null,ENV=null;const cache=new Map();
 // Le site fournit son contexte WebGL, déjà vérifié ; sans lui (outils), le moteur crée le sien, rendu logiciel compris.

@@ -1333,8 +1333,8 @@ function itemHTML(it, n) {
  for (let k = 1; k < parts.length; k++) h += blankHTML(it.a[k - 1], "Réponse " + n + (parts.length > 2 ? "." + k : "")) + esc(parts[k]);
  return h;
 }
-function exHTML(ex) {
- const head = '<div class="ex-h"><h4>' + esc(ex.title) + '</h4><span class="src">' + esc(ex.src) + "</span></div>" + (ex.note ? '<p class="ex-note">' + esc(ex.note) + "</p>" : "") + (ex.pre || "");
+function exHTML(ex, niveau = 4) {
+ const head = '<div class="ex-h"><h4 aria-level="' + niveau + '">' + esc(ex.title) + '</h4><span class="src">' + esc(ex.src) + "</span></div>" + (ex.note ? '<p class="ex-note">' + esc(ex.note) + "</p>" : "") + (ex.pre || "");
  if (ex.type === "open") {
   return '<div class="ex">' + head + '<ol class="fill">' + ex.items.map(it => '<li><span lang="nl">' + esc(it.q) + '</span><details class="mini"><summary>Voir la réponse</summary><span class="ans" lang="nl">' + esc(it.m) + "</span></details></li>").join("") + "</ol></div>";
  }
@@ -1345,11 +1345,11 @@ function exHTML(ex) {
  } else body = '<ol class="fill" lang="nl">' + ex.items.map((it, i) => "<li>" + itemHTML(it, i + 1) + "</li>").join("") + "</ol>";
  return '<div class="ex" data-ex="' + ex.id + '">' + head + body + '<div class="ex-b"><button class="btn pri" data-act="check">Vérifier</button><button class="btn" data-act="show">Corrigé</button><button class="btn ghost" data-act="clear">Effacer</button><span class="ex-score" aria-live="polite"></span></div></div>';
 }
-function exMount(sel, list) { $(sel).innerHTML = list.map(exHTML).join(""); }
+function exMount(sel, list, niveau) { $(sel).innerHTML = list.map(ex => exHTML(ex, niveau)).join(""); }
 exMount("#ex-present", EX_PRESENT);
 exMount("#ex-phrase", EX_PHRASE);
 exMount("#ex-orth", EX_ORTH);
-exMount("#ex-t1-voc", EX_T1);
+exMount("#ex-t1-voc", EX_T1, 3);
 document.addEventListener("click", ev => {
  const b = ev.target.closest(".ex-b .btn"); if (!b) return;
  const box = b.closest(".ex"), act = b.dataset.act, inputs = $$("input.blank", box);

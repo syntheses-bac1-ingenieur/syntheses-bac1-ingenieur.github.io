@@ -1,5 +1,6 @@
 // Index de recherche : parcourt les pages construites et écrit assets/index.json = [[titre, contexte, adresse], …]
 // Usage : servir la racine du site (python3 -m http.server 8765), puis : node outils/recherche.mjs [adresse]
+// Avec --verifier après l'adresse, rien n'est écrit : l'index en place est comparé aux pages (outils/essais/site.mjs s'en sert)
 import fs from 'node:fs';import {createRequire} from 'node:module';import {execSync} from 'node:child_process';
 import {SYNTHESES} from './site/donnees.mjs';
 const req=createRequire(import.meta.url);let pw;try{pw=req('playwright')}catch{pw=req(execSync('npm root -g').toString().trim()+'/playwright')}
@@ -31,5 +32,6 @@ for(const [,E] of parPage)I.push(...E);
 for(const [k,G] of Object.entries(V))for(const g of G)for(const v of g.i)I.push([v.t,`Vidéo · ${MV[k]}`,`/videos/#${k}-${v.n||v.f}`]);
 I.push(['Toutes les vidéos','Vidéos','/videos/'],['Écrire un commentaire','Commentaires','/commentaires/'],['Test en ligne d’anglais','Anglais · Temps et conjugaison','/cours/anglais/#temps']);
 const vu=new Set(),R=I.filter(x=>{const k=x[0]+x[2];return!vu.has(k)&&vu.add(k)});
-fs.writeFileSync(new URL('../assets/index.json',import.meta.url),JSON.stringify(R));
+const F=new URL('../assets/index.json',import.meta.url),neuf=JSON.stringify(R);
+if(process.argv[3]!=='--verifier')fs.writeFileSync(F,neuf);else if(fs.readFileSync(F,'utf8')!==neuf){console.log('L’index de recherche ne correspond plus aux pages : le refaire avec node outils/recherche.mjs.');process.exit(1)}
 console.log(R.length,'entrées,',parPage.map(([s,E])=>s+' '+E.length).join(', '));

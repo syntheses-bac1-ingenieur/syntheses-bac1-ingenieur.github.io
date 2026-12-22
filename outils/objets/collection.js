@@ -1,5 +1,6 @@
 // Collection : un objet par synthèse. anim(p,a) — p : position dans la boucle [0,1[, a : amplitude [0,1] (survol).
-import {T,M,C,clamp,lerp,io,out,seg,va,boite,cyl,bille,tour,tige,extr,ruban,groupe,en,socle,texte} from './atelier.js';
+import * as T from 'three';
+import {M,C,clamp,lerp,io,out,seg,va,boite,cyl,bille,tour,tige,extr,ruban,groupe,en,socle,texte} from './atelier.js';
 const PI=Math.PI;
 export const OBJETS={
   // Comptabilité — boulier : autant de perles à gauche (débit) qu'à droite (crédit)

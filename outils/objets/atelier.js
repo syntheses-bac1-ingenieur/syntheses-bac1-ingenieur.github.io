@@ -1,7 +1,6 @@
 // Atelier : matières, lumière et outils communs à tous les objets.
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-export {T};
 export const C={laque:0x0c0f0e,laiton:0xdcb878,vert:0x12724f,ivoire:0xf4f6f5,gris:0x3a423e,rouge:0xa8322a};
 export const M={
   laque:new T.MeshPhysicalMaterial({color:C.laque,roughness:.34,metalness:.0,clearcoat:1,clearcoatRoughness:.08,envMapIntensity:1.25}),

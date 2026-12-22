@@ -15,8 +15,14 @@ def lire(chemin):
     sys.exit(r.stderr)  # mieux vaut garder l'ancien site en ligne que publier sans les messages
 
 
+LONG = 3000  # GitHub accepte 64 000 caractères : un seul message remplirait la page
+
+
 def garder(x, *champs):
-    return {'user': x['user'] and {'login': x['user']['login']}, **{c: x[c] for c in ('author_association', 'created_at', 'body', *champs)}}
+    corps = x['body'] and x['body'].strip()
+    if corps and len(corps) > LONG:
+        corps = corps[:LONG].rstrip() + '…\n\n[Message coupé : la suite se lit sur GitHub.]'
+    return {'user': x['user'] and {'login': x['user']['login']}, 'body': corps, **{c: x[c] for c in ('author_association', 'created_at', *champs)}}
 
 
 def assembler(sujets, reponses):
