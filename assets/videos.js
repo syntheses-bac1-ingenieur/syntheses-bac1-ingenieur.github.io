@@ -1,0 +1,92 @@
+/* Vidéos : un seul lecteur, la liste reste visible. Les fichiers présents sont recensés dans /videos/fichiers.json. */
+(() => {
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { L, O, M } = JSON.parse($('#liste').textContent), PAR = Object.fromEntries(L.map((v, i) => [v.id, i]));
+const H = document.documentElement, B = document.body, ecran = $('#ecran'), vd = $('#vd'), cadre = $('.cadre'), lire = $('.lire'), abs = $('.manque'), suite = $('#suite');
+const lis = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, ecris = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const large = matchMedia('(min-width:68rem)'), NB = '\u00a0';
+const lien = v => $('[data-v="' + v.id + '"]'), sansAccent = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’']/g, ' ');
+let F = null, cur = -1, ouvert = false, vus = lis('s-vus', {});
+const chemin = v => F ? F[v.f] : v.k + '/' + v.f + '.mp4';
+const duree = s => s ? Math.floor(s / 60) + NB + 'min' + NB + String(Math.round(s % 60)).padStart(2, '0') : '';
+const peindre = () => { for (const v of L) { const a = lien(v); a.classList.toggle('vue', !!vus[v.id]?.v); const non = F && !F[v.f]; a.classList.toggle('absente', !!non); } };
+
+/* ---------- onglets ---------- */
+const O_ = $$('.programme [role=tab]');
+const onglet = k => O_.forEach(t => { const on = t.id === 'o-' + k; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; $('#' + t.getAttribute('aria-controls')).hidden = !on; });
+O_.forEach((t, i) => {
+  t.addEventListener('click', () => { onglet(t.id.slice(2)); if (vd.paused) history.replaceState(history.state, '', '#' + t.id.slice(2)); if (large.matches && vd.paused) choisir(L.findIndex(v => v.k === t.id.slice(2)), { muet: 1 }); });
+  t.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const n = O_[(i + d + O_.length) % O_.length]; n.focus(); n.click(); });
+});
+
+/* ---------- filtre ---------- */
+$$('.filtre input').forEach(c => c.addEventListener('input', () => {
+  const p = c.closest('.serie'), m = sansAccent(c.value.trim()).split(/\s+/).filter(Boolean); let n = 0;
+  $$('section', p).forEach(s => { let k = 0; $$('li', s).forEach(l => { const ok = m.every(w => sansAccent(l.textContent).includes(w)); l.hidden = !ok; if (ok) k++; }); s.hidden = !k; $('.nb', s).textContent = k; n += k; });
+  $('.vide', p).hidden = !!n;
+}));
+
+/* ---------- lecteur ---------- */
+const MESS = { absente: 'Cette vidéo n’est pas encore hébergée sur le site. En attendant, elle se lit sur sa page d’origine.', erreur: 'La vidéo n’a pas pu se charger. Vérifie ta connexion, puis relance la lecture.' };
+const message = (t, u) => { abs.hidden = !t; lire.hidden = !!t; if (!t) return; $('p', abs).textContent = MESS[t]; const a = $('.btn', abs); a.hidden = !u; if (u) a.href = u; };
+const choisir = (i, o = {}) => {
+  if (i < 0 || i >= L.length) return; const v = L[i], change = i !== cur; cur = i;
+  $$('.serie a[aria-current]').forEach(a => a.removeAttribute('aria-current')); lien(v).setAttribute('aria-current', 'true');
+  if (!o.muet || !$('#v-' + v.k).hidden) onglet(v.k);
+  if (change) {
+    vd.pause(); vd.controls = false; vd.removeAttribute('src'); vd.load(); B.classList.remove('joue'); ecran.classList.remove('charge');
+    ecran.dataset.format = v.k === 'micro' ? 'h' : 'v'; vd.poster = '/videos/affiches/' + v.f + '.webp';
+    $('#vt').textContent = v.t; $('.meta').textContent = M[v.k][0] + (v.n ? ', vidéo ' + v.n : '') + (v.d ? ' · ' + duree(v.d) : '');
+    const c = v.k === 'droit' ? ['À étudier pour l’examen.', 'À étudier en partie' + NB + ': ' + (v.nt || '') + '.', 'Pas à l’examen.'][v.c] : ''; $('.note').textContent = c;
+    const r = $('.ref'); r.textContent = '';
+    if (v.k === 'droit') { r.append('Syllabus, ' + (v.p.length > 1 ? 'parties ' + v.p.slice(0, -1).join(', ') + ' et ' + v.p.at(-1) : 'partie ' + v.p[0]) + (v.r ? NB + ': ' + v.r : '') + '. '); }
+    const a = document.createElement('a'); a.href = v.p ? M[v.k][1] + (v.k === 'droit' ? '#c' : '#ch') + v.p[0] : M[v.k][1]; a.textContent = v.k === 'droit' ? 'Relire la partie ' + v.p[0] : v.k === 'micro' ? 'Relire le chapitre ' + v.p[0] : 'Relire les temps'; r.append(a);
+    ecran.classList.remove('passe'); void ecran.offsetWidth; if (!o.muet) ecran.classList.add('passe');
+    $$('.pas').forEach(b => b.disabled = !L[i + +b.dataset.pas] || L[i + +b.dataset.pas].k !== v.k);
+  }
+  const non = F && !F[v.f]; message(non ? 'absente' : '', O[v.k]); if (!non) lire.hidden = !!vd.getAttribute('src');
+  if (!o.muet) { const s = lis('s-vus', {}); s.$ = v.id; ecris('s-vus', s); vus = s; if (large.matches) voir(lien(v)); }
+};
+const voir = a => { const r = a.getBoundingClientRect(); if (r.top < 120 || r.bottom > innerHeight - 40) scrollTo({ top: scrollY + r.top - innerHeight * .4, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
+const jouer = () => {
+  const v = L[cur]; if (!v || (F && !F[v.f])) return;
+  if (!vd.getAttribute('src')) { vd.src = '/videos/' + chemin(v); vd.defaultPlaybackRate = vd.playbackRate = +($('[name=vit]:checked').value); const p = vus[v.id]?.p; if (p > 8 && !(v.d && p > v.d - 12)) vd.addEventListener('loadedmetadata', () => { vd.currentTime = p; }, { once: true }); }
+  vd.controls = true; lire.hidden = true; ecran.classList.add('charge');
+  vd.play().catch(e => { if (e.name === 'NotAllowedError') { ecran.classList.remove('charge'); lire.hidden = false; } });
+  if ('mediaSession' in navigator) { navigator.mediaSession.metadata = new MediaMetadata({ title: v.t, artist: M[v.k][0], album: 'Synthèses de bac 1', artwork: [{ src: '/videos/affiches/' + v.f + '.webp', type: 'image/webp' }] }); for (const [n, d] of [['previoustrack', -1], ['nexttrack', 1]]) navigator.mediaSession.setActionHandler(n, () => pas(d)); }
+};
+const pas = d => { const i = cur + d; if (!L[i] || L[i].k !== L[cur].k) return; choisir(i); adresse(); jouer(); };
+const adresse = () => history.replaceState(history.state, '', '#' + L[cur].id);
+lire.addEventListener('click', jouer);
+vd.addEventListener('play', () => { if (!vus.$) choisir(cur); });
+vd.addEventListener('playing', () => { B.classList.add('joue'); ecran.classList.remove('charge'); });
+vd.addEventListener('pause', () => B.classList.remove('joue'));
+vd.addEventListener('error', () => { if (vd.getAttribute('src')) { ecran.classList.remove('charge'); vd.removeAttribute('src'); vd.controls = false; message('erreur'); lire.hidden = false; } });
+const noter = (id, x) => { const s = lis('s-vus', {}); s[id] = { ...s[id], ...x }; ecris('s-vus', s); vus = s; peindre(); };
+let der = 0; vd.addEventListener('timeupdate', () => { const v = L[cur]; if (!v || !vd.duration || Math.abs(vd.currentTime - der) < 5) return; der = vd.currentTime; noter(v.id, vd.currentTime / vd.duration > .9 ? { v: 1, p: 0 } : { p: Math.round(vd.currentTime) }); });
+vd.addEventListener('ended', () => { noter(L[cur].id, { v: 1, p: 0 }); if (!suite.checked) { return; } let i = cur + 1; while (L[i] && L[i].k === L[cur].k && F && !F[L[i].f]) i++; if (L[i] && L[i].k === L[cur].k) { choisir(i); adresse(); jouer(); } });
+$$('.pas').forEach(b => b.addEventListener('click', () => pas(+b.dataset.pas)));
+$$('[name=vit]').forEach(r => { r.addEventListener('change', () => { vd.playbackRate = vd.defaultPlaybackRate = +r.value; ecris('s-vit', r.value); }); if (lis('s-vit', '1') === r.value) r.checked = true; });
+suite.checked = lis('s-suite', true); suite.addEventListener('change', () => ecris('s-suite', suite.checked));
+
+/* ---------- téléphone : lecteur par-dessus la liste, le bouton retour le ferme ---------- */
+const hors = on => $$('.avert,.barre,.programme,.tete,.pied').forEach(e => { e.inert = on; });
+const ouvrir = () => { if (large.matches || ouvert) return; ouvert = true; ecran.classList.add('ouvert'); hors(true); H.style.overflow = 'hidden'; history.pushState({ lecteur: 1 }, '', '#' + L[cur].id); $('.ferme').focus({ preventScroll: true }); };
+const fermer = () => { if (!ouvert) return; ouvert = false; vd.pause(); ecran.classList.remove('ouvert'); hors(false); H.style.overflow = ''; lien(L[cur])?.focus({ preventScroll: true }); };
+$('.ferme').addEventListener('click', () => { if (history.state?.lecteur) history.back(); else fermer(); });
+addEventListener('popstate', () => { if (ouvert && !history.state?.lecteur) fermer(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && ouvert) { e.preventDefault(); $('.ferme').click(); } });
+large.addEventListener('change', () => { if (large.matches && ouvert) { ouvert = false; ecran.classList.remove('ouvert'); hors(false); H.style.overflow = ''; } });
+
+$('.programme').addEventListener('click', e => { const a = e.target.closest('a[data-v]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); choisir(PAR[a.dataset.v]); if (large.matches) adresse(); else ouvrir(); jouer(); });
+
+/* ---------- départ : #droit, #micro, #anglais ou une vidéo précise ---------- */
+const suivre = () => {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h in PAR) { onglet(L[PAR[h]].k); choisir(PAR[h]); if (!large.matches) ouvrir(); }
+  else { const k = M[h] ? h : 'droit'; onglet(k); const r = vus.$ && PAR[vus.$]; choisir(!M[h] && r != null ? r : L.findIndex(v => v.k === k), { muet: 1 }); }
+};
+fetch('/videos/fichiers.json').then(r => r.ok ? r.json() : null).catch(() => null).then(j => { F = j; peindre(); if (F) L.forEach(v => { if (!F[v.f]) { const d = $('.d', lien(v)); d.textContent = v.d ? d.textContent : ''; } });
+  if (F) for (const k of Object.keys(M)) { const S = L.filter(v => v.k === k), n = S.filter(v => !F[v.f]).length, p = $('#v-' + k + ' .intro'); if (n) p.append(' ' + (n === S.length ? 'Pour l’instant, elles s’ouvrent sur leur page d’origine.' : n === 1 ? 'Une vidéo s’ouvre encore sur sa page d’origine.' : n + ' vidéos s’ouvrent encore sur leur page d’origine.')); } const v = L[cur]; if (v && F && !F[v.f]) message('absente', O[v.k]); });
+suivre(); addEventListener('hashchange', () => { if (!ouvert) suivre(); });
+})();

@@ -1,15 +1,25 @@
-# Synthèses de Bac 1 · Ingénieur de gestion
+# Synthèses de bac 1, ingénieur de gestion
 
-Site qui regroupe les synthèses de cours, les outils de révision et les vidéos de première année d'ingénieur de gestion (2026–2027) : comptabilité générale, mathématiques, microéconomie, statistique, droit civil, anglais et néerlandais.
+Site : <https://syntheses-bac1-ingenieur.github.io/>
 
-Le site tient dans un seul fichier, `index.html`, servi par GitHub Pages. Les synthèses et les vidéos restent hébergées sur claude.ai : le site renvoie vers elles.
+Dix synthèses interactives (comptabilité, mathématiques, microéconomie, statistique, droit civil, anglais, néerlandais), une page de vidéos et une page de commentaires. Site statique, servi par GitHub Pages : chaque envoi sur `main` le met à jour en une à trois minutes.
 
-## Ajouter une synthèse
+## Ajouter une vidéo
 
-Dans `index.html`, ajouter une ligne au tableau `D` (cours) ou `VIDS` (séries de vidéos), puis pousser sur `main`. Le site se met à jour en une ou deux minutes.
+Ouvrir le dossier `videos/`, puis **Add file → Upload files**, déposer le fichier `.mp4` (25 Mo au plus par cette voie) et valider avec **Commit changes**. Le sous-dossier est libre, seul le nom compte. Fichiers attendus :
+
+- microéconomie : les 24 fichiers `01-rarete-et-cout-d-opportunite.mp4` à `24-biens-complementaires-et-substituts.mp4` (le préfixe `micro-` est accepté) ;
+- anglais : `passe.mp4`, `futur.mp4`, `vocabulaire.mp4` ;
+- droit civil : `51-registre-des-hypotheques.mp4`.
+
+Tant qu'un fichier manque, la page Vidéos renvoie vers la page d'origine de la vidéo.
+
+## Corriger une synthèse
+
+Le contenu est dans `outils/sources/<page>/index.html`. Reconstruire avec `node outils/build.mjs <page>`, puis envoyer. Le détail est dans `outils/LISEZMOI.md`.
 
 ## Commentaires
 
-L'onglet Commentaires utilise [Giscus](https://giscus.app) : les commentaires sont enregistrés dans les Discussions de ce dépôt. Les réglages sont dans `window.GISCUS`, en haut du script de `index.html`.
+La page Commentaires affiche les *issues* de ce dépôt. Pour modérer : ouvrir l'onglet **Issues**, puis répondre, fermer, verrouiller ou supprimer.
 
-Projet conçu et tenu à jour par Erkan · Erreur repérée : Instagram [@krtl.erkan](https://www.instagram.com/krtl.erkan/).
+Erreur repérée : Instagram [@krtl.erkan](https://www.instagram.com/krtl.erkan/).

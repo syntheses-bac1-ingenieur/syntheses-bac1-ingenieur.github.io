@@ -2,7 +2,7 @@
 
 Ce dossier fabrique le site ; il n'est pas publié (voir `.github/workflows/pages.yml`).
 
-- `node outils/build.mjs` : reconstruit toutes les pages ; `node outils/build.mjs statistique` : une seule. `V=3 node outils/build.mjs` change le numéro de version des feuilles et des scripts (à augmenter à chaque mise en ligne qui les modifie).
+- `node outils/build.mjs` : reconstruit toutes les pages ; `node outils/build.mjs statistique` : une seule. Le numéro de version des feuilles et des scripts (`?v=…`) se calcule tout seul à partir de leur contenu.
 - `sources/<page>/index.html` : contenu des synthèses. C'est ici qu'on corrige un texte.
 - `pages/<page>.mjs` : fiche de chaque synthèse (chapitres, styles propres à la page).
 - `site/` : accueil, vidéos, commentaires, page 404. `site/donnees.mjs` : catalogue des synthèses. `site/videos.json` : liste des vidéos. `site/manifeste.py` : recense les fichiers présents dans `videos/`.

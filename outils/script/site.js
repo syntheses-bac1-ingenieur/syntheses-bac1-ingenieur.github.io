@@ -31,7 +31,7 @@ if (plan && page) {
   const defile = plan.dataset.mode === 'defile', FAIT = '.k-pager .k-done input,.mast input,.master input,[data-master],label.done input[type=checkbox]';
   const visible = e => e && e.offsetParent !== null;
   const tete = () => $$('.tete').find(visible);
-  let courant = null;
+  let courant = null; const TITRE = $('meta[property="og:title"]')?.content || document.title, h1 = $('[data-titre]');
   const mesurer = () => { const t = tete(), ri = $('.rail-in'); if (t) page.style.setProperty('--tete', t.offsetTop + t.offsetHeight + 'px'); if (ri) page.style.setProperty('--rail-h', ri.offsetHeight + 'px'); };
   const obs = new ResizeObserver(mesurer);
   const trouver = () => {
@@ -73,10 +73,11 @@ if (plan && page) {
     const c = trouver(); if (!c) return;
     if (c !== courant) {
       courant = c; items.forEach(i => i === c ? i.a.setAttribute('aria-current', defile ? 'true' : 'page') : i.a.removeAttribute('aria-current'));
-      const t = $('.barre-plan span'); if (t) t.textContent = c.titre;
+      const t = $('.barre-plan span'); if (t) t.textContent = c.titre; if (!defile) document.title = c === items[0] ? TITRE : c.titre + ' · ' + TITRE;
       const s = lire('s-prog', {}); s[PAGE] = { ...s[PAGE], d: Date.now(), c: c.titre, h: c.a.getAttribute('href') }; ecrire('s-prog', s);
       obs.disconnect(); const tt = tete(); if (tt) obs.observe(tt);
     }
+    if (h1) h1.hidden = $$('main h1').some(h => h !== h1 && visible(h));
     majSections(); cadrer(); mesurer(); peindre();
   };
   let att = 0; const bientot = () => { cancelAnimationFrame(att); att = requestAnimationFrame(maj); };
@@ -87,6 +88,8 @@ if (plan && page) {
   if (defile) { let tk = 0; addEventListener('scroll', () => { if (!tk) tk = requestAnimationFrame(() => { tk = 0; const c = trouver(); if (c !== courant) maj(); }); }, { passive: true }); }
   document.addEventListener('change', () => setTimeout(peindre, 0));
   addEventListener('hashchange', bientot);
+  // retour arrière jusqu'à l'adresse sans ancre : certaines pages restaient sur le chapitre
+  if (!defile && !items[0]?.bouton) addEventListener('hashchange', () => { if (!location.hash && trouver() !== items[0]) { history.replaceState(null, '', items[0].a.getAttribute('href')); dispatchEvent(new HashChangeEvent('hashchange')); } });
 
   /* ouvrir une section : onglet, dépliant, défilement */
   const reveler = id => {
@@ -131,13 +134,22 @@ document.addEventListener('click', e => { const t = e.target.closest?.('.k-tabs 
 /* ---------- Zones à défilement horizontal : fondu tant qu'il reste du contenu à droite ---------- */
 // tableaux empilés : intitulé de colonne repris dans chaque cellule, y compris celles que la page crée ensuite
 const etiqueter = () => { for (const c of $$('.stack :is(td,tbody th):not([data-l])')) { let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan; const t = c.closest('table').tHead?.rows[0]?.cells[i]; c.dataset.l = t && c.colSpan === 1 ? t.textContent.trim() : ''; if (!c.textContent.trim() && !$('input,select,button,img,svg', c)) c.classList.add('vide'); } };
-if ($('main')) { etiqueter(); new MutationObserver(etiqueter).observe($('main'), { childList: true, subtree: true }); }
+// un champ sans étiquette prend pour nom la question qui l'entoure
+const nommerChamps = () => { for (const c of $$('main :is(input,select,textarea):not([type=hidden],[aria-label],[aria-labelledby],[title])')) { if (c.labels?.length) continue; const z = c.closest('.it,.q,li,tr,.ex,p') || c.parentElement, t = z.textContent.replace(/\s+/g, ' ').trim(); c.setAttribute('aria-label', t ? 'Réponse : ' + t.slice(0, 160) : 'Réponse'); } };
+if ($('main')) { const m = () => { etiqueter(); nommerChamps(); }; m(); new MutationObserver(m).observe($('main'), { childList: true, subtree: true }); }
 const LARGES = '.tw,.scroll,.tbl,.tbl-d,.mxwrap,.k-defile,.k-tabs,.fx';
-const fondu = e => e.classList.toggle('suite', e.scrollWidth - e.clientWidth - e.scrollLeft > 6);
+const fondu = e => { const d = e.scrollWidth - e.clientWidth; e.classList.toggle('suite', d - e.scrollLeft > 6);
+  // sans rien de cliquable dedans, la zone doit pouvoir défiler au clavier
+  if (d > 6 && !e.hasAttribute('tabindex') && !$('a,button,input,select,summary', e)) { e.tabIndex = 0; e.setAttribute('role', 'group'); e.setAttribute('aria-label', $('table', e) ? 'Tableau à faire défiler' : 'Contenu à faire défiler'); } };
 let tf = 0; const fondus = () => { cancelAnimationFrame(tf); tf = requestAnimationFrame(() => $$(LARGES).forEach(e => e.offsetParent && fondu(e))); };
 document.addEventListener('scroll', e => { if (e.target.matches?.(LARGES)) fondu(e.target); }, { capture: true, passive: true });
 document.addEventListener('toggle', fondus, true); addEventListener('resize', fondus); addEventListener('load', fondus);
 if ($('main')) new MutationObserver(fondus).observe($('main'), { attributes: true, attributeFilter: ['hidden'], subtree: true, childList: true });
+
+/* ---------- Impression : lecture de jour, sections du cours ouvertes ; les solutions restent dans l'état choisi ---------- */
+let imp = null;
+addEventListener('beforeprint', () => { if (imp) return; imp = { n: H.dataset.theme, d: $$('main details.sec:not([open])').filter(d => d.offsetParent) }; delete H.dataset.theme; imp.d.forEach(d => { d.open = true; }); if (imp.n) dispatchEvent(new Event('resize')); });
+addEventListener('afterprint', () => { if (!imp) return; const { n, d } = imp; imp = null; if (n) H.dataset.theme = n; d.forEach(x => { x.open = false; }); if (n) dispatchEvent(new Event('resize')); });
 
 /* ---------- Recherche dans toutes les synthèses ---------- */
 const btr = $('.barre-cherche');

@@ -1,8 +1,8 @@
-/* Onglet Temps : test en ligne (format Moodle), autonome */
+/* Onglet Temps : test en ligne (format Moodle), autonome */
 (function () {
 var T = {
 "story": {
-"title": "A. Texte à trous : conjuguer au temps du passé qui convient",
+"title": "A. Texte à trous : conjuguer au temps du passé qui convient",
 "intro": "Past simple, past continuous, past perfect (simple ou continu), used to / would, be / get used to. Les formes contractées sont acceptées.",
 "text": "Last year, Sarah [1] (start) a new job in London. On her first morning, while she [2] (walk) to the office, her phone [3] (ring). It was her boss: the meeting [4] (already / begin)! By the time she [5] (arrive), her colleagues [6] (wait) for twenty minutes. Sarah was embarrassed: it was the first time she [7] (be) late. When she was a student, she [8] (live) in a small village, and every morning she [9] (cycle) to school. Life in London was very different, but she soon [10] (get) used to it. Now she is used to [11] (take) the underground. Yesterday, when I [12] (see) her, she [13] (look) tired because she [14] (work) all night.",
 "gaps": [
@@ -22,19 +22,19 @@ var T = {
 [
 "rang"
 ],
-"Action courte qui interrompt → past simple ; ring – rang – rung."
+"Action courte qui interrompt → past simple ; ring – rang – rung."
 ],
 [
 [
 "had already begun"
 ],
-"Antérieur à son arrivée → past perfect ; begin – began – begun."
+"Antérieur à son arrivée → past perfect ; begin – began – begun."
 ],
 [
 [
 "arrived"
 ],
-"by the time + past simple ; c’est l’autre verbe qui est au past perfect."
+"by the time + past simple ; c’est l’autre verbe qui est au past perfect."
 ],
 [
 [
@@ -80,7 +80,7 @@ var T = {
 [
 "saw"
 ],
-"Moment fini (yesterday) → past simple ; see – saw – seen."
+"Moment fini (yesterday) → past simple ; see – saw – seen."
 ],
 [
 [
@@ -97,7 +97,7 @@ var T = {
 ]
 },
 "fix": {
-"title": "B. Chaque phrase contient une erreur : écrire la phrase correcte",
+"title": "B. Chaque phrase contient une erreur : écrire la phrase correcte",
 "items": [
 [
 "I have seen her last Monday.",
@@ -125,7 +125,7 @@ var T = {
 [
 "Did you use to live here?"
 ],
-"Après did : use sans d."
+"Après did : use sans d."
 ],
 [
 "We would have a big garden when I was young.",
@@ -140,7 +140,7 @@ var T = {
 [
 "She knew the answer."
 ],
-"know est statif : pas de forme continue."
+"know est statif : pas de forme continue."
 ],
 [
 "I am not used to get up early.",
@@ -189,7 +189,7 @@ var T = {
 [
 "broke"
 ],
-"Moment fini → past simple ; break – broke – broken."
+"Moment fini → past simple ; break – broke – broken."
 ],
 [
 "When I was a child, I ___ (play) football every Saturday.",
@@ -231,10 +231,10 @@ var T = {
 ],
 1,
 [
-"Action complète : n’exprime pas l’action en cours.",
+"Action complète : n’exprime pas l’action en cours.",
 "Action longue interrompue → past continuous.",
-"Lecture finie avant la coupure : sens faux.",
-"Présent : temps faux."
+"Lecture finie avant la coupure : sens faux.",
+"Présent : temps faux."
 ]
 ],
 [
@@ -298,7 +298,7 @@ var T = {
 "Antérieur à un moment passé (before he became) → past perfect.",
 "Present perfect impossible.",
 "Pas une action en cours à un moment précis.",
-"Présent : temps faux."
+"Présent : temps faux."
 ]
 ]
 ]
@@ -370,38 +370,38 @@ function ok(input, answers) {
   return answers.some(function (a) { var n = variants(a)[0]; return v.indexOf(n) >= 0; });
 }
 var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); };
-var root = typeof document !== "undefined" ? document.getElementById("testpasse") : null;
+var root = typeof document !== "undefined" ? document.getElementById("testpasse") : null;
 if (typeof module !== "undefined") module.exports = { T: T, ok: ok };
 if (!root) return;
-var h = '<h3 id="testpasse-h" style="margin-top:32px">Partie 4 · Test spécial passé</h3><p>Même format que le test en ligne, uniquement sur les temps du passé (Unit 3). Répondre, puis cliquer sur « Corriger ». <span class="pill b-en">Entraînement</span></p>';
+var h = '<h3 id="testpasse-h">Partie 4 · Test spécial passé</h3><p>Même format que le test en ligne, uniquement sur les temps du passé (Unit 3). Répondre, puis cliquer sur « Corriger ». <span class="pill b-en">Entraînement</span></p>';
 var S = T.story, n = 0;
-h += '<div class="ex"><h4>' + S.title + '</h4><p class="muted">' + S.intro + '</p><p style="line-height:2.4">' + S.text.replace(/\[(\d+)\] \(([^)]*)\)/g, function (m, i, v) {
-  return '<b>' + i + '</b> <input type="text" data-t="s' + (i - 1) + '" aria-label="Trou ' + i + '" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:9.5em;min-height:38px;padding:4px 8px"> (' + v + ')';
+h += '<div class="ex"><h4>' + S.title + '</h4><p class="muted">' + S.intro + '</p><p class="ptext">' + S.text.replace(/\[(\d+)\] \(([^)]*)\)/g, function (m, i, v) {
+  return '<b>' + i + '</b> <input type="text" data-t="s' + (i - 1) + '" aria-label="Trou ' + i + '" autocomplete="off" autocapitalize="off" spellcheck="false" class="trou"> (' + v + ')';
 }) + '</p><div data-f="s"></div></div>';
 var inp = function (id, w) { return '<input type="text" data-t="' + id + '" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:' + (w || '100%') + '">'; };
-h += '<div class="ex"><h4>' + T.fix.title + '</h4>' + T.fix.items.map(function (it, i) { return '<div style="margin:14px 0"><b>' + (i + 1) + '.</b> <i>' + esc(it[0]) + '</i><div class="row">' + inp("f" + i) + '</div><div data-fb="f' + i + '"></div></div>'; }).join("") + '</div>';
-h += '<div class="ex"><h4>' + T.conj.title + '</h4>' + T.conj.items.map(function (it, i) { return '<div style="margin:14px 0"><b>' + (i + 1) + '.</b> ' + esc(it[0]) + '<div class="row">' + inp("c" + i, "16em") + '</div><div data-fb="c' + i + '"></div></div>'; }).join("") + '</div>';
-h += '<div class="ex"><h4>' + T.mcq.title + '</h4>' + T.mcq.items.map(function (it, i) { return '<div style="margin:14px 0"><b>' + (i + 1) + '.</b> ' + esc(it[0]) + '<div class="row">' + it[1].map(function (o, j) { return '<label style="display:flex;gap:6px;align-items:center;min-height:40px;margin-right:12px"><input type="radio" name="m' + i + '" value="' + j + '"> ' + "abcd"[j] + '. ' + esc(o) + '</label>'; }).join("") + '</div><div data-fb="m' + i + '"></div></div>'; }).join("") + '</div>';
-h += '<div class="ex"><h4>' + T.key.title + '</h4>' + T.key.items.map(function (it, i) { return '<div style="margin:14px 0"><b>' + (i + 1) + '.</b> ' + esc(it[0]) + '<br><b>' + it[1] + '</b><br>' + esc(it[2]).replace("___", "<span class=\"muted\">…</span>") + '<div class="row">' + inp("k" + i, "16em") + '</div><div data-fb="k' + i + '"></div></div>'; }).join("") + '</div>';
+h += '<div class="ex"><h4>' + T.fix.title + '</h4>' + T.fix.items.map(function (it, i) { return '<div class="it"><b>' + (i + 1) + '.</b> <i>' + esc(it[0]) + '</i><div class="row">' + inp("f" + i) + '</div><div data-fb="f' + i + '"></div></div>'; }).join("") + '</div>';
+h += '<div class="ex"><h4>' + T.conj.title + '</h4>' + T.conj.items.map(function (it, i) { return '<div class="it"><b>' + (i + 1) + '.</b> ' + esc(it[0]) + '<div class="row">' + inp("c" + i, "16em") + '</div><div data-fb="c' + i + '"></div></div>'; }).join("") + '</div>';
+h += '<div class="ex"><h4>' + T.mcq.title + '</h4>' + T.mcq.items.map(function (it, i) { return '<div class="it"><b>' + (i + 1) + '.</b> ' + esc(it[0]) + '<div class="row">' + it[1].map(function (o, j) { return '<label class="radio"><input type="radio" name="m' + i + '" value="' + j + '"> ' + "abcd"[j] + '. ' + esc(o) + '</label>'; }).join("") + '</div><div data-fb="m' + i + '"></div></div>'; }).join("") + '</div>';
+h += '<div class="ex"><h4>' + T.key.title + '</h4>' + T.key.items.map(function (it, i) { return '<div class="it"><b>' + (i + 1) + '.</b> ' + esc(it[0]) + '<br><b>' + it[1] + '</b><br>' + esc(it[2]).replace("___", "<span class=\"muted\">…</span>") + '<div class="row">' + inp("k" + i, "16em") + '</div><div data-fb="k' + i + '"></div></div>'; }).join("") + '</div>';
 var total = S.gaps.length + T.fix.items.length + T.conj.items.length + T.mcq.items.length + T.key.items.length;
 var best = null; try { best = localStorage.getItem("en-passe-best"); } catch (e) {}
-h += '<div class="row"><button class="btn fill" id="testpassego">Corriger</button><button class="btn" id="testpassereset">Recommencer</button><span class="score" id="testpassesc">' + (best != null ? "Meilleur score : " + best + " / " + total : "") + '</span></div>';
+h += '<div class="row"><button class="btn fill" id="testpassego">Corriger</button><button class="btn" id="testpassereset">Recommencer</button><span class="score" id="testpassesc">' + (best != null ? "Meilleur score : " + best + " / " + total : "") + '</span></div>';
 root.innerHTML = h;
-var val = function (id) { var e = root.querySelector('[data-t="' + id + '"]'); return e ? e.value : ""; };
-var mark = function (ok_, a, why) { return (ok_ ? '<span class="good">✓ Juste</span>' : '<span class="bad">✗ Réponse attendue :</span> <b>' + esc(a) + '</b>') + ' <span class="why">— ' + why + '</span>'; };
+var val = function (id) { var e = root.querySelector('[data-t="' + id + '"]'); return e ? e.value : ""; };
+var mark = function (ok_, a, why) { return (ok_ ? '<span class="good">✓ Juste</span>' : '<span class="bad">✗ Réponse attendue :</span> <b>' + esc(a) + '</b>') + ' <span class="why">— ' + why + '</span>'; };
 document.getElementById("testpassego").addEventListener("click", function () {
   var sc = 0, fb = [];
-  S.gaps.forEach(function (g, i) { var r = ok(val("s" + i), g[0]); sc += r; var e = root.querySelector('[data-t="s' + i + '"]'); e.style.borderColor = r ? "var(--k-ok,#1d7a46)" : "var(--k-bad,#b42318)"; fb.push('<li>' + mark(r, g[0].join(" / "), g[1]) + '</li>'); });
+  S.gaps.forEach(function (g, i) { var r = ok(val("s" + i), g[0]); sc += r; var e = root.querySelector('[data-t="s' + i + '"]'); e.style.borderColor = r ? "var(--k-ok,#1d7a46)" : "var(--k-bad,#b42318)"; fb.push('<li>' + mark(r, g[0].join(" / "), g[1]) + '</li>'); });
   root.querySelector('[data-f="s"]').innerHTML = '<ol class="tight">' + fb.join("") + '</ol>';
   [["f", T.fix.items, 1, 2], ["c", T.conj.items, 1, 2], ["k", T.key.items, 3, 4]].forEach(function (z) {
     z[1].forEach(function (it, i) { var r = ok(val(z[0] + i), it[z[2]]); sc += r; root.querySelector('[data-fb="' + z[0] + i + '"]').innerHTML = mark(r, it[z[2]].join(" / "), it[z[3]]); });
   });
   T.mcq.items.forEach(function (it, i) {
-    var c = root.querySelector('input[name="m' + i + '"]:checked'), j = c ? +c.value : -1, r = j === it[2]; sc += r;
-    root.querySelector('[data-fb="m' + i + '"]').innerHTML = (r ? '<span class="good">✓ Juste</span>' : '<span class="bad">✗ Réponse : ' + "abcd"[it[2]] + '. ' + esc(it[1][it[2]]) + '</span>') + '<ul class="tight">' + it[3].map(function (t, k) { return '<li><b class="' + (k === it[2] ? "good" : "bad") + '">' + "abcd"[k] + '</b> ' + t + '</li>'; }).join("") + '</ul>';
+    var c = root.querySelector('input[name="m' + i + '"]:checked'), j = c ? +c.value : -1, r = j === it[2]; sc += r;
+    root.querySelector('[data-fb="m' + i + '"]').innerHTML = (r ? '<span class="good">✓ Juste</span>' : '<span class="bad">✗ Réponse : ' + "abcd"[it[2]] + '. ' + esc(it[1][it[2]]) + '</span>') + '<ul class="tight">' + it[3].map(function (t, k) { return '<li><b class="' + (k === it[2] ? "good" : "bad") + '">' + "abcd"[k] + '</b> ' + t + '</li>'; }).join("") + '</ul>';
   });
   if (best == null || sc > +best) { best = sc; try { localStorage.setItem("en-passe-best", sc); } catch (e) {} }
-  document.getElementById("testpassesc").textContent = "Score : " + sc + " / " + total + " (meilleur : " + best + ")";
+  document.getElementById("testpassesc").textContent = "Score : " + sc + " / " + total + " (meilleur : " + best + ")";
 });
 document.getElementById("testpassereset").addEventListener("click", function () { root.querySelectorAll("input[type=text]").forEach(function (e) { e.value = ""; e.style.borderColor = ""; }); root.querySelectorAll("input[type=radio]").forEach(function (e) { e.checked = false; }); root.querySelectorAll("[data-fb],[data-f]").forEach(function (e) { e.innerHTML = ""; }); });
 })();

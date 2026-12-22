@@ -1,8 +1,8 @@
-/* Onglet Temps : test en ligne (format Moodle), autonome */
+/* Onglet Temps : test en ligne (format Moodle), autonome */
 (function () {
 var T = {
 "story": {
-"title": "A. Texte à trous : conjuguer au futur (will, shall, be going to) ou au présent",
+"title": "A. Texte à trous : conjuguer au futur (will, shall, be going to) ou au présent",
 "intro": "Écrire la forme complète (avec le sujet si le trou le demande). Les formes contractées sont acceptées.",
 "text": "Tomorrow is Emma’s birthday. Her friends planned everything last week: they [1] (organise) a surprise party. “Who’s bringing the cake?” asks Tom. “Don’t worry, I [2] (bake) it!” says Lucy, who decides on the spot. The sky is very dark: it [3] (rain) soon. “[4] (I / call) the restaurant to book a table?” asks Ben. “Yes, please! And when Emma [5] (arrive), we [6] (shout) Surprise!” Ben is sure it [7] (be) a great evening. Lucy has checked her bank account and made her decision: she [8] (not / buy) an expensive present. “I promise I [9] (not / tell) Emma anything,” says Tom. “If she [10] (ask) me, I [11] (say) nothing!” Look out, Ben! You [12] (drop) the plates!",
 "gaps": [
@@ -42,7 +42,7 @@ var T = {
 "will shout",
 "are going to shout"
 ],
-"Résultat dans le futur : will (ou going to, car c’est prévu)."
+"Résultat dans le futur : will (ou going to, car c’est prévu)."
 ],
 [
 [
@@ -60,7 +60,7 @@ var T = {
 [
 "will not tell"
 ],
-"Promesse (I promise) → will ; won’t = will not."
+"Promesse (I promise) → will ; won’t = will not."
 ],
 [
 [
@@ -72,7 +72,7 @@ var T = {
 [
 "will say"
 ],
-"1er conditionnel : if + présent, will + base."
+"1er conditionnel : if + présent, will + base."
 ],
 [
 [
@@ -83,7 +83,7 @@ var T = {
 ]
 },
 "fix": {
-"title": "B. Chaque phrase contient une erreur : écrire la phrase correcte",
+"title": "B. Chaque phrase contient une erreur : écrire la phrase correcte",
 "items": [
 [
 "I will to call you tomorrow.",
@@ -190,9 +190,9 @@ var T = {
 0,
 [
 "Décision prise en parlant → will (I’ll).",
-"going to = décision prise avant ; ici on l’apprend à l’instant.",
-"Présent : n’exprime pas une décision future.",
-"Forme impossible : shall + base, sans to."
+"going to = décision prise avant ; ici on l’apprend à l’instant.",
+"Présent : n’exprime pas une décision future.",
+"Forme impossible : shall + base, sans to."
 ]
 ],
 [
@@ -205,10 +205,10 @@ var T = {
 ],
 1,
 [
-"will = décision prise sur le moment ; ici elle est déjà prise.",
+"will = décision prise sur le moment ; ici elle est déjà prise.",
 "Décision déjà prise → be going to.",
-"shall : seulement en question avec I / we.",
-"Présent simple : pas une intention."
+"shall : seulement en question avec I / we.",
+"Présent simple : pas une intention."
 ]
 ],
 [
@@ -238,8 +238,8 @@ var T = {
 0,
 [
 "Promesse → will (won’t).",
-"going to = intention ; une promesse se fait avec will.",
-"Présent : pas un engagement futur.",
+"going to = intention ; une promesse se fait avec will.",
+"Présent : pas un engagement futur.",
 "Forme incomplète."
 ]
 ],
@@ -254,9 +254,9 @@ var T = {
 1,
 [
 "Il faut le futur dans la proposition principale.",
-"1er conditionnel : if + présent, will + base.",
-"Present continuous : hors sujet ici.",
-"Prétérit : 2e conditionnel, sens différent."
+"1er conditionnel : if + présent, will + base.",
+"Present continuous : hors sujet ici.",
+"Prétérit : 2e conditionnel, sens différent."
 ]
 ],
 [
@@ -271,8 +271,8 @@ var T = {
 [
 "will = prédiction sans preuve.",
 "Preuve visible → be going to.",
-"shall : en question avec I / we seulement.",
-"Présent : sens faux."
+"shall : en question avec I / we seulement.",
+"Présent : sens faux."
 ]
 ]
 ]
@@ -296,7 +296,7 @@ var T = {
 [
 "Shall I carry"
 ],
-"Offre → Shall I + base ?"
+"Offre → Shall I + base ?"
 ],
 [
 "I’m sure she will pass the exam.",
@@ -305,7 +305,7 @@ var T = {
 [
 "think she will"
 ],
-"Prédiction sans preuve : I think + will."
+"Prédiction sans preuve : I think + will."
 ],
 [
 "Don’t worry, I won’t tell anyone. That’s a promise.",
@@ -345,38 +345,38 @@ function ok(input, answers) {
   return answers.some(function (a) { var n = variants(a)[0]; return v.indexOf(n) >= 0; });
 }
 var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); };
-var root = typeof document !== "undefined" ? document.getElementById("testfutur") : null;
+var root = typeof document !== "undefined" ? document.getElementById("testfutur") : null;
 if (typeof module !== "undefined") module.exports = { T: T, ok: ok };
 if (!root) return;
-var h = '<h3 id="testfutur-h" style="margin-top:32px">Partie 3 · Test spécial futur (will, shall, be going to)</h3><p>Même format que le test en ligne, uniquement sur le futur au programme. Répondre, puis cliquer sur « Corriger ». <span class="pill b-en">Entraînement</span></p>';
+var h = '<h3 id="testfutur-h">Partie 3 · Test spécial futur (will, shall, be going to)</h3><p>Même format que le test en ligne, uniquement sur le futur au programme. Répondre, puis cliquer sur « Corriger ». <span class="pill b-en">Entraînement</span></p>';
 var S = T.story, n = 0;
-h += '<div class="ex"><h4>' + S.title + '</h4><p class="muted">' + S.intro + '</p><p style="line-height:2.4">' + S.text.replace(/\[(\d+)\] \(([^)]*)\)/g, function (m, i, v) {
-  return '<b>' + i + '</b> <input type="text" data-t="s' + (i - 1) + '" aria-label="Trou ' + i + '" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:9.5em;min-height:38px;padding:4px 8px"> (' + v + ')';
+h += '<div class="ex"><h4>' + S.title + '</h4><p class="muted">' + S.intro + '</p><p class="ptext">' + S.text.replace(/\[(\d+)\] \(([^)]*)\)/g, function (m, i, v) {
+  return '<b>' + i + '</b> <input type="text" data-t="s' + (i - 1) + '" aria-label="Trou ' + i + '" autocomplete="off" autocapitalize="off" spellcheck="false" class="trou"> (' + v + ')';
 }) + '</p><div data-f="s"></div></div>';
 var inp = function (id, w) { return '<input type="text" data-t="' + id + '" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:' + (w || '100%') + '">'; };
-h += '<div class="ex"><h4>' + T.fix.title + '</h4>' + T.fix.items.map(function (it, i) { return '<div style="margin:14px 0"><b>' + (i + 1) + '.</b> <i>' + esc(it[0]) + '</i><div class="row">' + inp("f" + i) + '</div><div data-fb="f' + i + '"></div></div>'; }).join("") + '</div>';
-h += '<div class="ex"><h4>' + T.conj.title + '</h4>' + T.conj.items.map(function (it, i) { return '<div style="margin:14px 0"><b>' + (i + 1) + '.</b> ' + esc(it[0]) + '<div class="row">' + inp("c" + i, "16em") + '</div><div data-fb="c' + i + '"></div></div>'; }).join("") + '</div>';
-h += '<div class="ex"><h4>' + T.mcq.title + '</h4>' + T.mcq.items.map(function (it, i) { return '<div style="margin:14px 0"><b>' + (i + 1) + '.</b> ' + esc(it[0]) + '<div class="row">' + it[1].map(function (o, j) { return '<label style="display:flex;gap:6px;align-items:center;min-height:40px;margin-right:12px"><input type="radio" name="m' + i + '" value="' + j + '"> ' + "abcd"[j] + '. ' + esc(o) + '</label>'; }).join("") + '</div><div data-fb="m' + i + '"></div></div>'; }).join("") + '</div>';
-h += '<div class="ex"><h4>' + T.key.title + '</h4>' + T.key.items.map(function (it, i) { return '<div style="margin:14px 0"><b>' + (i + 1) + '.</b> ' + esc(it[0]) + '<br><b>' + it[1] + '</b><br>' + esc(it[2]).replace("___", "<span class=\"muted\">…</span>") + '<div class="row">' + inp("k" + i, "16em") + '</div><div data-fb="k' + i + '"></div></div>'; }).join("") + '</div>';
+h += '<div class="ex"><h4>' + T.fix.title + '</h4>' + T.fix.items.map(function (it, i) { return '<div class="it"><b>' + (i + 1) + '.</b> <i>' + esc(it[0]) + '</i><div class="row">' + inp("f" + i) + '</div><div data-fb="f' + i + '"></div></div>'; }).join("") + '</div>';
+h += '<div class="ex"><h4>' + T.conj.title + '</h4>' + T.conj.items.map(function (it, i) { return '<div class="it"><b>' + (i + 1) + '.</b> ' + esc(it[0]) + '<div class="row">' + inp("c" + i, "16em") + '</div><div data-fb="c' + i + '"></div></div>'; }).join("") + '</div>';
+h += '<div class="ex"><h4>' + T.mcq.title + '</h4>' + T.mcq.items.map(function (it, i) { return '<div class="it"><b>' + (i + 1) + '.</b> ' + esc(it[0]) + '<div class="row">' + it[1].map(function (o, j) { return '<label class="radio"><input type="radio" name="m' + i + '" value="' + j + '"> ' + "abcd"[j] + '. ' + esc(o) + '</label>'; }).join("") + '</div><div data-fb="m' + i + '"></div></div>'; }).join("") + '</div>';
+h += '<div class="ex"><h4>' + T.key.title + '</h4>' + T.key.items.map(function (it, i) { return '<div class="it"><b>' + (i + 1) + '.</b> ' + esc(it[0]) + '<br><b>' + it[1] + '</b><br>' + esc(it[2]).replace("___", "<span class=\"muted\">…</span>") + '<div class="row">' + inp("k" + i, "16em") + '</div><div data-fb="k' + i + '"></div></div>'; }).join("") + '</div>';
 var total = S.gaps.length + T.fix.items.length + T.conj.items.length + T.mcq.items.length + T.key.items.length;
 var best = null; try { best = localStorage.getItem("en-futur-best"); } catch (e) {}
-h += '<div class="row"><button class="btn fill" id="testfuturgo">Corriger</button><button class="btn" id="testfuturreset">Recommencer</button><span class="score" id="testfutursc">' + (best != null ? "Meilleur score : " + best + " / " + total : "") + '</span></div>';
+h += '<div class="row"><button class="btn fill" id="testfuturgo">Corriger</button><button class="btn" id="testfuturreset">Recommencer</button><span class="score" id="testfutursc">' + (best != null ? "Meilleur score : " + best + " / " + total : "") + '</span></div>';
 root.innerHTML = h;
-var val = function (id) { var e = root.querySelector('[data-t="' + id + '"]'); return e ? e.value : ""; };
-var mark = function (ok_, a, why) { return (ok_ ? '<span class="good">✓ Juste</span>' : '<span class="bad">✗ Réponse attendue :</span> <b>' + esc(a) + '</b>') + ' <span class="why">— ' + why + '</span>'; };
+var val = function (id) { var e = root.querySelector('[data-t="' + id + '"]'); return e ? e.value : ""; };
+var mark = function (ok_, a, why) { return (ok_ ? '<span class="good">✓ Juste</span>' : '<span class="bad">✗ Réponse attendue :</span> <b>' + esc(a) + '</b>') + ' <span class="why">— ' + why + '</span>'; };
 document.getElementById("testfuturgo").addEventListener("click", function () {
   var sc = 0, fb = [];
-  S.gaps.forEach(function (g, i) { var r = ok(val("s" + i), g[0]); sc += r; var e = root.querySelector('[data-t="s' + i + '"]'); e.style.borderColor = r ? "var(--k-ok,#1d7a46)" : "var(--k-bad,#b42318)"; fb.push('<li>' + mark(r, g[0].join(" / "), g[1]) + '</li>'); });
+  S.gaps.forEach(function (g, i) { var r = ok(val("s" + i), g[0]); sc += r; var e = root.querySelector('[data-t="s' + i + '"]'); e.style.borderColor = r ? "var(--k-ok,#1d7a46)" : "var(--k-bad,#b42318)"; fb.push('<li>' + mark(r, g[0].join(" / "), g[1]) + '</li>'); });
   root.querySelector('[data-f="s"]').innerHTML = '<ol class="tight">' + fb.join("") + '</ol>';
   [["f", T.fix.items, 1, 2], ["c", T.conj.items, 1, 2], ["k", T.key.items, 3, 4]].forEach(function (z) {
     z[1].forEach(function (it, i) { var r = ok(val(z[0] + i), it[z[2]]); sc += r; root.querySelector('[data-fb="' + z[0] + i + '"]').innerHTML = mark(r, it[z[2]].join(" / "), it[z[3]]); });
   });
   T.mcq.items.forEach(function (it, i) {
-    var c = root.querySelector('input[name="m' + i + '"]:checked'), j = c ? +c.value : -1, r = j === it[2]; sc += r;
-    root.querySelector('[data-fb="m' + i + '"]').innerHTML = (r ? '<span class="good">✓ Juste</span>' : '<span class="bad">✗ Réponse : ' + "abcd"[it[2]] + '. ' + esc(it[1][it[2]]) + '</span>') + '<ul class="tight">' + it[3].map(function (t, k) { return '<li><b class="' + (k === it[2] ? "good" : "bad") + '">' + "abcd"[k] + '</b> ' + t + '</li>'; }).join("") + '</ul>';
+    var c = root.querySelector('input[name="m' + i + '"]:checked'), j = c ? +c.value : -1, r = j === it[2]; sc += r;
+    root.querySelector('[data-fb="m' + i + '"]').innerHTML = (r ? '<span class="good">✓ Juste</span>' : '<span class="bad">✗ Réponse : ' + "abcd"[it[2]] + '. ' + esc(it[1][it[2]]) + '</span>') + '<ul class="tight">' + it[3].map(function (t, k) { return '<li><b class="' + (k === it[2] ? "good" : "bad") + '">' + "abcd"[k] + '</b> ' + t + '</li>'; }).join("") + '</ul>';
   });
   if (best == null || sc > +best) { best = sc; try { localStorage.setItem("en-futur-best", sc); } catch (e) {} }
-  document.getElementById("testfutursc").textContent = "Score : " + sc + " / " + total + " (meilleur : " + best + ")";
+  document.getElementById("testfutursc").textContent = "Score : " + sc + " / " + total + " (meilleur : " + best + ")";
 });
 document.getElementById("testfuturreset").addEventListener("click", function () { root.querySelectorAll("input[type=text]").forEach(function (e) { e.value = ""; e.style.borderColor = ""; }); root.querySelectorAll("input[type=radio]").forEach(function (e) { e.checked = false; }); root.querySelectorAll("[data-fb],[data-f]").forEach(function (e) { e.innerHTML = ""; }); });
 })();

@@ -1,0 +1,3 @@
+.perdu .sorties{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}
+.perdu .btn{background:#d8b36a;border-color:#d8b36a;color:#0b0d0c}.perdu .btn.sec{background:none;border-color:#4a544f;color:var(--sur-laque)}
+@media(min-width:68rem){.perdu .tete.accueil{min-height:32rem}.perdu .tete.accueil .scene{right:var(--bord)}}
