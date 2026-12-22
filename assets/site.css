@@ -163,7 +163,7 @@ tbody th{font-weight:620}
 .barre-marque{width:calc(var(--rail) + var(--gout) - 1.75rem)}
 .barre-nav{margin-left:-.8rem}
 .page main{min-height:calc(var(--tete,0px) + var(--rail-h,0px) + 1.5rem)}
-.rail{position:absolute;left:var(--bord);top:var(--tete,22rem);bottom:3rem;width:var(--rail)}
+.rail{position:absolute;left:var(--bord);top:var(--tete,clamp(23rem,32vw,31rem));bottom:3rem;width:var(--rail)}
 .rail-in{position:sticky;top:calc(var(--barre) + 1.25rem);max-height:calc(100dvh - var(--barre) - 2.5rem);overflow-y:auto;scrollbar-width:none;padding:.25rem 0}
 .rail-in::-webkit-scrollbar{display:none}
 .rail-in{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 var(--h,0rem),#000 calc(100% - var(--b,0rem)),transparent);mask-image:linear-gradient(to bottom,transparent,#000 var(--h,0rem),#000 calc(100% - var(--b,0rem)),transparent)}

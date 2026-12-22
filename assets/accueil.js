@@ -23,7 +23,7 @@ index.addEventListener('focusin', e => { const c = e.target.closest('[data-objet
 if (!SOURIS) sc.addEventListener('click', () => { const O = lignes.map(l => l.dataset.objet); montrer(O[(rangDe(la) + 1) % O.length]); });
 // les affiches suivantes sont prêtes avant le premier survol
 const chauffer = () => lignes.forEach(l => { const i = new Image(); i.src = '/assets/objets/' + l.dataset.objet + '-s.webp'; });
-addEventListener('load', () => { if (navigator.connection?.saveData) return; ('requestIdleCallback' in window ? requestIdleCallback : setTimeout)(() => { if (SOURIS) chauffer(); if (!CALME && S) setTimeout(() => S.cible(sc, 1, 1), 700); }); });
+addEventListener('load', () => { if (navigator.connection?.saveData) return; ('requestIdleCallback' in window ? requestIdleCallback : setTimeout)(() => { if (SOURIS) chauffer(); if (!CALME && S) setTimeout(() => { S.cible(sc, 1, 1); if (SOURIS) setTimeout(() => S.chauffer([...new Set([...document.querySelectorAll('[data-objet]')].map(e => e.dataset.objet))]), 2500); }, 700); }); });
 // progression de chaque synthèse
 let P = {}; try { P = JSON.parse(localStorage.getItem('s-prog')) || {}; } catch {}
 document.querySelectorAll('.piece[data-slug]').forEach(p => { const x = P[p.dataset.slug]; if (!x || !x.f || !x.t) return; const s = p.querySelector('.suivi'); s.querySelector('i').style.setProperty('--v', Math.min(1, x.f / x.t)); s.lastElementChild.textContent = x.t === 1 ? 'Maîtrisé' : x.f + ' sur ' + x.t + (x.f > 1 ? ' maîtrisés' : ' maîtrisé'); s.hidden = false; });

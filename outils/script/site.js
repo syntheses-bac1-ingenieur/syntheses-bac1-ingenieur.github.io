@@ -185,29 +185,37 @@ let moteur = null; const charger = () => moteur ??= import('/assets/objets.js').
 const actives = new Map(); let boucle = 0, avant = 0;
 const cible = async (el, on, tours = 0) => {
   if (CALME) return; let s = actives.get(el);
-  if (!s) { if (!on) return; s = { el, a: 0, v: 0, t: 0, dx: 0, dy: 0, X: 0, Y: 0, tours: 0 }; actives.set(el, s); const m = await charger(); if (!m || !actives.has(el)) { actives.delete(el); return; }
-    if (!s.c) { s.c = document.createElement('canvas'); s.x = s.c.getContext('2d'); s.m = m; } el.append(s.c); }
-  // l'objet d'une même scène peut changer (plateau de l'accueil)
-  if (s.m && s.nom !== el.dataset.objet) { s.nom = el.dataset.objet; s.duree = s.m.duree(s.nom); s.t = 0; } else if (tours && !s.v) s.t = 0;
-  s.v = on ? 1 : 0; s.tours = tours; if (!on) { s.X = s.Y = 0; } if (!boucle) { avant = performance.now(); boucle = requestAnimationFrame(image); }
+  if (!s) { if (!on) return; s = { el, a: 0, v: 0, t: 0, dx: 0, dy: 0, X: 0, Y: 0, tours: 0 }; actives.set(el, s); }
+  if (tours && !s.v) s.t = 0;
+  s.v = on ? 1 : 0; s.tours = tours; if (!on) s.X = s.Y = 0;
+  // moteur, forme et matières d'abord : l'affiche reste en place pendant ce temps, la page ne se fige pas
+  const nom = el.dataset.objet, m = s.nom === nom ? s.m : await charger(); if (m && s.nom !== nom) { const p = m.preparer(nom).catch(() => {}); if (s.nom && !m.pret(nom)) { s.nom = ''; s.a = 0; el.classList.remove('vif'); } await p; }
+  if (actives.get(el) !== s) return; if (!m || (!s.v && !s.m)) { actives.delete(el); return; } // le curseur est déjà reparti
+  if (!s.m) { s.m = m; s.c = document.createElement('canvas'); s.x = s.c.getContext('2d'); el.append(s.c); }
+  // l'objet d'une même scène peut changer (plateau de l'accueil) : seul le dernier demandé compte
+  if (s.nom !== nom && el.dataset.objet === nom) { s.nom = nom; s.duree = m.duree(nom); s.t = 0; }
+  if (!boucle) { avant = performance.now(); boucle = requestAnimationFrame(image); }
 };
 const image = t => {
   const dt = Math.max(0, Math.min(.05, (t - avant) / 1000)); // la première image peut porter une date antérieure à l'appel
   avant = t; boucle = 0;
   for (const [el, s] of actives) {
     if (!el.isConnected) { finir(el, s); continue; }
-    if (!s.m) continue; const r = el.getBoundingClientRect(), w = Math.round(r.width), h = Math.round(r.height); if (!w || r.bottom < -80 || r.top > innerHeight + 80) { if (!s.v) finir(el, s); continue; }
+    if (!s.nom) continue; const r = el.getBoundingClientRect(), w = Math.round(r.width), h = Math.round(r.height); if (!w || r.bottom < -80 || r.top > innerHeight + 80) { if (!s.v) finir(el, s); continue; }
     s.a += (s.v - s.a) * (1 - Math.exp(-dt * (s.v ? 5 : 7))); s.dx += (s.X - s.dx) * (1 - Math.exp(-dt * 5)); s.dy += (s.Y - s.dy) * (1 - Math.exp(-dt * 5)); s.t += dt;
     if (s.tours && s.t > s.duree * s.tours) s.v = 0;
     const d = Math.min(devicePixelRatio || 1, 2), W = Math.round(w * d), Hh = Math.round(h * d); if (s.c.width !== W || s.c.height !== Hh) { s.c.width = W; s.c.height = Hh; }
-    const src = s.m.rendre(el.dataset.objet, w, h, d, (s.t / s.duree) % 1, s.a, s.dx, s.dy); s.x.clearRect(0, 0, W, Hh); s.x.drawImage(src, 0, 0, W, Hh); el.classList.add('vif');
+    const src = s.m.rendre(s.nom, w, h, d, (s.t / s.duree) % 1, s.a, s.dx, s.dy); s.x.clearRect(0, 0, W, Hh); s.x.drawImage(src, 0, 0, W, Hh); el.classList.add('vif');
     if (!s.v && s.a < .004 && Math.abs(s.dx) < .004) finir(el, s);
   }
   if (actives.size && !document.hidden) boucle = requestAnimationFrame(image);
 };
 const finir = (el, s) => { el.classList.remove('vif'); s.c?.remove(); actives.delete(el); };
 document.addEventListener('visibilitychange', () => { if (!document.hidden && actives.size && !boucle) { avant = performance.now(); boucle = requestAnimationFrame(image); } });
-window.S_SCENE = { cible, charger };
+// au repos, prépare d'avance les objets que le curseur peut atteindre
+const repos = f => 'requestIdleCallback' in window ? requestIdleCallback(f, { timeout: 4000 }) : setTimeout(f, 300);
+const chauffer = noms => repos(async () => { const m = await charger(), n = noms.shift(); if (!m || !n) return; await m.preparer(n).catch(() => {}); chauffer(noms); });
+window.S_SCENE = { cible, charger, chauffer };
 const armer = (r = document) => $$('.scene[data-objet]:not([data-arme])', r).forEach(el => {
   el.dataset.arme = ''; const zone = el.closest('[data-zone]') || el;
   if (SOURIS) {

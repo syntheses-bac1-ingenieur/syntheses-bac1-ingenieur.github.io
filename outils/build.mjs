@@ -21,7 +21,7 @@ export const sansDouble=h=>h.replace(/(<span[^>]*class="k-n"[^>]*>\s*(\d+)\s*<\/
 export const sortirTetes=(h,o)=>h.replace(/<div class="(k-wrap|wrap)">\s*<(header|div) class="(k-chead|k-intro|chead)">([\s\S]*?)<\/\2>/g,(m,w,t,c,x)=>{const d=[];x=x.replace(/<details class="k-more">[\s\S]*?<\/details>/g,y=>(d.push(y),''));return `<${t} class="${c} tete${c==='k-intro'?' accueil':''}">${scene(o)}<div class="k-wrap">${x}</div></${t}><div class="${w}">${d.join('')}`});
 const theme=`<script>try{localStorage.getItem('s-theme')==='nuit'&&(document.documentElement.dataset.theme='nuit')}catch(e){}</script>`;
 // numéro de version des feuilles et des scripts : empreinte de leur contenu, pour que les navigateurs ne gardent pas l'ancienne copie
-const EMPREINTE=(()=>{const h=createHash('sha1');for(const d of ['style','script','site','pages'])for(const f of fs.readdirSync(ICI+d).sort())if(/\.(css|js|mjs|json)$/.test(f))h.update(fs.readFileSync(ICI+d+'/'+f));return h.digest('hex').slice(0,8)})();
+const EMPREINTE=(()=>{const h=createHash('sha1');for(const d of ['style','script','site','pages'])for(const f of fs.readdirSync(ICI+d).sort())if(/\.(css|js|mjs|json)$/.test(f))h.update(fs.readFileSync(ICI+d+'/'+f));h.update(fs.readFileSync(ICI+'../assets/objets.js'));return h.digest('hex').slice(0,8)})();
 const V=()=>EMPREINTE;
 export const jsonld=o=>`\n<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org',...o})}</script>`;
 export const tete=({titre,desc,url,css=[],image='/assets/partage.png',extra='',attrs='lang="fr"'})=>`<!DOCTYPE html>
@@ -109,5 +109,5 @@ ${main}
 </html>
 `;ecrire(OUT+(p.sortie||p.url.slice(1)+'index.html'),doc);ecrire(OUT+`assets/${p.fichier}.css`,comp(p.css||''));if(p.js)ecrire(OUT+`assets/${p.fichier}.js`,p.js);return p}
 export const SITE=['accueil','videos','commentaires','introuvable'];
-export function commun(){feuilleCommune();ecrire(OUT+'assets/site.js',lire(ICI+'script/site.js'))}
+export function commun(){feuilleCommune();ecrire(OUT+'assets/site.js',remplacer(lire(ICI+'script/site.js'),"/assets/objets.js'",`/assets/objets.js?v=${V()}'`))}
 if(process.argv[1]&&process.argv[1].endsWith('build.mjs')){commun();const D=(PRIVE||ICI)+'pages';const L=process.argv.slice(2).length?process.argv.slice(2):[...(PRIVE?[]:SITE.filter(s=>fs.existsSync(ICI+`site/${s}.mjs`))),...fs.readdirSync(D).filter(f=>f.endsWith('.mjs')).map(f=>f.slice(0,-4))];for(const s of L){if(SITE.includes(s)){await pageSite(s);console.log('✓',s);continue}await synthese(s);console.log('✓',s,(fs.statSync(OUT+`cours/${s}/index.html`).size/1024|0)+' Ko, css',(fs.statSync(OUT+`cours/${s}/page.css`).size/1024).toFixed(1)+' Ko')}}
