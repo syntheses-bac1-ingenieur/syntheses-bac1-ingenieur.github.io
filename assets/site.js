@@ -190,7 +190,7 @@ const charger = () => {
   if (moteur) return moteur; const c = document.createElement('canvas'); let gl = null;
   try { gl = c.getContext('webgl2', { alpha: true, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true }); } catch {}
   if (!gl || logiciel(gl)) { couper(); return moteur; } c.addEventListener('webglcontextlost', couper);
-  return moteur = import('/assets/objets.js?v=a1337f8b').then(m => { m.brancher(c, gl); return m; }).catch(() => null);
+  return moteur = import('/assets/objets.js?v=99c20d9b').then(m => { m.brancher(c, gl); return m; }).catch(() => null);
 };
 const cible = async (el, on, tours = 0) => {
   if (CALME) return; let s = actives.get(el);
