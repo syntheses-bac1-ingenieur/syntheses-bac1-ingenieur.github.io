@@ -8,7 +8,14 @@ const copies = () => caches.open('syntheses');
 addEventListener('install', e => e.waitUntil((async () => {
   const c = await copies();
   // le navigateur vérifie chaque empreinte : la copie ne mélange jamais deux versions du site
-  await Promise.all(Object.keys(FICHIERS).map(async u => { if (!await c.match(cle(u))) await c.put(cle(u), await fetch(u, { cache: 'no-cache', integrity: FICHIERS[u] })); }));
+  const R = await Promise.allSettled(Object.keys(FICHIERS).map(async u => {
+    if (await c.match(cle(u))) return;
+    const r = await fetch(u, { cache: 'no-cache', integrity: FICHIERS[u] });
+    await c.delete(cle(u)); // Safari ignore, sans erreur, l'écriture d'une entrée connue mais illisible
+    await c.put(cle(u), r);
+  }));
+  // un seul échec : copie non déclarée prête, et la page suivante ne redemande que ce qui manque
+  const rate = R.find(r => r.status === 'rejected'); if (rate) throw rate.reason;
   await skipWaiting();
 })()));
 
