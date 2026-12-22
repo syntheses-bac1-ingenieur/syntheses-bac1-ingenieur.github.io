@@ -1,0 +1,78 @@
+// Assemble le site statique : node build.mjs [slug…]
+import fs from 'node:fs';import path from 'node:path';import {pathToFileURL,fileURLToPath} from 'node:url';
+import {appliquer,NUIT,LAQUE} from './style/recettes.mjs';import {variables,inline} from './style/icones.mjs';
+const ICI=path.dirname(fileURLToPath(import.meta.url))+'/';
+// PRIVE=dossier : pages et sources gardées hors du dépôt public. OUT=dossier : destination (racine du dépôt par défaut).
+const PRIVE=process.env.PRIVE?path.resolve(process.env.PRIVE)+'/':null;export const OUT=process.env.OUT?path.resolve(process.env.OUT)+'/':path.resolve(ICI,'..')+'/';
+const lire=f=>fs.readFileSync(f,'utf8'),ecrire=(f,t)=>{fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,t)};
+const BASE='https://syntheses-bac1-ingenieur.github.io';
+const comp=c=>c.replace(/\/\*[\s\S]*?\*\//g,'').replace(/\n\s*/g,'\n').replace(/\n{2,}/g,'\n').trim();
+// ---------- outils HTML (texte, sans re-sérialiser le document) ----------
+export function element(h,re,depuis=0){const m=new RegExp(re.source,re.flags.replace('g','')).exec(h.slice(depuis));if(!m)return null;const a=depuis+m.index,tag=/^<([a-zA-Z][\w-]*)/.exec(h.slice(a))[1];const r=new RegExp(`<(/?)${tag}\\b[^>]*?(/?)>`,'gi');r.lastIndex=a;let d=0,x,o=0;while((x=r.exec(h))){if(x[2]&&!x[1])continue;if(!x[1]){if(!d)o=r.lastIndex;d++}else if(--d===0)return{debut:a,fin:r.lastIndex,tag,ouvrante:h.slice(a,o),dedans:h.slice(o,x.index),tout:h.slice(a,r.lastIndex)}}throw new Error('balise non fermée '+re)}
+export const oter=(h,re)=>{const e=element(h,re);if(!e)throw new Error('introuvable '+re);return h.slice(0,e.debut)+h.slice(e.fin)};
+export const oterTous=(h,re)=>{let e;while((e=element(h,re)))h=h.slice(0,e.debut)+h.slice(e.fin);return h};
+export const remplacer=(h,a,b)=>{const n=typeof a==='string'?h.split(a).length-1:(h.match(new RegExp(a.source,a.flags.includes('g')?a.flags:a.flags+'g'))||[]).length;if(!n)throw new Error('absent : '+String(a).slice(0,90));return h.replace(a,b)};
+export const scene=o=>`<div class="scene" data-objet="${o}" aria-hidden="true"><img src="/assets/objets/${o}.webp" srcset="/assets/objets/${o}-s.webp 480w, /assets/objets/${o}.webp 960w" sizes="(min-width:68rem) 34vw, 25rem" width="960" height="720" alt="" decoding="async"></div>`;
+// en-têtes : ajoute la classe et l'objet
+export const tetes=(h,o)=>h.replace(/<(header|div) class="k-chead( [^"]*)?">/g,(m,t,c='')=>`<${t} class="k-chead tete${c}">${scene(o)}`);
+const theme=`<script>try{localStorage.getItem('s-theme')==='nuit'&&(document.documentElement.dataset.theme='nuit')}catch(e){}</script>`;
+const V=()=>process.env.V||'1';
+export const tete=({titre,desc,url,css=[],image='/assets/partage.png',extra='',attrs='lang="fr"'})=>`<!DOCTYPE html>
+<html ${attrs}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${titre}</title>
+<meta name="description" content="${desc.replaceAll('"','&quot;')}">
+<link rel="canonical" href="${BASE}${url}">
+<meta name="theme-color" content="#0b0d0c">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Synthèses de Bac 1 · Ingénieur de gestion"><meta property="og:title" content="${titre.replaceAll('"','&quot;')}"><meta property="og:description" content="${desc.replaceAll('"','&quot;')}"><meta property="og:url" content="${BASE}${url}"><meta property="og:image" content="${BASE}${image}"><meta property="og:locale" content="fr_BE">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icone-180.png">
+<link rel="preload" href="/assets/polices/synthese-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=${V()}">${css.map(c=>`<link rel="stylesheet" href="${c}?v=${V()}">`).join('')}
+${theme}${extra}
+</head>`;
+export const SIGMA=`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h16v5.4h-2.5V5.6H8.6l6.3 6.4-6.3 6.4h8.9v-2.8H20V21H4v-1.9l7-7.1-7-7.1z"/></svg>`;
+export const barre=(actif,plan='')=>`<a class="evite" href="#main">Aller au contenu</a>
+<header class="barre topbar"><a class="barre-marque" href="/" aria-label="Synthèses, accueil">${SIGMA}<span>Synthèses</span></a>${plan?`<button class="barre-plan" type="button" aria-expanded="false" aria-controls="plan" aria-label="Chapitres"><span>${plan}</span></button>`:''}<nav class="barre-nav" aria-label="Site">${[['/','Cours','cours'],['/videos/','Vidéos','videos'],['/commentaires/','Commentaires','commentaires']].map(([u,t,k])=>`<a href="${u}"${k===actif?' aria-current="'+(plan?'true':'page')+'"':''}>${t}</a>`).join('')}</nav><button class="barre-cherche" type="button" aria-label="Rechercher"><i class="ic" style="--i:var(--ic-loupe)"></i><span>Rechercher</span><kbd>Ctrl K</kbd></button><button class="barre-theme" type="button" aria-pressed="false" aria-label="Passer en lecture de nuit"><i class="ic"></i></button></header>`;
+export const IG='<a href="https://www.instagram.com/krtl.erkan/" target="_blank" rel="noopener">@krtl.erkan</a>';
+export const avert=(quoi='Ces synthèses peuvent')=>`<p class="avert" role="note"><b>${quoi} contenir des erreurs</b> : reste attentif et vérifie avec ton cours. Une erreur repérée ? Contacte-moi sur Instagram : ${IG}</p>`;
+// typographie française : espaces insécables devant : ; ? ! » et après « (texte statique seulement)
+export const insecables=h=>h.split(/(<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<math\b[\s\S]*?<\/math>|<svg\b[\s\S]*?<\/svg>|<textarea\b[\s\S]*?<\/textarea>|<[^>]+>)/).map((x,i)=>i%2?x:x.replace(/ ([:;?!»%€])(?=[\s.,)<]|$)/g,'\u00a0$1').replace(/« /g,'«\u00a0')).join('');
+export const fleches=h=>h.replace(/(<a\b[^>]*class="k-prev"[^>]*>)\s*←\s*/g,'$1').replace(/(<div class="k-pager">[\s\S]*?<\/div>)/g,x=>x.replace(/\s*→\s*(?=<\/a>)/g,''));
+// ---------- feuilles ----------
+export function feuilleCommune(){let c=lire(ICI+'style/site.css');c=c.replace('NUIT',NUIT).replace('/* icônes : ICONES */',`:root{${variables()}}`);ecrire(OUT+'assets/site.css',comp(c))}
+export function feuillePage(p){const al=p.alias?Object.entries(p.alias).map(([k,v])=>`--${k}:${v}`).join(';'):'';const jetons=LAQUE+(al?al+';':'');let c='';if(al)c+=`:root{${al}}\n`;
+  for(const [n,sel,o={}] of p.recettes||[]){c+=appliquer(n,sel,n==='outil'?{JETONS:jetons,...o}:o)+'\n'}
+  c+=(p.css||'').replaceAll('LAQUE;',jetons);return comp(c)}
+// ---------- synthèse ----------
+export function plan(p){const L=p.plan;return `<ol class="plan"${p.mode?` data-mode="${p.mode}"`:''}>${L.map((c,i)=>`<li data-vue="${c.vue||''}" data-rang="${i}"${c.bouton?` data-bouton="${c.bouton}"`:''}${c.compte===0?' data-compte="0"':''}><a href="${c.h}"><span class="num">${c.n??''}</span><span>${c.t}</span><i class="ic fait"></i></a></li>`).join('')}</ol>`}
+export async function synthese(slug){
+  const RAC=PRIVE&&fs.existsSync(PRIVE+`pages/${slug}.mjs`)?PRIVE:ICI,f=RAC+`pages/${slug}.mjs`,p=(await import(pathToFileURL(f)+'?'+fs.statSync(f).mtimeMs)).default;
+  let h=lire(RAC+`sources/${p.source||slug}/index.html`);const attrs=(/<html([^>]*)>/.exec(h)[1].trim()||'lang="fr"');
+  h=h.slice(h.indexOf('>',h.indexOf('<body'))+1,h.lastIndexOf('</body>'));
+  h=h.replace(/<style\b[\s\S]*?<\/style>/g,'').replace(/\uFE0F/g,'');
+  const r=p.html({h,element,oter,oterTous,remplacer,tetes,scene});// → {main, rail, pied, avant, scripts}
+  // identifiants stables pour les sections dépliables sans id
+  const url=`/cours/${slug}/`,pl=plan(p);
+  const doc=`${tete({titre:`${p.onglet} · Synthèses Bac 1 IG`,desc:p.desc,url,css:[`${url}page.css`],attrs})}
+<body class="page-synthese" data-p="${slug}">
+${avert(p.quoi)}
+${barre('cours',p.court)}
+${r.avant||''}<div class="page">
+<aside class="rail" id="plan" aria-label="Chapitres"><div class="rail-in"><button class="rail-ferme" type="button" aria-label="Fermer"><i class="ic" style="--i:var(--ic-croix)"></i></button><p class="rail-titre"><a href="${p.debut||'#'}">${p.court}</a></p><div class="avance"><i></i></div><p class="avance-t" data-vide="${p.vide||''}"></p>${r.railTete||''}${pl}<div class="rail-pied">${(p.liens||[]).map(([u,i,t])=>`<a href="${u}"><i class="ic" style="--i:var(--ic-${i})"></i>${t}</a>`).join('')}<a href="/commentaires/?page=${slug}"><i class="ic" style="--i:var(--ic-signaler)"></i>Signaler une erreur</a></div>${r.rail||''}</div></aside>
+${insecables(fleches(r.main))}
+<footer class="pied"><div class="col">${r.pied||''}<p>Projet imaginé et tenu à jour par <b>Erkan</b>, étudiant en bachelier ingénieur de gestion à l’UMONS.</p><nav aria-label="Pied de page"><a href="/">Toutes les synthèses</a><a href="/videos/">Vidéos</a><a href="/commentaires/?page=${slug}">Commentaires</a></nav></div></footer>
+</div>
+${r.scripts}
+<script src="/assets/site.js?v=${V()}" defer></script>
+</body>
+</html>
+`;
+  if(/claude\.ai|claudeusercontent/.test(doc.replace(/<script[\s\S]*?<\/script>/g,'')))console.log('  ! lien claude.ai restant dans',slug);
+  if(/light-dark\(/.test(doc))console.log('  ! light-dark() restant dans',slug);
+  ecrire(OUT+`cours/${slug}/index.html`,doc);ecrire(OUT+`cours/${slug}/page.css`,feuillePage(p));
+  for(const x of p.fichiers||[])fs.cpSync(RAC+`sources/${p.source||slug}/${x}`,OUT+`cours/${slug}/${x}`,{recursive:true});
+  return p}
+export function commun(){feuilleCommune();ecrire(OUT+'assets/site.js',lire(ICI+'script/site.js'))}
+if(process.argv[1]&&process.argv[1].endsWith('build.mjs')){commun();const D=(PRIVE||ICI)+'pages';const L=process.argv.slice(2).length?process.argv.slice(2):fs.readdirSync(D).filter(f=>f.endsWith('.mjs')).map(f=>f.slice(0,-4));for(const s of L){await synthese(s);console.log('✓',s,(fs.statSync(OUT+`cours/${s}/index.html`).size/1024|0)+' Ko, css',(fs.statSync(OUT+`cours/${s}/page.css`).size/1024).toFixed(1)+' Ko')}}

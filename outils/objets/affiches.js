@@ -1,0 +1,5 @@
+// Affiches fixes (WebP transparent) : même code, même angle que l'animation → aucun saut au survol.
+const {chromium}=require('playwright');const fs=require('fs');(async()=>{const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const g=await b.newPage();g.on('pageerror',e=>console.log('ERREUR',e.message));await g.goto('http://localhost:8790/planche.html');await g.waitForFunction('window.pret');
+const noms=await g.evaluate(async()=>{const m=await import('./dist/objets.js');window.M=m;return m.NOMS});let T=0;
+for(const n of noms)for(const[suf,w,h,q]of[['',480,360,.86],['-s',240,180,.84]]){const u=await g.evaluate(([n,w,h,q])=>{const c=M.rendre(n,w,h,2,0,0);const d=document.createElement('canvas');d.width=w*2;d.height=h*2;d.getContext('2d').drawImage(c,0,0);return d.toDataURL('image/webp',q)},[n,w,h,q]);const B=Buffer.from(u.split(',')[1],'base64');fs.writeFileSync(`affiches/${n}${suf}.webp`,B);T+=B.length;if(!suf)console.log(n,(B.length/1024).toFixed(0)+' Ko')}
+console.log('total',(T/1024).toFixed(0)+' Ko');await b.close()})();

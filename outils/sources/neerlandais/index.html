@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+
+<html data-key="nl-k-done" lang="fr">
+<head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Nederlands Thema 1</title><style>
+/* VOICE everyday study aid: calm, exact, nothing decorative
+   IDEA a pocket Dutch-French dictionary: red cover, thumb-index tabs, ruled index cards
+   PICTURE the live index card on each tab: flashcard, conjugation card, sentence strip, quiz card, de/het card
+   COLOUR white paper and ink; dictionary red leads; de-blue supports; highlighter yellow marks endings
+   TYPE var(--k-font) for headwords and titles + var(--k-font) for text and controls
+   LAYOUT red band with title and sticky tab row; card beside its controls from 860px, stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141312);--ink:light-dark(#18150f,#f2eee8);--mute:light-dark(#5f584f,#aca499);--line:light-dark(#e7e2db,#2f2c28);--line2:light-dark(#cdc6bc,#4b4640);--soft:light-dark(#f6f3ef,#1d1b19);--card:light-dark(#ffffff,#1b1917);--rule:light-dark(#d9e4f6,#25303d);--red:light-dark(#c8102e,#ff6075);--band:light-dark(#b70f2b,#8a0b21);--blue:light-dark(#2453c7,#8aaaff);--hl:light-dark(#ffe45c,#6a5600);--ok:light-dark(#11703a,#72d89d);--okbg:light-dark(#e7f5ec,#12271b);--badbg:light-dark(#fdebee,#2f1418);--warn:light-dark(#8a5a00,#f2c063)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--k-font),system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+.top{background:var(--band);color:#fff}
+.top .wrap{padding-top:26px;padding-bottom:16px}
+.top h1{font:700 clamp(30px,4.6vw,46px)/1.05 var(--k-font),Georgia,serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.top p{margin:8px 0 0;color:#ffe2e6;max-width:68ch}
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--band)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:6px}
+nav.tabs .wrap::-webkit-scrollbar{display:none}
+nav.tabs a{flex:none;color:#fff;text-decoration:none;font-weight:600;padding:10px 14px;border-radius:10px 10px 0 0;min-height:46px;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.13);white-space:nowrap}
+nav.tabs a small{font-weight:400;opacity:.85;font-size:13px}
+nav.tabs a[aria-current=page]{background:var(--bg);color:var(--red)}
+nav.tabs a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.view{padding-top:clamp(24px,4vw,44px);padding-bottom:64px}
+h2{font:700 clamp(30px,3.8vw,42px)/1.05 var(--k-font),Georgia,serif;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+h3{font:700 23px/1.2 var(--k-font),Georgia,serif;letter-spacing:-.01em;margin:44px 0 12px;text-wrap:balance}
+h4{font:700 17px/1.3 var(--k-font),sans-serif;margin:0}
+p{margin:8px 0}
+.lead{color:var(--mute);margin:0 0 22px;max-width:72ch}
+.src{color:var(--mute);font-size:14px;font-weight:400}
+i[lang=nl],.nl{font-style:italic}
+mark,.hl{background:linear-gradient(transparent 12%,var(--hl) 12% 88%,transparent 88%);color:inherit;padding:0 .05em}
+.v{color:var(--red);font-weight:700;font-style:normal}
+.s{color:var(--blue);font-weight:700;font-style:normal}
+.de{color:var(--blue);font-weight:700}
+.het{color:var(--red);font-weight:700}
+.note{font-size:15px;color:var(--mute)}
+.warn{color:var(--warn);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{font:600 16px/1.1 var(--k-font),sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--line2);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.btn:hover{border-color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--mute)}
+.btn.ghost:hover{color:var(--ink)}
+.btn[disabled]{opacity:.45;cursor:default}
+:is(.btn,.opt,.tok,select,input,summary,.icard,.seg button,.dh-btns button):focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+select,input.txt{font:16px var(--k-font),sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line2);border-radius:8px;min-height:44px;padding:8px 10px;width:100%}
+label.lbl{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--red);flex:none}
+.seg{display:inline-flex;border:1.5px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{min-height:42px;padding:0 14px;border:0;background:transparent;color:var(--ink);font:600 15px var(--k-font),sans-serif;cursor:pointer}
+.seg button+button{border-left:1.5px solid var(--line2)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.meter{height:10px;border-radius:6px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+.panel{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card)}
+.icard{position:relative;background-color:var(--card);border:1px solid var(--line2);border-radius:16px;padding:16px 22px 22px;min-height:310px;box-shadow:0 1px 0 var(--line2),0 14px 28px -22px rgba(0,0,0,.45);background-image:linear-gradient(var(--card),var(--card)),repeating-linear-gradient(180deg,transparent 0 35px,var(--rule) 35px 36px);background-size:100% 56px,100% 100%;background-repeat:no-repeat,repeat;outline:none}
+.icard.plain{background-image:none}
+.icard::before{content:"";position:absolute;left:0;right:0;top:56px;height:2px;background:var(--red)}
+.c-sec{margin:0;height:24px;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-word{font:700 clamp(26px,4vw,38px)/1.15 var(--k-font),Georgia,serif;letter-spacing:-.01em;margin:42px 0 10px;overflow-wrap:anywhere}
+.c-word.sm{font-size:clamp(19px,2.6vw,23px);color:var(--mute);margin-top:40px}
+.c-ans{font:600 clamp(21px,3vw,27px)/1.3 var(--k-font),sans-serif;color:var(--blue);margin:8px 0;overflow-wrap:anywhere}
+.c-hint{color:var(--mute);font-size:14px;margin-top:18px}
+.c-tag{display:inline-block;font-size:13px;font-weight:600;color:var(--ok);border:1px solid currentColor;border-radius:20px;padding:2px 10px}
+.face{animation:turn .22s ease-out}
+.icard .back{display:none}
+.icard.flipped .front{display:none}
+.icard.flipped .back{display:block}
+@keyframes turn{from{transform:perspective(700px) rotateX(55deg);opacity:.2}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.face{animation:none}.meter i{transition:none}}
+.fc-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;align-items:start}
+.fc-act{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) auto;gap:8px;margin-top:12px}
+.fc-meta{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute);margin:10px 2px 0}
+.opts{display:grid;gap:10px;margin-top:6px}
+.opt{font:600 17px/1.3 var(--k-font),sans-serif;text-align:left;min-height:48px;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line2);background:var(--card);color:var(--ink);cursor:pointer}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--red);background:var(--badbg)}
+.q-score{font:700 56px/1 var(--k-font),serif;margin:30px 0 16px}
+.fb{min-height:1.6em;font-weight:600;margin:10px 0 0}
+.fb.ok{color:var(--ok)}
+.fb.bad{color:var(--red)}
+.fb.near{color:var(--warn)}
+.vlist{margin-top:34px}
+.vtools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;margin-bottom:8px}
+.vtbl{width:100%;border-collapse:collapse;table-layout:fixed}
+.vtbl td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.vtbl td:first-child{width:50%;font-weight:600}
+.vtbl tr.grp th{text-align:left;font:700 16px var(--k-font),Georgia,serif;color:var(--red);padding:20px 10px 6px;border-bottom:2px solid var(--red)}
+.vtbl .empty{color:var(--mute);text-align:center;padding:24px}
+.hidefr td.fr{color:transparent;background:var(--soft);cursor:pointer}
+.hidefr tr.show td.fr{color:inherit;background:transparent}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:14px}
+.rule{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--card)}
+.rule ul,.rule ol{margin:8px 0;padding-left:20px}
+.rule li{margin:3px 0}
+.rule h4{margin-bottom:4px}
+.scroll{overflow-x:auto}
+.tbl{border-collapse:collapse;width:100%;font-size:15px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.tbl thead th{font-weight:700;border-bottom:2px solid var(--ink)}
+.tbl td.k{font-weight:600;white-space:nowrap}
+.corr{display:inline-block;white-space:nowrap;font-size:13px;font-weight:600;color:var(--red);border:1px solid currentColor;border-radius:20px;padding:0 7px;margin-left:4px;vertical-align:1px}
+.xtra{display:inline-block;font-size:13px;color:var(--mute);border:1px solid var(--line2);border-radius:20px;padding:0 7px;margin-left:4px}
+.ex{border-top:2px solid var(--ink);padding-top:14px;margin-top:30px}
+.ex-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline}
+.ex-note{color:var(--mute);font-size:15px}
+ol.fill{padding-left:26px;margin:12px 0}
+ol.fill li{margin:6px 0;line-height:2.1}
+.ptext{line-height:2.25;margin:12px 0}
+input.blank{font:16px var(--k-font),sans-serif;color:var(--ink);background:var(--soft);border:0;border-bottom:2px solid var(--line2);border-radius:4px 4px 0 0;padding:3px 6px;margin:0 3px;min-height:34px;max-width:100%}
+input.blank.ok{border-color:var(--ok);background:var(--okbg)}
+input.blank.near{border-color:var(--warn);background:var(--okbg)}
+input.blank.bad{border-color:var(--red);background:var(--badbg)}
+input.blank.shown{border-color:var(--blue);color:var(--blue);font-weight:600}
+.ex-b{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.ex-score{font-weight:600;margin-left:4px}
+.matchlist{columns:2 260px;column-gap:24px;margin:8px 0;padding-left:0;list-style:none}
+.matchlist li{break-inside:avoid;margin:3px 0}
+details.d{border-top:1px solid var(--line)}
+details.d:last-of-type{border-bottom:1px solid var(--line)}
+details.d>summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center;gap:10px;list-style:none;padding:8px 0}
+details.d>summary::-webkit-details-marker{display:none}
+details.d>summary::before{content:"+";flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center;font-weight:700;color:var(--red)}
+details.d[open]>summary::before{content:"−"}
+details.d>summary .src{margin-left:auto;white-space:nowrap}
+details.d>div{padding:0 0 18px 36px}
+details.mini>summary{cursor:pointer;color:var(--blue);font-weight:600;min-height:36px;display:inline-flex;align-items:center}
+.ans{font-weight:700;color:var(--blue)}
+.dlg p{margin:4px 0}
+.dlg b{display:inline-block;min-width:6.5em}
+.model.dlg p{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:0 8px}
+.model.dlg b{min-width:0}
+.strip{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:4px 0 14px}
+.chip{display:inline-flex;flex-direction:column;justify-content:center;border-radius:9px;padding:4px 11px 6px;border:1.5px solid var(--line2);background:var(--card);font-weight:600;font-size:17px;line-height:1.25}
+.chip small{font:600 13px/1.2 var(--k-font),sans-serif;color:var(--mute)}
+.chip.v{background:var(--red);border-color:var(--red);color:#fff}
+.chip.v small{color:#ffdde2}
+.chip.s{border-color:var(--blue);color:var(--blue)}
+.chip.p1{border-color:var(--ink)}
+.chip.r{background:var(--soft);border-color:var(--line)}
+.chip.p0{border-style:dashed}
+.ex-row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:4px 16px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.ex-row .lab{font-size:15px;color:var(--mute)}
+.answer{min-height:62px;border:2px dashed var(--line2);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.answer:empty::before{content:"Touchez les mots dans l’ordre";color:var(--mute);font-size:15px;padding-left:6px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;min-height:48px}
+.tok{font:600 17px var(--k-font),sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line2);background:var(--card);color:var(--ink);cursor:pointer}
+.answer .tok{border-color:var(--ink);background:var(--soft)}
+.conj{width:100%;border-collapse:collapse;font-size:17px}
+.conj td{padding:8px 10px;border-bottom:1px solid var(--rule)}
+.conj td:first-child{color:var(--mute);width:42%}
+.conj td:last-child{font:700 21px var(--k-font),Georgia,serif}
+.conj tr.inv td:last-child{font-size:18px}
+.conj .z{font:400 13px var(--k-font),sans-serif;color:var(--mute);margin-left:6px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.badge{font-size:14px;border:1px solid var(--line2);border-radius:8px;padding:4px 9px;background:var(--soft)}
+.verbs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.verbs button{font:600 15px var(--k-font),sans-serif;min-height:40px;padding:0 12px;border-radius:20px;border:1.5px solid var(--line2);background:var(--card);color:var(--ink);cursor:pointer}
+.verbs button[aria-pressed=true]{border-color:var(--red);color:var(--red)}
+.drill-q{font:700 clamp(22px,3vw,28px)/1.3 var(--k-font),Georgia,serif;margin:40px 0 12px}
+.drill-q small{display:block;font:400 15px var(--k-font),sans-serif;color:var(--mute);margin-top:4px}
+.inl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.dh-word{font:700 clamp(30px,5vw,44px)/1.1 var(--k-font),Georgia,serif;margin:46px 0 22px;text-align:center;overflow-wrap:anywhere}
+.dh-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dh-btns button{min-height:64px;font:700 28px var(--k-font),Georgia,serif;border-radius:12px;border:2px solid;background:var(--card);cursor:pointer}
+.dh-btns .bde{border-color:var(--blue);color:var(--blue)}
+.dh-btns .bhet{border-color:var(--red);color:var(--red)}
+.dh-btns button.pick-ok{background:var(--okbg)}
+.dh-btns button.pick-bad{background:var(--badbg)}
+.stats{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;color:var(--mute);margin-top:12px}
+.stats b{color:var(--ink);font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.errs li{margin:6px 0}
+.model{border-left:3px solid var(--red);padding:4px 0 4px 16px;margin:12px 0}
+.model p{margin:6px 0}
+footer.foot{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:20px 0 40px}
+.toplink{display:inline-flex;align-items:center;min-height:44px;color:var(--red);font-weight:600}
+@media (max-width:860px){.fc-grid,.two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){
+ .top .wrap{padding-top:18px}
+ .fc-act{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) auto}
+ .fc-act .btn{padding:8px 10px}
+ .kbd{display:none}
+ .ex-row{grid-template-columns:minmax(0,1fr)}
+ .vtbl td{padding:8px 6px;font-size:15px}
+ details.d>div{padding-left:4px}
+ table.tbl{font-size:14px}
+ .tbl th,.tbl td{padding:6px 5px}
+ .stack thead{display:none}
+ .stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+ .stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0;text-align:right}
+ .stack td::before{content:attr(data-l);color:var(--mute);text-align:left;font-weight:400}
+ .stack td.k{font-size:17px}
+}
+
+/* ===== Mise en page commune ===== */
+/* ===== Synthèses de cours : habillage commun =====
+   Sobre, une couleur d'accent par matière (--k-acc), pas d'effets 3D, mobile d'abord.
+   Toutes les classes sont préfixées k- pour ne pas toucher aux composants des synthèses. */
+:root{
+  color-scheme:light dark;
+  --k-acc:#2f6fd6;
+  --k-bg:light-dark(#ffffff,#111418);
+  --k-surface:light-dark(#f5f6f8,#1a1f25);
+  --k-ink:light-dark(#15191e,#e9edf1);
+  --k-mute:light-dark(#5b6570,#9ea8b3);
+  --k-line:light-dark(#e3e6ea,#2b323a);
+  --k-acc-ink:light-dark(color-mix(in srgb,var(--k-acc) 82%,#000),color-mix(in srgb,var(--k-acc) 55%,#fff));
+  --k-acc-soft:light-dark(color-mix(in srgb,var(--k-acc) 9%,#fff),color-mix(in srgb,var(--k-acc) 20%,#111418));
+  --k-ok:light-dark(#1d7a46,#6fd39a);
+  --k-ok-soft:light-dark(#e8f6ee,#163324);
+  --k-bad:light-dark(#b42318,#ff8a7a);
+  --k-bad-soft:light-dark(#fdeceb,#3a1c19);
+  --k-note:#ffe066;--k-note-ink:#15191e;
+  --k-navh:52px;
+  --k-r:12px;
+  --k-font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--k-bg);color:var(--k-ink);font:16px/1.6 var(--k-font);overflow-x:clip}
+:focus-visible{outline:3px solid var(--k-acc);outline-offset:2px}
+.k-wrap{max-width:980px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px));box-sizing:border-box}
+.k-mute{color:var(--k-mute)}.k-small{font-size:14px}.k-nw{white-space:nowrap}
+
+/* Mention d'erreurs (haut et bas) */
+.k-avert{max-width:none;margin:0;background:var(--k-note);color:var(--k-note-ink);font-weight:700;font-size:14.5px;line-height:1.45;text-align:center;padding:9px 16px;text-wrap:balance}
+.k-avert a{color:inherit;text-decoration:underline}
+
+/* Barre des chapitres */
+.topbar{position:sticky;top:0;z-index:20;background:var(--k-bg);border-bottom:1px solid var(--k-line)}
+.topbar .k-wrap{display:flex;align-items:center;gap:8px;height:var(--k-navh)}
+.k-home{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;color:var(--k-ink);text-decoration:none;font-size:20px;line-height:1}
+.k-home:hover{background:var(--k-surface)}
+.k-brand{flex:none;font-weight:800;font-size:16px;color:var(--k-acc-ink);text-decoration:none;padding-right:4px}
+.k-chips{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.k-chips::-webkit-scrollbar{display:none}
+.k-chips a{flex:none;text-decoration:none;color:var(--k-mute);height:36px;display:inline-flex;align-items:center;gap:5px;padding:0 12px;border-radius:999px;font:600 14px/1 var(--k-font);background:none;border:0}
+.k-chips a b,.k-chips a[aria-current=page] b,.k-chips a.on b{font-weight:700;color:inherit;font-family:inherit}
+.k-chips a:hover{color:var(--k-ink)}
+.k-chips a.on,.k-chips a[aria-current=page]{background:var(--k-acc-soft);color:var(--k-acc-ink)}
+.k-chips a.ok::after{content:"✓";color:var(--k-ok);font-weight:700}
+
+/* Introduction de la synthèse et en-tête de chapitre */
+.k-intro{padding:22px 0 4px}
+.k-intro h1{font:750 clamp(24px,4vw,32px)/1.2 var(--k-font);letter-spacing:-.01em;margin:0;color:var(--k-ink)}
+.k-chead{padding:26px 0 6px}
+.k-chead h2{font:750 clamp(24px,3.8vw,30px)/1.2 var(--k-font);letter-spacing:-.01em;margin:0;color:var(--k-ink);text-wrap:balance}
+.k-chead h2 .k,.k-chead h2 .n{display:none}
+.k-eyebrow{display:block;font:650 14px/1.3 var(--k-font);color:var(--k-acc-ink);margin:0 0 6px;letter-spacing:0;text-transform:none}
+.k-lead{font-size:16.5px;line-height:1.55;color:var(--k-mute);margin:10px 0 0;max-width:64ch}
+details.k-more{margin:10px 0 0;font-size:14px;color:var(--k-mute)}
+details.k-more>summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
+
+/* Onglets */
+.k-tabs{position:sticky;top:var(--k-navh);z-index:15;background:var(--k-bg);display:flex;gap:2px;padding:10px 0;margin:8px 0 6px;border-bottom:1px solid var(--k-line)}
+.k-tabs button{flex:1 1 auto;font:650 15px/1 var(--k-font);min-height:42px;border:0;border-radius:10px;background:transparent;color:var(--k-mute);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 8px;box-shadow:none;margin:0}
+.k-tabs button span{font-size:12px;font-weight:700;background:var(--k-surface);color:var(--k-mute);border-radius:999px;padding:2px 7px}
+.k-tabs button[aria-selected=true]{background:var(--k-acc-soft);color:var(--k-acc-ink)}
+.k-tabs button[aria-selected=true] span{background:var(--k-bg);color:var(--k-acc-ink)}
+.k-panel[hidden]{display:none!important}
+.k-panel{padding-top:8px}
+.k-ptools{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0 4px}
+.k-ptools p{margin:0}
+.k-linkbtn{font:600 14px/1 var(--k-font);color:var(--k-acc-ink);background:none;border:0;padding:8px 4px;cursor:pointer;min-height:40px;box-shadow:none}
+.k-psub{border:0!important;padding-top:0!important;margin:24px 0 10px!important;font:700 19px/1.3 var(--k-font)!important;letter-spacing:0!important;color:var(--k-ink)}
+.k-panel>.k-psub:first-child,.k-panel>p+.k-psub{margin-top:6px!important}
+.k-top{margin:4px 0 16px}
+.k-psub .k,.k-psub .n{margin-right:6px;color:var(--k-acc-ink)}
+.k-panel>details+details{margin-top:10px}
+
+/* Sections repliables (neutralise le style de carte d'origine) */
+details.sec{display:block;margin:0;padding:0;background:none;border:0;border-bottom:1px solid var(--k-line);border-radius:0;box-shadow:none}
+details.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:15px 2px;min-height:56px;margin:0;background:none;border:0}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::before{content:none}
+details.sec>summary h3{flex:1;margin:0!important;padding:0;font:700 17px/1.3 var(--k-font)!important;letter-spacing:0;color:var(--k-ink);border:0;background:none;display:block}
+details.sec>summary h3 .k,details.sec>summary h3 .n{color:var(--k-mute);font:inherit;min-width:0;margin-right:6px}
+details.sec>summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--k-mute);border-bottom:2px solid var(--k-mute);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+details.sec[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+details.sec>summary:hover h3{color:var(--k-acc-ink)}
+details.sec>.k-sb{padding:0 0 22px;display:grid;gap:14px}
+details.sec>.k-sb>*{margin-top:0;margin-bottom:0}
+.k-n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--k-surface);color:var(--k-mute);display:grid;place-items:center;font:700 13px/1 var(--k-font)}
+details.sec[open] .k-n{background:var(--k-acc-soft);color:var(--k-acc-ink)}
+.k-badge{flex:none;font:650 11.5px/1 var(--k-font);color:var(--k-acc-ink);background:var(--k-acc-soft);border-radius:999px;padding:4px 8px}
+
+/* Bas de chapitre et pied de page */
+.k-pager{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--k-line);margin-top:36px;padding-top:16px}
+.k-pager a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 16px;border-radius:10px;font:650 15px/1.2 var(--k-font);text-decoration:none;background:var(--k-acc);color:#fff;border:1px solid var(--k-acc)}
+.k-pager a.k-prev{background:var(--k-bg);color:var(--k-ink);border-color:var(--k-line)}
+.k-done{display:flex;align-items:center;gap:10px;font:650 15px/1.3 var(--k-font);color:var(--k-ink);min-height:44px;cursor:pointer}
+.k-done input{width:22px;height:22px;min-height:0;margin:0;accent-color:var(--k-ok)}
+.k-foot{border-top:1px solid var(--k-line);margin-top:48px;padding:20px 0 32px;color:var(--k-mute);font-size:14px}
+.k-foot .k-avert{border-radius:10px;margin:0 0 12px}
+.k-foot p{margin:6px 0}
+.k-foot a{color:var(--k-acc-ink)}
+[id]{scroll-margin-top:calc(var(--k-navh) + 72px)}
+
+@media(max-width:600px){
+  .k-tabs button{font-size:14px;padding:0 4px;gap:4px}
+  .k-tabs button span{padding:1px 6px}
+  .k-pager{justify-content:center}
+  .k-pager a{flex:1 1 40%}
+  .k-pager .k-done{order:-1;flex-basis:100%;justify-content:center}
+}
+@media(max-width:430px){.k-tabs button span{display:none}}
+@media(prefers-reduced-motion:reduce){details.sec>summary::after{transition:none}}
+
+:root{--k-acc:#c48a00}
+
+:root{--band:var(--k-acc)}
+body{font-family:var(--k-font)}
+h1,h2,h3,h4,.c-sec,.drill-q,.dh-word{font-family:var(--k-font)}
+main{max-width:none;padding:0;margin:0}
+.k-sb>*{margin:0}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body><p class="k-avert" role="note">Ces synthèses peuvent contenir des erreurs : reste attentif et vérifie avec ton cours. Une erreur repérée ? <span class="k-nw">Contacte-moi</span> sur Instagram : <a href="https://www.instagram.com/krtl.erkan/" rel="noopener" target="_blank">@krtl.erkan</a></p>
+
+
+<nav aria-label="Chapitres" class="topbar"><div class="k-wrap"><a aria-label="Toutes les synthèses" class="k-home" href="https://claude.ai/artifact/SQNDuv4oLYbhoWkQHpQhVA" rel="noopener" target="_blank" title="Toutes les synthèses">‹</a><a class="k-brand" href="#vocab">NL</a><div class="k-chips" id="k-chips"><a href="#vocab">Vocabulaire</a><a href="#present">Présent</a><a href="#phrase">Phrase</a><a href="#nationalites">Nationalités</a><a href="#orthographe">Syllabes, de/het</a><a href="#thema1">Thema 1 corrigé</a></div></div></nav>
+<main class="">
+<!-- ============ VOCABULAIRE ============ -->
+<section aria-labelledby="h-vocab" class="view" data-k-ch="vocab" id="v-vocab"><div class="k-intro"><div class="k-wrap"><h1>Nederlands · Thema 1 « Aangenaam! »</h1><p class="k-lead">Synthèse interactive : tout le vocabulaire des Taalhandelingen et du Thema 1, le présent, la construction de la phrase, les nationalités et les pages 113 à 131 du syllabus, avec les exercices complétés.</p></div></div><div class="k-ch"><header class="k-chead"><div class="k-wrap"><span class="k-eyebrow">Thema 1</span><h2 id="h-vocab">Vocabulaire</h2><p class="k-lead">Les 23 rubriques du document <i>Taalhandelingen</i> et toutes les listes du Thema 1 (dialogues, métiers, lieux, pays, formules), traduites. Choisis un paquet, retourne les cartes, puis teste-toi au quiz.</p></div></header><div class="k-wrap k-body"><div aria-label="Contenu du chapitre" class="k-tabs" role="tablist"><button aria-controls="vocab-kcours" aria-selected="true" role="tab" type="button">Cours <span>1</span></button><button aria-controls="vocab-kquiz" aria-selected="false" role="tab" tabindex="-1" type="button">Entraînement</button></div><div class="k-panel" id="vocab-kcours" role="tabpanel"><details class="sec" open=""><summary><span aria-hidden="true" class="k-n">1</span><h3>Liste complète</h3><span class="k-badge">Interactif</span></summary><div class="k-sb"><div class="vlist">
+
+<div class="vtools">
+<input aria-label="Chercher" class="txt" id="vsearch" placeholder="Chercher un mot (NL ou FR) dans tout le vocabulaire" type="search"/>
+<label class="chk"><input id="vhide" type="checkbox"/> Masquer le français</label>
+</div>
+<p class="note" id="vcount"></p>
+<table class="vtbl" id="vtable"><tbody></tbody></table>
+</div></div></details></div><div class="k-panel" hidden="" id="vocab-kquiz" role="tabpanel"><h3 class="k-psub">Cartes de vocabulaire</h3><div class="fc-grid">
+<div>
+<div id="cardbox">
+<div aria-label="Carte : touchez pour retourner" class="icard" id="card" role="button" tabindex="0">
+<div class="front face" id="card-front"></div>
+<div class="back face" id="card-back"></div>
+</div>
+<div class="fc-act">
+<button aria-label="Carte précédente" class="btn" id="fc-prev">←</button>
+<button class="btn" id="fc-no">À revoir</button>
+<button class="btn blue" id="fc-yes">Je savais</button>
+<button aria-label="Carte suivante" class="btn" id="fc-next">→</button>
+</div>
+<div class="fc-meta"><span id="fc-pos">1 / 1</span><span class="kbd">Espace : retourner · ← → : naviguer</span></div>
+</div>
+<div hidden="" id="quizbox">
+<div aria-live="polite" class="icard" id="quiz"></div>
+</div>
+</div>
+<aside aria-label="Réglages du paquet" class="panel">
+<label class="lbl" for="deck" style="margin-top:0">Paquet</label>
+<select id="deck"></select>
+<label class="lbl">Sens</label>
+<div aria-label="Sens" class="seg" role="group"><button aria-pressed="true" id="dir-nl">NL → FR</button><button aria-pressed="false" id="dir-fr">FR → NL</button></div>
+<label class="lbl">Mode</label>
+<div aria-label="Mode" class="seg" role="group"><button aria-pressed="true" id="m-cards">Cartes</button><button aria-pressed="false" id="m-quiz">Quiz (10 questions)</button></div>
+<label class="chk"><input id="fc-todo" type="checkbox"/> Seulement les cartes à revoir</label>
+<div aria-hidden="true" class="meter"><i id="fc-meter"></i></div>
+<p class="note" id="fc-count" style="margin-top:6px"></p>
+<div class="row"><button class="btn" id="fc-shuffle">Mélanger</button><button class="btn ghost" id="fc-reset">Remettre à zéro</button></div>
+</aside>
+</div></div><div class="k-pager"><span></span><label class="k-done"><input data-k-done="vocab" type="checkbox"/> J'ai maîtrisé ce chapitre</label><a href="#present">Présent →</a></div></div></div></section>
+<!-- ============ PRÉSENT ============ -->
+<section aria-labelledby="h-present" class="view" data-k-ch="present" hidden="" id="v-present"><div class="k-ch"><header class="k-chead"><div class="k-wrap"><span class="k-eyebrow">Thema 1 · p. 105–111</span><h2 id="h-present">Le présent (presens, OTT)</h2><p class="k-lead">Une seule logique : <b>radical</b> + terminaison. Le radical = l’infinitif sans <i lang="nl">-en</i>, corrigé par deux règles d’orthographe. Choisis un verbe pour voir sa conjugaison et la règle appliquée.</p></div></header><div class="k-wrap k-body"><div aria-label="Contenu du chapitre" class="k-tabs" role="tablist"><button aria-controls="present-kcours" aria-selected="true" role="tab" type="button">Cours <span>2</span></button><button aria-controls="present-kex" aria-selected="false" role="tab" tabindex="-1" type="button">Exercices <span>1</span></button><button aria-controls="present-kcalc" aria-selected="false" role="tab" tabindex="-1" type="button">Outils <span>1</span></button><button aria-controls="present-kquiz" aria-selected="false" role="tab" tabindex="-1" type="button">Entraînement</button></div><div class="k-panel" id="present-kcours" role="tabpanel"><div class="k-ptools"><p class="k-small k-mute">2 sections · touche un titre pour l'ouvrir</p><button class="k-linkbtn" data-all="" type="button">Tout déplier</button></div><details class="sec"><summary><span aria-hidden="true" class="k-n">1</span><h3>Les pronoms sujets <span class="src">p. 105</span></h3></summary><div class="k-sb"><div class="two">
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Singulier</th><th>Pluriel</th></tr></thead>
+<tbody>
+<tr><td><b>ik</b> — je</td><td><b>we / wij</b> — nous</td></tr>
+<tr><td><b>je / jij</b> — tu</td><td><b>jullie</b> — vous (pluriel)</td></tr>
+<tr><td><b>u</b> — vous (politesse, sing. ou pl.)</td><td></td></tr>
+<tr><td><b>hij</b> — il · <b>ze / zij</b> — elle · <b>het</b> — il/elle (neutre)</td><td><b>ze / zij</b> — ils, elles</td></tr>
+</tbody></table></div>
+<div class="rule">
+<h4>À retenir</h4>
+<ul>
+<li>Les formes accentuées <b>jij, zij, wij</b> servent pour l’insistance (<i lang="nl">Kom jij ook mee?</i>) ou l’opposition (<i lang="nl">Zij wel, maar wij niet</i>). Sinon, à l’oral : <b>je, ze, we</b>.</li>
+<li><b>u</b> se conjugue comme <b>hij</b> : toujours avec <mark>-t</mark>, même en question : <i lang="nl">U drinkt koffie. → Drinkt u koffie?</i></li>
+<li>Trouver le sujet : <b>wie/wat + verbe ?</b> <i lang="nl">De kinderen spelen buiten.</i> → Wie spelen? → <i lang="nl">de kinderen</i>.</li>
+</ul>
+</div>
+</div></div></details><details class="sec"><summary><span aria-hidden="true" class="k-n">2</span><h3>Les règles du présent <span class="src">p. 107–109</span></h3></summary><div class="k-sb"><div class="rules">
+<div class="rule"><h4>Emploi</h4><ul>
+<li>Ce qui se passe maintenant : <i lang="nl">Jan telefoneert.</i></li>
+<li>Une action commencée et pas finie : <i lang="nl">We wachten nu al drie weken.</i> (depuis)</li>
+<li>Une vérité générale : <i lang="nl">Een leraar geeft les.</i></li>
+<li>Une habitude : <i lang="nl">Hij staat elke dag om vijf uur op.</i></li></ul></div>
+<div class="rule"><h4>Formation</h4>
+<table class="conj" style="font-size:16px"><tbody>
+<tr><td>ik</td><td>werk <span class="z">radical</span></td></tr>
+<tr><td>je, jij, u, hij, ze, het</td><td>werk<mark>t</mark> <span class="z">radical + t</span></td></tr>
+<tr><td>we, jullie, ze</td><td>werk<mark>en</mark> <span class="z">= infinitif</span></td></tr>
+</tbody></table>
+<p class="note">Radical = infinitif − <i lang="nl">en</i> = forme de <i lang="nl">ik</i> = impératif (<i lang="nl">Lees!</i>).</p></div>
+<div class="rule"><h4>Inversion avec je/jij : pas de -t</h4>
+<p><i lang="nl">Jij werk<mark>t</mark> op maandag.</i> → <i lang="nl"><b class="v">Werk</b> jij op maandag?</i></p>
+<p>Le -t ne tombe <b>qu’avec je/jij placé après le verbe</b>. Avec <b>hij, zij, het, u</b>, il reste : <i lang="nl"><b class="v">Vindt</b> hij de les leuk?</i> <i lang="nl"><b class="v">Werkt</b> u?</i></p>
+<p class="warn">Le syllabus (p. 108) écrit « VIND hij de les leuk? » : c’est une erreur.</p></div>
+<div class="rule"><h4>Radical en -t ou en -d</h4>
+<p>Jamais deux consonnes identiques en fin de mot : radical en <b>-t</b> → pas de -t ajouté : <i lang="nl">wachten → ik wacht, jij wacht, hij wacht</i> ; <i lang="nl">praten → je praat</i>.</p>
+<p>Ce radical garde son -t aussi en inversion : <i lang="nl">Wacht je ook op de bus?</i></p>
+<p>Radical en <b>-d</b> : on ajoute le -t normalement, ça s’écrit <mark>dt</mark> et se prononce [t] : <i lang="nl">vinden → hij vindt</i> ; <i lang="nl">rijden → Frank rijdt</i>.</p></div>
+<div class="rule"><h4>v → f et z → s</h4>
+<p>Jamais de <b>v</b> ni de <b>z</b> en fin de syllabe :</p>
+<p><i lang="nl">blijven → ik blij<mark>f</mark>, jij blijft, wij blijven</i><br/><i lang="nl">lezen → ik lee<mark>s</mark>, jij leest, wij lezen</i></p></div>
+<div class="rule"><h4>Syllabe ouverte ou fermée</h4>
+<p>Une voyelle longue reste longue : syllabe ouverte → on <b>double la voyelle</b> : <i lang="nl">he-ten → ik h<mark>ee</mark>t</i>, <i lang="nl">sla-pen → ik sl<mark>aa</mark>p</i>, <i lang="nl">spre-ken → ik spr<mark>ee</mark>k</i>.</p>
+<p>Une voyelle courte reste courte : consonne double → <b>une seule</b> : <i lang="nl">pak-ken → ik pa<mark>k</mark></i>, <i lang="nl">ren-nen → ik re<mark>n</mark></i>.</p>
+<p class="note">Attention : <i lang="nl">wandelen → ik wandel</i>, <i lang="nl">regenen → het regent</i> (e muet, pas de doublement).</p></div>
+<div class="rule"><h4>Irréguliers du cours</h4>
+<div class="scroll"><table class="tbl" style="font-size:15px">
+<thead><tr><th></th><th>zijn</th><th>hebben</th></tr></thead>
+<tbody>
+<tr><td>ik</td><td>ben</td><td>heb</td></tr>
+<tr><td>je / jij</td><td>bent (<b class="v">ben</b> je?)</td><td>hebt (<b class="v">heb</b> je?)</td></tr>
+<tr><td>u</td><td>bent (bent u?)</td><td>hebt / heeft</td></tr>
+<tr><td>hij, ze, het</td><td>is</td><td>heeft</td></tr>
+<tr><td>we, jullie, ze</td><td>zijn</td><td>hebben</td></tr>
+</tbody></table></div>
+<p>Infinitif en <b>-n / -an</b> : <i lang="nl">doe, zie, ga, sta, versta, sla</i> → <i lang="nl">hij doet, ziet, gaat, staat, verstaat, slaat</i> ; pluriel = infinitif (<i lang="nl">wij slaan</i>).</p>
+<p class="warn">Le tableau p. 107 met « verstaan » sous « slaan » : la bonne forme est wij/jullie/zij <b>slaan</b>.</p></div>
+</div></div></details></div><div class="k-panel" hidden="" id="present-kex" role="tabpanel"><p class="k-small k-mute" style="margin:4px 0 12px">1 exercice · essaie d'abord, puis ouvre la solution</p><h3 class="k-psub">Exercices du syllabus, complétés</h3><p class="lead">Tape tes réponses puis <b>Vérifier</b>, ou affiche directement le <b>Corrigé</b>. Les majuscules ne comptent pas ; un accent oublié est signalé en orange.</p><div id="ex-present"></div></div><div class="k-panel" hidden="" id="present-kcalc" role="tabpanel"><p class="k-small k-mute" style="margin:4px 0 12px">Tape un verbe du cours pour voir sa conjugaison complète.</p><h3 class="k-psub">Conjugaison</h3><div class="fc-grid">
+<div class="icard plain" style="min-height:0">
+<p class="c-sec" id="cj-sec">Conjugaison</p>
+<div id="cj-out" style="margin-top:40px"></div>
+</div>
+<aside class="panel">
+<label class="lbl" for="cj-in" style="margin-top:0">Verbe (<span id="cj-n"></span> verbes du cours)</label>
+<div class="inl"><input autocapitalize="off" autocomplete="off" class="txt" id="cj-in" list="cj-list" placeholder="ex. werken, lezen, zijn" spellcheck="false"/><button class="btn" id="cj-rnd">Au hasard</button></div>
+<datalist id="cj-list"></datalist>
+<p class="note" style="margin-top:10px">Exemples des pièges :</p>
+<div class="verbs" id="cj-chips"></div>
+</aside>
+</div></div><div class="k-panel" hidden="" id="present-kquiz" role="tabpanel"><h3 class="k-psub">Entraînement : conjugue</h3><div class="fc-grid">
+<div class="icard" style="min-height:0">
+<p class="c-sec" id="dr-sec">Question</p>
+<p aria-live="polite" class="drill-q" id="dr-q"></p>
+<div class="inl"><input aria-label="Ta réponse" autocapitalize="off" autocomplete="off" class="txt" id="dr-in" spellcheck="false"/><button class="btn pri" id="dr-ok">Vérifier</button></div>
+<p aria-live="polite" class="fb" id="dr-fb"></p>
+<div class="row"><button class="btn" id="dr-next">Question suivante</button><button class="btn ghost" id="dr-show">Je ne sais pas</button></div>
+</div>
+<aside class="panel">
+<label class="lbl" for="dr-set" style="margin-top:0">Verbes</label>
+<select id="dr-set"><option value="all">Tous les verbes</option><option value="trap">Seulement les pièges (t, d, v/f, z/s, voyelles)</option><option value="irr">Seulement les irréguliers</option></select>
+<div class="stats"><span>Justes <b id="dr-ok-n">0</b></span><span>Essais <b id="dr-n">0</b></span><span>Série <b id="dr-streak">0</b></span></div>
+<p class="note" style="margin-top:12px">Les questions « … jij? » et « … u? » testent l’inversion : le -t tombe avec jij, pas avec u.</p>
+</aside>
+</div></div><div class="k-pager"><a class="k-prev" href="#vocab">← Vocabulaire</a><label class="k-done"><input data-k-done="present" type="checkbox"/> J'ai maîtrisé ce chapitre</label><a href="#phrase">Phrase →</a></div></div></div></section>
+<!-- ============ PHRASE ============ -->
+<section aria-labelledby="h-phrase" class="view" data-k-ch="phrase" hidden="" id="v-phrase"><div class="k-ch"><header class="k-chead"><div class="k-wrap"><span class="k-eyebrow">Thema 1 · p. 111–117</span><h2 id="h-phrase">Construire une phrase, poser une question</h2><p class="k-lead">La règle qui commande tout : dans une phrase principale, <b>le verbe conjugué est en 2<sup>e</sup> position</b>. Si autre chose que le sujet occupe la 1<sup>re</sup> place, le sujet passe <b>après</b> le verbe (inversion).</p></div></header><div class="k-wrap k-body"><div aria-label="Contenu du chapitre" class="k-tabs" role="tablist"><button aria-controls="phrase-kcours" aria-selected="true" role="tab" type="button">Cours <span>2</span></button><button aria-controls="phrase-kex" aria-selected="false" role="tab" tabindex="-1" type="button">Exercices <span>1</span></button><button aria-controls="phrase-kquiz" aria-selected="false" role="tab" tabindex="-1" type="button">Entraînement</button></div><div class="k-panel" id="phrase-kcours" role="tabpanel"><div class="icard plain k-top" style="min-height:0;padding-bottom:12px">
+<p class="c-sec">Schéma de la phrase</p>
+<div id="schema" style="margin-top:34px"></div>
+</div><div class="k-ptools"><p class="k-small k-mute">2 sections · touche un titre pour l'ouvrir</p><button class="k-linkbtn" data-all="" type="button">Tout déplier</button></div><details class="sec"><summary><span aria-hidden="true" class="k-n">1</span><h3>Les cas d’inversion <span class="src">p. 111–112</span></h3></summary><div class="k-sb"><div class="rules">
+<div class="rule"><h4>Phrase normale : S + V</h4><p>Rien entre le sujet et le verbe : <i lang="nl"><b class="s">Ik</b> <b class="v">woon</b> in Brussel.</i></p></div>
+<div class="rule"><h4>Question oui/non : V + S</h4><p>Le verbe en 1<sup>re</sup> position : <i lang="nl"><b class="v">Werk</b> <b class="s">jij</b> elke maandag in Brussel?</i></p></div>
+<div class="rule"><h4>Mot interrogatif : W + V + S</h4><p><i lang="nl">Waar <b class="v">woon</b> <b class="s">je</b>?</i> <i lang="nl">Wanneer <b class="v">kom</b> <b class="s">je</b> naar huis?</i></p></div>
+<div class="rule"><h4>Autre élément en tête : X + V + S</h4><p>Temps, COD, COI mis en avant : <i lang="nl">Eergisteren <b class="v">wilde</b> <b class="s">Nina</b> koffie drinken.</i> <i lang="nl">Mosselen <b class="v">eet</b> <b class="s">Michel</b> niet graag.</i> <i lang="nl">Aan haar <b class="v">heb</b> <b class="s">ik</b> het geheim verteld.</i></p></div>
+<div class="rule"><h4>Après « ja, » « nee, » « inderdaad, »</h4><p>Virgule, puis la phrase recommence : <b>pas d’inversion</b> due à ces mots.</p><p><i lang="nl">Nee, <b class="s">ik</b> <b class="v">woon</b> al zeven jaar in Bergen.</i><br/><i lang="nl">Nee, al zeven jaar <b class="v">woon</b> <b class="s">ik</b> in Bergen.</i></p></div>
+<div class="rule"><h4>Ordre du reste : temps, manière, lieu</h4><p>Règle générale du néerlandais (pas détaillée dans ces pages), respectée dans les exemples du syllabus : le temps avant le lieu. <i lang="nl">Werk jij <u>elke maandag</u> <u>in Brussel</u>?</i></p></div>
+</div></div></details><details class="sec"><summary><span aria-hidden="true" class="k-n">2</span><h3>Les questions <span class="src">p. 113–115</span></h3></summary><div class="k-sb"><div class="two">
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Mot interrogatif</th><th>Sens</th><th>Exemple</th></tr></thead>
+<tbody>
+<tr><td class="k">Wie?</td><td>Qui ?</td><td><i lang="nl">Wie ben jij?</i></td></tr>
+<tr><td class="k">Wat?</td><td>Que ? Quoi ?</td><td><i lang="nl">Wat doe je?</i></td></tr>
+<tr><td class="k">Waar?</td><td>Où ?</td><td><i lang="nl">Waar woon je?</i></td></tr>
+<tr><td class="k">Wanneer?</td><td>Quand ?</td><td><i lang="nl">Wanneer begin je?</i></td></tr>
+<tr><td class="k">Waarom?</td><td>Pourquoi ?</td><td><i lang="nl">Waarom ben je hier?</i></td></tr>
+<tr><td class="k">Hoe?</td><td>Comment ?</td><td><i lang="nl">Hoe heet je?</i></td></tr>
+<tr><td class="k">Welk / welke?</td><td>Quel(le)(s) ?</td><td><i lang="nl">Welke talen spreek je?</i></td></tr>
+<tr><td class="k">Hoeveel?</td><td>Combien ?</td><td><i lang="nl">Hoeveel kost het?</i></td></tr>
+<tr><td class="k">Hoelang?</td><td>Combien de temps ?</td><td><i lang="nl">Hoelang woon je al hier?</i></td></tr>
+<tr><td class="k">Hoe oud?</td><td>Quel âge ?</td><td><i lang="nl">Hoe oud ben je?</i></td></tr>
+</tbody></table></div>
+<div class="rules" style="grid-template-columns:minmax(0,1fr)">
+<div class="rule"><h4>Wie / wat sujet → + er</h4><p>COD : <i lang="nl">Wie zie je in de gang? Wat doe je in de klas?</i><br/>Sujet : <i lang="nl">Wie is <b>er</b> in de gang? Wat gebeurt <b>er</b> in de klas?</i></p></div>
+<div class="rule"><h4>Préposition + qui / quoi</h4>
+<p><b>Personne</b> → préposition + <b>wie</b>, en deux mots : <i lang="nl">aan wie, met wie, naar wie, voor wie, van wie</i>.</p>
+<p><b>Chose</b> → <b>waar + préposition</b>, en un mot : <i lang="nl">waaraan, waarmee (met → mee), waarvoor, waarover</i>. On peut séparer : <i lang="nl">Waar denk je aan? Waar schrijf je mee?</i></p>
+<p>Toujours séparés : <i lang="nl">Waar kom je <b>vandaan</b>?</i> (d’où) · <i lang="nl">Waar ga je <b>naartoe / heen</b>?</i> (vers où).</p>
+<p class="note"><i lang="nl">hoelang</i> (durée) en un mot ; <i lang="nl">hoe lang</i> (longueur) en deux.</p></div>
+</div>
+</div></div></details></div><div class="k-panel" hidden="" id="phrase-kex" role="tabpanel"><p class="k-small k-mute" style="margin:4px 0 12px">1 exercice · essaie d'abord, puis ouvre la solution</p><h3 class="k-psub">Exercices du syllabus, complétés</h3><div id="ex-phrase"></div></div><div class="k-panel" hidden="" id="phrase-kquiz" role="tabpanel"><h3 class="k-psub">Construis la phrase</h3><div class="fc-grid">
+<div class="icard plain" style="min-height:0">
+<p class="c-sec" id="sb-sec">Phrase</p>
+<p class="drill-q" id="sb-fr" style="margin-top:40px"></p>
+<div aria-label="Ta phrase" class="answer" id="sb-ans"></div>
+<div class="bank" id="sb-bank"></div>
+<p aria-live="polite" class="fb" id="sb-fb"></p>
+<div id="sb-sol"></div>
+<div class="row" style="margin-top:8px"><button class="btn pri" id="sb-ok">Vérifier</button><button class="btn" id="sb-next">Phrase suivante</button><button class="btn ghost" id="sb-clr">Effacer</button><button class="btn ghost" id="sb-show">Solution</button></div>
+</div>
+<aside class="panel">
+<h4>Comment faire</h4>
+<p class="note">Touche les mots dans l’ordre. Touche un mot de ta phrase pour le renvoyer. Quand plusieurs ordres sont corrects (avec ou sans inversion), ils sont tous acceptés.</p>
+<div class="stats"><span>Justes <b id="sb-okn">0</b></span><span>Faites <b id="sb-n">0</b></span><span>Total <b id="sb-tot">0</b></span></div>
+</aside>
+</div></div><div class="k-pager"><a class="k-prev" href="#present">← Présent</a><label class="k-done"><input data-k-done="phrase" type="checkbox"/> J'ai maîtrisé ce chapitre</label><a href="#nationalites">Nationalités →</a></div></div></div></section>
+<!-- ============ NATIONALITÉS ============ -->
+<section aria-labelledby="h-nat" class="view" data-k-ch="nationalites" hidden="" id="v-nationalites"><div class="k-ch"><header class="k-chead"><div class="k-wrap"><span class="k-eyebrow">Thema 1 · p. 15, 33</span><h2 id="h-nat">Pays, langues, nationalités</h2><p class="k-lead">Quatre formes à connaître pour chaque pays : la langue, l’homme, la femme, l’adjectif. Le quiz pioche dans la liste du syllabus (p. 33–34), corrigée.</p></div></header><div class="k-wrap k-body"><div aria-label="Contenu du chapitre" class="k-tabs" role="tablist"><button aria-controls="nationalites-kcours" aria-selected="true" role="tab" type="button">Cours <span>2</span></button><button aria-controls="nationalites-kquiz" aria-selected="false" role="tab" tabindex="-1" type="button">Entraînement</button></div><div class="k-panel" id="nationalites-kcours" role="tabpanel"><div class="k-ptools"><p class="k-small k-mute">2 sections · touche un titre pour l'ouvrir</p><button class="k-linkbtn" data-all="" type="button">Tout déplier</button></div><details class="sec"><summary><span aria-hidden="true" class="k-n">1</span><h3>Les règles <span class="src">p. 14–16, 127–128</span></h3></summary><div class="k-sb"><div class="rules">
+<div class="rule"><h4>Les phrases types</h4><ul>
+<li><i lang="nl">Uit welk land kom je? — Ik kom uit België.</i></li>
+<li><i lang="nl">Waar kom je vandaan? — Ik kom uit China.</i></li>
+<li><i lang="nl">Wat is je nationaliteit? — Ik ben Belg / Belgische.</i> (sans article, comme « je suis belge »)</li>
+<li><i lang="nl">Welke talen spreek je? — Ik spreek Frans en een beetje Nederlands.</i></li>
+<li><i lang="nl">Wat is je moedertaal? — Frans is mijn moedertaal.</i></li></ul></div>
+<div class="rule"><h4>Majuscule partout</h4><p>Pays, villes, régions, mais aussi <b>habitants, langues et adjectifs</b> : <i lang="nl">een Belg, het Nederlands, een Belgische traditie</i>. (En français : « un Belge » mais « la langue française ».)</p></div>
+<div class="rule"><h4>Pas d’article devant un pays</h4><p><i lang="nl">Ik woon in België, in Vlaanderen, dicht bij Gent.</i></p><p>Sauf :</p><ul>
+<li>nom au pluriel → <b>de</b> : <i lang="nl">de Verenigde Staten, de Ardennen, de Alpen</i></li>
+<li>nom en -koninkrijk, -unie, -republiek : <i lang="nl">het Verenigd Koninkrijk, de Europese Unie, de Dominicaanse Republiek</i></li>
+<li>pays avec une qualité : <i lang="nl">het warme Spanje, het Europa van vandaag</i></li></ul></div>
+<div class="rule"><h4>Langue : article après une préposition</h4><p><i lang="nl">Ik spreek Duits.</i> (pas d’article) mais <i lang="nl">in <b>het</b> Nederlands, met <b>het</b> Duits</i>, et en sujet : <i lang="nl"><b>Het</b> Nederlands is een belangrijke taal.</i></p></div>
+<div class="rule"><h4>Adjectif + e</h4><p>Devant un nom en <b>de</b> : <i lang="nl">een Belgisch<mark>e</mark> traditie, een Duits<mark>e</mark> specialiteit</i>.</p><p><i lang="nl">-ees → -ese</i> (syllabe ouverte) : <i lang="nl">Chinees → Chinese, Portugees → Portugese</i>.</p></div>
+<div class="rule"><h4>Homme ≠ adjectif</h4><p>Pièges fréquents : <i lang="nl">een Fransman</i> (pas <i lang="nl">Frans</i>), <i lang="nl">een Spanjaard</i>, <i lang="nl">een Engelsman</i>, <i lang="nl">een Duitser</i>, <i lang="nl">een Nederlander</i>, <i lang="nl">een Italiaan</i>.</p></div>
+</div></div></details><details class="sec"><summary><span aria-hidden="true" class="k-n">2</span><h3>Le tableau complet <span class="src">p. 33–34</span></h3></summary><div class="k-sb"><p class="note">Les pastilles <span class="corr">corr.</span> signalent une correction par rapport au syllabus (détail dans la colonne remarque).</p><div class="scroll"><table class="tbl stack" id="nat-table"></table></div></div></details></div><div class="k-panel" hidden="" id="nationalites-kquiz" role="tabpanel"><h3 class="k-psub">Quiz : pays, langues, nationalités</h3><div class="fc-grid">
+<div class="icard" style="min-height:0">
+<p class="c-sec" id="nq-sec">Quiz</p>
+<p aria-live="polite" class="drill-q" id="nq-q"></p>
+<div class="inl"><input aria-label="Ta réponse" autocapitalize="off" autocomplete="off" class="txt" id="nq-in" spellcheck="false"/><button class="btn pri" id="nq-ok">Vérifier</button></div>
+<p aria-live="polite" class="fb" id="nq-fb"></p>
+<div class="row"><button class="btn" id="nq-next">Question suivante</button><button class="btn ghost" id="nq-show">Je ne sais pas</button></div>
+</div>
+<aside class="panel">
+<label class="lbl" for="nq-type" style="margin-top:0">Type de question</label>
+<select id="nq-type"><option value="mix">Tout mélangé</option><option value="taal">La langue</option><option value="man">L’homme (een …)</option><option value="vrouw">La femme (een …)</option><option value="adj">L’adjectif (een … specialiteit)</option><option value="land">Le pays (Een Duitser komt uit …)</option></select>
+<label class="chk"><input id="nq-extra" type="checkbox"/> Inclure les pays vus dans les exercices (hors liste)</label>
+<div class="stats"><span>Justes <b id="nq-okn">0</b></span><span>Essais <b id="nq-n">0</b></span><span>Série <b id="nq-streak">0</b></span></div>
+</aside>
+</div></div><div class="k-pager"><a class="k-prev" href="#phrase">← Phrase</a><label class="k-done"><input data-k-done="nationalites" type="checkbox"/> J'ai maîtrisé ce chapitre</label><a href="#orthographe">Syllabes, de/het →</a></div></div></div></section>
+<!-- ============ ORTHOGRAPHE / DE-HET ============ -->
+<section aria-labelledby="h-orth" class="view" data-k-ch="orthographe" hidden="" id="v-orthographe"><div class="k-ch"><header class="k-chead"><div class="k-wrap"><span class="k-eyebrow">Thema 1 · p. 118–131</span><h2 id="h-orth">Syllabes, adjectif, article, de ou het</h2><p class="k-lead">Pages 118 à 131 : les syllabes ouvertes et fermées (qui expliquent l’orthographe du présent et du pluriel), l’adjectif, l’article et le genre. Les questions des p. 113–117 sont dans l’onglet <a href="#phrase">Phrase</a>.</p></div></header><div class="k-wrap k-body"><div aria-label="Contenu du chapitre" class="k-tabs" role="tablist"><button aria-controls="orthographe-kcours" aria-selected="true" role="tab" type="button">Cours <span>5</span></button><button aria-controls="orthographe-kex" aria-selected="false" role="tab" tabindex="-1" type="button">Exercices <span>1</span></button><button aria-controls="orthographe-kquiz" aria-selected="false" role="tab" tabindex="-1" type="button">Entraînement</button></div><div class="k-panel" id="orthographe-kcours" role="tabpanel"><div class="k-ptools"><p class="k-small k-mute">5 sections · touche un titre pour l'ouvrir</p><button class="k-linkbtn" data-all="" type="button">Tout déplier</button></div><details class="sec"><summary><span aria-hidden="true" class="k-n">1</span><h3>Couper en syllabes <span class="src">p. 118–119</span></h3></summary><div class="k-sb"><div class="rules">
+<div class="rule"><h4>1 consonne entre deux voyelles</h4><p>Elle commence la syllabe suivante : <i lang="nl">moe-ten, ma-ken, zeu-ren</i>.</p></div>
+<div class="rule"><h4>Plusieurs consonnes</h4><p>La 1<sup>re</sup> syllabe en prend une, la 2<sup>e</sup> le reste : <i lang="nl">paar-den, din-gen, wen-nen, ven-ster</i>.</p></div>
+<div class="rule"><h4>Mots composés</h4><p>On coupe à la frontière des mots d’origine : <i lang="nl">waar-om</i> (pas <i lang="nl">waa-rom</i>), <i lang="nl">brood-o-ven, schrijf-inkt, huur-au-to</i>. Jamais une lettre seule : <i lang="nl">apart</i> = 1 coupe impossible.</p></div>
+</div></div></details><details class="sec"><summary><span aria-hidden="true" class="k-n">2</span><h3>Syllabe ouverte, syllabe fermée <span class="src">p. 120–121</span></h3></summary><div class="k-sb"><div class="two">
+<div class="rule"><h4>Le principe</h4><ul>
+<li><b>Ouverte</b> = finit par une voyelle → toujours <b>longue</b> : <i lang="nl"><mark>da</mark>-gen, <mark>lo</mark>-pen, <mark>voor</mark>-<mark>de</mark>-len</i>.</li>
+<li><b>Fermée</b> = finit par une consonne → 1 voyelle = <b>courte</b> (<i lang="nl">dag, pop, bus</i>) ; 2 voyelles = <b>longue</b> (<i lang="nl">maart, hoop, vuur</i>).</li>
+<li><i lang="nl">ie, ui, oe, eu, ou, au, ei, ij</i> ne changent jamais.</li></ul></div>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Ce qu’on veut garder</th><th>Conséquence</th><th>Exemples</th></tr></thead>
+<tbody>
+<tr><td>Voyelle courte</td><td>on <b>double la consonne</b></td><td><i lang="nl">pen → pennen · man → mannen · slim → slimme · ik pak → pakken</i></td></tr>
+<tr><td>Voyelle longue</td><td>syllabe ouverte : <b>une seule voyelle</b></td><td><i lang="nl">muur → muren · droom → dromen · greep → grepen</i></td></tr>
+<tr><td>Voyelle longue en syllabe fermée</td><td>on <b>double la voyelle</b></td><td><i lang="nl">lopen → ik loop · heten → ik heet</i></td></tr>
+</tbody></table></div>
+</div></div></details><details class="sec"><summary><span aria-hidden="true" class="k-n">3</span><h3>L’adjectif <span class="src">p. 124–126</span></h3></summary><div class="k-sb"><div class="two">
+<div class="rules" style="grid-template-columns:minmax(0,1fr)">
+<div class="rule"><h4>Attribut : invariable</h4><p>Après <i lang="nl">zijn, lijken, worden, vinden…</i> : <i lang="nl">Het huis is groot. Ik vind de huizen groot.</i></p></div>
+<div class="rule"><h4>Épithète : + e</h4><p>Toujours <b>avant</b> le nom, et <b>+ e</b>… sauf avec un nom <b>het</b>, <b>singulier</b> et <b>indéfini</b> : <i lang="nl">een groot huis</i>.</p><p class="note">Titres et métiers officiels : souvent sans -e au singulier : <i lang="nl">een burgerlijk ingenieur</i> (mais <i lang="nl">de burgerlijke ingenieurs</i>).</p></div>
+<div class="rule"><h4>Adjectifs de matière : -en</h4><p><i lang="nl">goud → gouden ring · hout → houten tafel · zilver → zilveren · brons → bronzen · katoen → katoenen · glas → glazen · ijzer → ijzeren · papier → papieren · karton → kartonnen · wol → wollen</i>. Pas de comparatif.</p></div>
+</div>
+<div class="scroll"><table class="tbl">
+<thead><tr><th></th><th>Singulier</th><th>Pluriel</th></tr></thead>
+<tbody>
+<tr><td class="k">een + de-woord</td><td><i lang="nl">een grot<mark>e</mark> man / vrouw</i></td><td><i lang="nl">grot<mark>e</mark> mannen</i></td></tr>
+<tr><td class="k">een + het-woord</td><td><i lang="nl">een <b>groot</b> huis</i> (sans e)</td><td><i lang="nl">grot<mark>e</mark> huizen</i></td></tr>
+<tr><td class="k">de + de-woord</td><td><i lang="nl">de grot<mark>e</mark> man</i></td><td><i lang="nl">de grot<mark>e</mark> mannen</i></td></tr>
+<tr><td class="k">het + het-woord</td><td><i lang="nl">het grot<mark>e</mark> huis</i></td><td><i lang="nl">de grot<mark>e</mark> huizen</i></td></tr>
+</tbody></table></div>
+</div></div></details><details class="sec"><summary><span aria-hidden="true" class="k-n">4</span><h3>L’article <span class="src">p. 127–128</span></h3></summary><div class="k-sb"><div class="rules">
+<div class="rule"><h4>een · de · het</h4><ul>
+<li><b>een</b> = un/une, pour tous les genres ; <b>pas de pluriel</b> : <i lang="nl">een man → mannen</i>.</li>
+<li><b>de</b> = masculin et féminin + <b>tous les pluriels</b>.</li>
+<li><b>het</b> = neutre singulier : <i lang="nl">het kind → de kinderen</i>.</li>
+<li><i lang="nl">een boek</i> (n’importe lequel) ≠ <i lang="nl">één boek</i> (un seul).</li></ul></div>
+<div class="rule"><h4>Pas d’article</h4><ul>
+<li>matière, produit non précisé (pas de partitif) : <i lang="nl">Ik drink melk. Ik heb geld.</i></li>
+<li>après <i lang="nl">geen</i> : <i lang="nl">Ik heb geen geld.</i></li>
+<li>pays, villes, régions : <i lang="nl">in België</i></li>
+<li>titre + nom : <i lang="nl">Koning Filip, Premier De Wever</i></li>
+<li>langues et matières : <i lang="nl">Ik leer Spaans en wiskunde.</i></li>
+<li>fêtes : <i lang="nl">Het is bijna Kerstmis / Pasen.</i></li></ul></div>
+<div class="rule"><h4>Mais un article quand…</h4><ul>
+<li>c’est précis : <i lang="nl">Het vlees van Delhaize is duurder.</i></li>
+<li>pays au pluriel ou avec une qualité : <i lang="nl">de Verenigde Staten, het warme Spanje</i></li>
+<li>titre sans nom : <i lang="nl">de president van Frankrijk</i></li>
+<li>langue sujet ou après préposition : <i lang="nl">Het Nederlands is…, in het Nederlands</i></li></ul></div>
+</div></div></details><details class="sec"><summary><span aria-hidden="true" class="k-n">5</span><h3>Genre : les indices <span class="src">p. 128–130</span></h3></summary><div class="k-sb"><div class="two">
+<div class="rule"><h4><span class="het">het</span>-woorden</h4><ul>
+<li>tous les <b>diminutifs</b> : <i lang="nl">het hondje, het boekje</i></li>
+<li>2 syllabes avec préfixe inaccentué <b>be-, ge-, ver-, ont-</b> : <i lang="nl">het verslag, het begin, het gemis, het ontbijt</i> — sauf <i lang="nl">de verkoop, de verhuur, de ontvangst</i></li>
+<li><b>infinitif</b> employé comme nom : <i lang="nl">het eten, het leven</i></li>
+<li>points cardinaux, métaux, langues, jeux : <i lang="nl">het zuiden, het goud, het Nederlands, het voetbal</i></li>
+<li><b>-isme, -asme, -ment, -sel, -um, -ect</b> : <i lang="nl">het realisme, het testament, het voedsel, het centrum, het project</i> — sauf <i lang="nl">de datum</i></li></ul></div>
+<div class="rule"><h4><span class="de">de</span>-woorden</h4><ul>
+<li>dérivés d’un radical sans préfixe : <i lang="nl">de hoop, de aankoop, de overval</i> — sauf <i lang="nl">het werk</i></li>
+<li>personnes, métiers, fruits, fleurs, maladies, arbres, saisons, instruments : <i lang="nl">de arbeider, de roos, de griep, de zomer, de viool</i> — sauf <i lang="nl">het kind, het personeel, het lid, het individu, het paar</i></li>
+<li>rivières, montagnes, lettres, chiffres : <i lang="nl">de Schelde, de x, de 9</i></li>
+<li><b>-or, -ing, -heid, -(n)is, -iteit, -tie, -ij, -ica, -iek, -uur, -theek, -st</b> — sauf <i lang="nl">het vonnis, het salaris, het publiek</i></li>
+<li><b>-ade, -ide, -ode, -ude, -age, -ine, -de, -te, -se, -es</b> — sauf <i lang="nl">het magazine, het einde, het gedeelte, het gesteente</i></li></ul></div>
+</div><div class="rule" style="margin-top:14px"><h4>De-woord : masculin ou féminin ? (pour le pronom)</h4>
+<p>Masculin → <i lang="nl">hij / hem</i> : hommes et métiers masculins, animaux mâles, arbres, montagnes, noms en <i lang="nl">-aar, -er, -ier, -us</i>. Féminin → <i lang="nl">zij / haar</i> : femmes, animaux femelles, fleurs, abstraits et sciences, instruments, lettres, noms en <i lang="nl">-in, -heid, -teit, -ing, -nis, -ij, -ie, -theek, -tuur</i>. Neutre → <i lang="nl">het</i>. Exemple : <i lang="nl">De vogel? Ik zie hem. De kat? Ik zie haar. Het geluk? Ik zoek het overal.</i></p>
+</div></div></details></div><div class="k-panel" hidden="" id="orthographe-kex" role="tabpanel"><p class="k-small k-mute" style="margin:4px 0 12px">1 exercice · essaie d'abord, puis ouvre la solution</p><h3 class="k-psub">Exercices du syllabus, complétés</h3><div id="ex-orth"></div></div><div class="k-panel" hidden="" id="orthographe-kquiz" role="tabpanel"><h3 class="k-psub">De of het ?</h3><div class="fc-grid">
+<div class="icard" style="min-height:0">
+<p class="c-sec" id="dh-sec">De of het?</p>
+<p class="dh-word" id="dh-word" lang="nl"></p>
+<div class="dh-btns"><button class="bde" id="dh-de">de</button><button class="bhet" id="dh-het">het</button></div>
+<p aria-live="polite" class="fb" id="dh-fb" style="text-align:center"></p>
+<div class="row" style="justify-content:center"><button class="btn" id="dh-next">Mot suivant</button></div>
+</div>
+<aside class="panel">
+<h4>De of het ?</h4>
+<p class="note">Les 46 noms de l’exercice p. 131, les exemples des p. 128–129 et les noms du vocabulaire du Thema 1. Après chaque réponse : la règle qui s’applique.</p>
+<div class="stats"><span>Justes <b id="dh-okn">0</b></span><span>Essais <b id="dh-n">0</b></span><span>Série <b id="dh-streak">0</b></span></div>
+</aside>
+</div></div><div class="k-pager"><a class="k-prev" href="#nationalites">← Nationalités</a><label class="k-done"><input data-k-done="orthographe" type="checkbox"/> J'ai maîtrisé ce chapitre</label><a href="#thema1">Thema 1 corrigé →</a></div></div></div></section>
+<!-- ============ THEMA 1 CORRIGÉ ============ -->
+<section aria-labelledby="h-t1" class="view" data-k-ch="thema1" hidden="" id="v-thema1"><div class="k-ch"><header class="k-chead"><div class="k-wrap"><span class="k-eyebrow">Thema 1 · p. 5–30</span><h2 id="h-t1">Thema 1 « Aangenaam! » : le cahier complété</h2><p class="k-lead">Chaque exercice du Thema 1, page par page. Quand la réponse dépend d’un audio ou d’une dictée en classe, c’est indiqué : elle ne se déduit pas du texte. Les réponses personnelles ont un modèle.</p></div></header><div class="k-wrap k-body"><div aria-label="Contenu du chapitre" class="k-tabs" role="tablist"><button aria-controls="thema1-kcours" aria-selected="true" role="tab" type="button">Cours <span>2</span></button><button aria-controls="thema1-kex" aria-selected="false" role="tab" tabindex="-1" type="button">Exercices <span>16</span></button></div><div class="k-panel" id="thema1-kcours" role="tabpanel"><div class="k-ptools"><p class="k-small k-mute">2 sections · touche un titre pour l'ouvrir</p><button class="k-linkbtn" data-all="" type="button">Tout déplier</button></div><details class="sec"><summary><span aria-hidden="true" class="k-n">1</span><h3>Modèles pour l’oral</h3></summary><div class="k-sb"><p class="note">Exemples inventés pour s’entraîner (personnes fictives). Verbe conjugué en <b class="v">rouge</b>, sujet après inversion en <b class="s">bleu</b>.</p><div class="two">
+<div>
+<h4>Se présenter (p. 14–18)</h4>
+<div class="model" lang="nl">
+<p>Goedemorgen! Ik <b class="v">ben</b> Thomas Dubois. Mijn voornaam <b class="v">is</b> Thomas en mijn achternaam <b class="v">is</b> Dubois. Ik <b class="v">ben</b> negentien jaar.</p>
+<p>Ik <b class="v">kom</b> uit België, ik <b class="v">ben</b> Belg. Ik <b class="v">woon</b> in Charleroi, maar ik <b class="v">studeer</b> in Bergen: ik <b class="v">studeer</b> Economie en Beheerwetenschappen aan de Universiteit van Mons.</p>
+<p>Mijn moedertaal <b class="v">is</b> Frans. Ik <b class="v">spreek</b> ook Engels en een beetje Nederlands. In het weekend <b class="v">doe</b> <b class="s">ik</b> een studentenjob: ik <b class="v">werk</b> bij Colruyt. In mijn vrije tijd <b class="v">speel</b> <b class="s">ik</b> graag voetbal. Mijn favoriete Nederlandse woord <b class="v">is</b> „gezellig”.</p>
+</div>
+<h4 style="margin-top:22px">Une journée normale (p. 111)</h4>
+<div class="model" lang="nl">
+<p>Om zeven uur <b class="v">word</b> <b class="s">ik</b> wakker. Ik <b class="v">neem</b> een douche. Daarna <b class="v">eet</b> <b class="s">ik</b> een boterham met confituur en <b class="v">drink</b> <b class="s">ik</b> een kopje koffie.</p>
+<p>Om acht uur <b class="v">vertrek</b> <b class="s">ik</b> naar de universiteit. Ik <b class="v">neem</b> de bus. De les <b class="v">begint</b> om half negen. ’s Middags <b class="v">eet</b> <b class="s">ik</b> in de cafetaria en <b class="v">praat</b> <b class="s">ik</b> met vrienden.</p>
+<p>Om vier uur <b class="v">stoppen</b> <b class="s">de lessen</b>. ’s Avonds <b class="v">maak</b> <b class="s">ik</b> mijn huiswerk en <b class="v">kijk</b> <b class="s">ik</b> een beetje tv. Om elf uur <b class="v">ga</b> <b class="s">ik</b> slapen.</p>
+</div>
+</div>
+<div>
+<h4>Première rencontre (p. 18, ex. 7)</h4>
+<div class="model dlg" lang="nl">
+<p><b>Sarah:</b> Hallo! Ik ben Sarah. Hoe heet jij?</p>
+<p><b>Youssef:</b> Dag Sarah, ik heet Youssef. Aangenaam!</p>
+<p><b>Sarah:</b> Insgelijks! Waar kom je vandaan?</p>
+<p><b>Youssef:</b> Ik ben geboren in Luik, maar mijn ouders komen uit Spanje. Ik ben Belg en Spanjaard.</p>
+<p><b>Sarah:</b> Wat leuk! Welke talen spreek je?</p>
+<p><b>Youssef:</b> Frans, Spaans en een beetje Nederlands. En jij?</p>
+<p><b>Sarah:</b> Mijn moedertaal is Frans. Ik spreek ook vlot Engels. Waar woon je?</p>
+<p><b>Youssef:</b> Ik woon in Bergen, in het centrum. En jij?</p>
+<p><b>Sarah:</b> Ik woon in een dorp bij Charleroi. Wat doe je? Studeer je?</p>
+<p><b>Youssef:</b> Ja, ik studeer economie aan de UMONS.</p>
+<p><b>Sarah:</b> Ik ook! Wat is jouw favoriete Nederlandse woord?</p>
+<p><b>Youssef:</b> „Proficiat”! En jij?</p>
+<p><b>Sarah:</b> „Gezellig”. Oké, de les begint. Tot straks!</p>
+<p><b>Youssef:</b> Tot straks, Sarah!</p>
+</div>
+</div>
+</div></div></details><details class="sec"><summary><span aria-hidden="true" class="k-n">2</span><h3>Erreurs relevées dans les sources</h3></summary><div class="k-sb"><p class="note">Corrigées partout dans cette synthèse. Pour un examen, vérifie avec ta professeure quelle forme elle attend quand le syllabus diverge de la norme.</p><div class="two">
+<div><h4>Syllabus</h4><ol class="errs">
+<li>p. 14 : « <i lang="nl">Was is je voornaam?</i> » → <b lang="nl">Wat</b> is je voornaam?</li>
+<li>p. 15 : « Ik kom uit Duitsland… Ik ben Engelsman/Engelse » → <b lang="nl">Ik ben Duitser / Duitse.</b></li>
+<li>p. 33 : Italië, homme « een Italiaans » → <b lang="nl">een Italiaan</b>.</li>
+<li>p. 33 : Kroatië, femme « een Kroaatse » → forme standard <b lang="nl">een Kroatische</b>.</li>
+<li>p. 34 : Tsjechië, femme « een Tsjechse » → <b lang="nl">een Tsjechische</b>.</li>
+<li>p. 33 : Malta, homme « een Malteser » → <b lang="nl">een Maltees</b> (ou Maltezer) ; langues officielles : maltais <b>et anglais</b>.</li>
+<li>p. 33 : Luxemburg a aussi le luxembourgeois (<i lang="nl">Luxemburgs</i>) ; Ierland aussi l’anglais.</li>
+<li>p. 34 : <i lang="nl">Engelsman/Engelse</i> = Angleterre ; pour tout le Royaume-Uni : <b lang="nl">Brit / Britse, Brits</b>.</li>
+<li>p. 107 : colonne « slaan », pluriel « verstaan » → <b lang="nl">slaan</b>.</li>
+<li>p. 108 : « VIND hij de les leuk? » → <b lang="nl">Vindt hij</b> de les leuk? (le -t ne tombe qu’avec je/jij).</li>
+<li>p. 110, ex. C11 : infinitif donné « verliest » → <b lang="nl">verliezen</b>.</li>
+<li>p. 117 : « oefening 3.2 » → il s’agit de l’exercice <b>3.5</b>.</li></ol></div>
+<div><h4>Document Taalhandelingen</h4><ol class="errs">
+<li>« <i lang="nl">Zondagmorgen hebben we een brunch</i> » traduit « samedi matin » → <b>dimanche</b> matin.</li>
+<li>« <i lang="nl">De krokusvakantie</i> » traduit « vacances de printemps » → <b>congé de Carnaval</b> (vacances de détente, février–mars).</li>
+<li>« <i lang="nl">Waar ga ja naartoe?</i> » → <b lang="nl">Waar ga je naartoe?</b></li>
+<li>Coquilles françaises corrigées : accents (À tantôt, À la prochaine…), « à la haute école », « va à l’université », « sur la E40 », « Être coincé », <i lang="nl">IJskoud</i> ; doublons supprimés.</li></ol></div>
+</div></div></details></div><div class="k-panel" hidden="" id="thema1-kex" role="tabpanel"><p class="k-small k-mute" style="margin:4px 0 12px">16 exercices · essaie d'abord, puis ouvre la solution</p><details class="d"><summary>2.1 Qui fait quoi ? (dialogue « De cursus begint ») <span class="src">p. 6</span></summary><div>
+<div class="scroll"><table class="tbl"><tbody>
+<tr><td>… geeft het minste les.</td><td class="ans">Paul</td><td class="note">2 jours, contre 3 pour Karin</td></tr>
+<tr><td>… spreekt Engels.</td><td class="ans">Susy</td><td class="note">elle vient d’Angleterre (déduction)</td></tr>
+<tr><td>… woont in Utrecht.</td><td class="ans">Ning et Karin</td><td class="note">Karin : « ik woon hier al twintig jaar »</td></tr>
+<tr><td>… zegt dat het pauze is.</td><td class="ans">Karin</td><td></td></tr>
+<tr><td>… komt uit China.</td><td class="ans">Ning</td><td></td></tr>
+<tr><td>… is de eerste student die zich voorstelt.</td><td class="ans">Susy</td><td></td></tr>
+<tr><td>… is de buurman van Susy.</td><td class="ans">Ning</td><td></td></tr>
+</tbody></table></div></div></details><details class="d"><summary>2.2 Questions sur le dialogue <span class="src">p. 6–7</span></summary><div>
+<ol type="a">
+<li><span class="ans" lang="nl">Goedemorgen allemaal.</span> Autres : <i lang="nl">goedemiddag, goedenavond, dag, hallo, hoi/hey, goeiedag</i>.</li>
+<li><span class="ans" lang="nl">Hij is de andere docent; hij geeft twee dagen les.</span></li>
+<li><span class="ans" lang="nl">Ning is de buurman van Susy</span> (il est assis à côté d’elle en classe).</li>
+<li>Ils font connaissance (<i lang="nl">kennismaken</i>) : <span class="ans" lang="nl">Wie ben jij? Wat is jouw naam? – Ik ben Susy. Mijn naam is Susy. – Hoe heet jij? – Ik heet Ning.</span></li>
+<li><span class="ans" lang="nl">De naam (voornaam en achternaam), het land, de woonplaats, het adres, het nummer en de postcode.</span></li>
+<li><span class="ans">3581 TW</span></li>
+<li><span class="ans" lang="nl">Op nummer 22</span> (Hofstraat 22).</li>
+<li>Karin propose le tutoiement : on peut lui dire <i lang="nl">jij</i> (tu) au lieu de <i lang="nl">u</i> (vous).</li>
+<li><span class="ans" lang="nl">Engeland</span> (Utrecht est aux Pays-Bas ; la Chine est citée, mais ce n’est pas un pays voisin).</li>
+<li><span class="ans" lang="nl">Tot straks.</span> Autres : <i lang="nl">tot ziens, dag, doei, tot morgen, tot de volgende keer, nog een fijne dag</i>.</li>
+</ol></div></details><details class="d"><summary>3.1 et 3.2 Compléter avec le bon mot <span class="src">p. 8</span></summary><div id="ex-t1-voc"></div></details><details class="d"><summary>3.3 Nature des mots complétés <span class="src">p. 8</span></summary><div>
+<div class="two">
+<div><p><b>Exercice 3.1</b></p><ol>
+<li><i lang="nl">cursus</i> — substantief</li><li><i lang="nl">lesgeven</i> — werkwoord</li><li><i lang="nl">woon</i> — werkwoord ; <i lang="nl">postcode</i> — substantief</li><li><i lang="nl">antwoord</i> — substantief</li><li><i lang="nl">bladzijde</i> — substantief</li><li><i lang="nl">docent</i> — substantief</li><li><i lang="nl">vandaan</i> — adverbe ; dans la liste proposée, le plus proche est « voorzetsel » (il accompagne <i lang="nl">waar</i>)</li><li><i lang="nl">luisteren</i> — werkwoord</li></ol></div>
+<div><p><b>Exercice 3.2</b></p><ol>
+<li><i lang="nl">uit</i> — voorzetsel</li><li><i lang="nl">wat</i> — vragend voornaamwoord</li><li><i lang="nl">u</i> — persoonlijk voornaamwoord</li><li><i lang="nl">naar</i> — voorzetsel</li><li><i lang="nl">met</i> — voorzetsel</li><li><i lang="nl">waar</i> — vragend voornaamwoord</li><li><i lang="nl">op</i> — voorzetsel</li><li><i lang="nl">in</i> — voorzetsel</li></ol></div>
+</div></div></details><details class="d"><summary>B.1 Saluer un ami et un professeur <span class="src">p. 9</span></summary><div>
+<p><b>Saluer</b> — ton meilleur ami : <span class="ans" lang="nl">Hoi! / Hey! Alles goed?</span> — ton professeur de statistique : <span class="ans" lang="nl">Goedemorgen, professor / meneer / mevrouw.</span></p>
+<p><b>Prendre congé</b> — l’ami : <span class="ans" lang="nl">Doei! / Daaag! / Salut! / Tot straks! / Tot morgen!</span> — le professeur : <span class="ans" lang="nl">Tot ziens, meneer / mevrouw. Nog een fijne dag!</span></p></div></details><details class="d"><summary>4 et 5 La bonne formule, la bonne réaction <span class="src">p. 11</span></summary><div>
+<p><b>Ex. 4</b> — 08:00 : <span class="ans">a. Goedemorgen!</span> · 13:00 : <span class="ans">b. Hallo, goedemiddag!</span> (« goedenavond » à 13 h est faux) · 20:00 : <span class="ans">a. Goedenavond!</span></p>
+<p><b>Ex. 5</b> — <span class="ans">1-c · 2-d · 3-a · 4-b</span></p>
+<p class="note">1. Hoe gaat het met jou? → Met mij gaat alles goed. · 2. Ik ben Karin. → Mijn naam is Paul, aangenaam. · 3. Dag mevrouw → Dag Susy. · 4. Hoi Eva! → Hey! Alles goed?</p></div></details><details class="d"><summary>C.1 Dialogue « De klas van Marieke » <span class="src">p. 12–13</span></summary><div>
+<p class="note">Les trous en bleu se déduisent du texte. Les cases « audio » dépendent de la vidéo et ne peuvent pas être devinées.</p>
+<div class="dlg" lang="nl">
+<p><b>Martin:</b> <span class="ans">Hallo / Dag</span>, ik ben Martin. Wie ben jij?</p>
+<p><b>Pedro:</b> Ik ben Pedro.</p>
+<p><b>Martin:</b> <span class="ans">Dag Pedro! / Aangenaam.</span> En hoe <span class="ans">heet</span> jij?</p>
+<p><b>Natasha:</b> Ik heet Natasha. Aangenaam.</p>
+<p><b>Martin:</b> Ik kom uit Nederland. Waar kom jij <span class="ans">vandaan</span>?</p>
+<p><b>Pedro:</b> Ik kom uit <span class="warn">[pays — audio]</span>.</p>
+<p><b>Natasha:</b> Ik kom uit <span class="warn">[pays — audio]</span>.</p>
+<p><b>Martin:</b> Ik woon in Amsterdam. Waar woon jij? — <b>Pedro:</b> Ik woon in <span class="warn">[ville — audio]</span>.</p>
+<p><b>Pedro:</b> Wauw, jij spreekt veel <span class="ans">talen</span>!</p>
+<p><b>Pedro:</b> Ik spreek Engels, Spaans en een <span class="ans">beetje</span> Chinees.</p>
+<p><b>Natasha:</b> Chinees? Wat <span class="ans">leuk</span>! <span class="note">(ou « interessant »)</span></p>
+<p><b>Marieke:</b> Ik ben <span class="ans">docent / lerares</span> Nederlands. Natasha, wat <span class="ans">doe</span> jij?</p>
+<p><b>Marieke:</b> Mijn vraag is: wat is je <span class="ans">beroep</span>?</p>
+<p><b>Marieke:</b> Veel <span class="ans">succes</span>! <span class="note">(ou « plezier »)</span></p>
+</div></div></details><details class="d"><summary>C.2 Les mots interrogatifs des deux dialogues <span class="src">p. 13</span></summary><div>
+<p><b>De cursus begint :</b> <i lang="nl">Wie ben jij? Wat is jouw naam? Wat is je achternaam? Uit welk land kom je? Hoe heet jij? Waar kom je vandaan? Waar woon je? Wat is je adres? Op welk nummer? Woont u ook in Utrecht? Heeft iedereen het boek?</i></p>
+<p><b>De klas van Marieke :</b> <i lang="nl">Wie ben jij? Hoe heet jij? Waar kom jij vandaan? Waar woon jij? Welke talen spreek jij? Wat doe jij? Wat is je beroep?</i></p>
+<div class="scroll"><table class="tbl"><thead><tr><th>Ja/nee</th><th>W-vragen</th><th>Voorzetsel + wie / waar + voorzetsel</th></tr></thead>
+<tbody><tr><td lang="nl">Woont u ook in Utrecht?<br/>Heeft iedereen het boek?</td><td lang="nl">wie, wat, waar, hoe, welke (talen)</td><td lang="nl">uit welk land, op welk nummer, waar … vandaan</td></tr></tbody></table></div></div></details><details class="d"><summary>4 Le présent : compléter avec le verbe <span class="src">p. 15</span></summary><div><p>Exercice interactif dans l’onglet <a href="#present">Présent</a> (premier exercice de la liste).</p></div></details><details class="d"><summary>5.1 et 5.2 D’où viens-tu ? <span class="src">p. 15–16</span></summary><div>
+<p class="warn">Exercice d’écoute : les pays 1, 2, 4, 5 et 6 dépendent de la vidéo.</p>
+<ul>
+<li>3. <span class="ans" lang="nl">Ik kom uit de Verenigde Staten van Amerika. Ik ben Amerikaan / Amerikaanse.</span></li>
+<li>7–10, réponses les plus probables d’après les prénoms (à vérifier avec l’audio) : <i lang="nl">Luigi → Italië, Italiaan · Jeannine → Frankrijk, Franse · Ming → China, Chinees · Maria → Spanje, Spaanse</i>.</li>
+</ul>
+<p><b>5.2</b> — Sans article : tous les pays simples de 5.1 (<i lang="nl">Italië, Frankrijk, China, Spanje…</i>). Pluriel → <b>de</b> : <span class="ans" lang="nl">de Verenigde Staten</span>, <i lang="nl">de Ardennen, de Alpen, de Filipijnen</i>. En -koninkrijk / -unie / -republiek : <span class="ans" lang="nl">het Verenigd Koninkrijk, de Europese Unie, de Tsjechische Republiek</span>.</p></div></details><details class="d"><summary>6.1 et 6.2 Les questions pour se présenter <span class="src">p. 17–18</span></summary><div>
+<div class="scroll"><table class="tbl"><thead><tr><th>Question (6.1)</th><th>Réponse modèle (6.2)</th></tr></thead><tbody lang="nl">
+<tr><td><b>Wie</b> ben je?</td><td>Ik ben Thomas.</td></tr>
+<tr><td><b>Hoe</b> heet je?</td><td>Ik heet Thomas Dubois.</td></tr>
+<tr><td><b>Wat</b> is je naam?</td><td>Mijn naam is Thomas Dubois.</td></tr>
+<tr><td>Wat is je achternaam?</td><td>Mijn achternaam is Dubois.</td></tr>
+<tr><td><b>Waar</b> woon je?</td><td>Ik woon in Charleroi.</td></tr>
+<tr><td><b>Wat</b> is je adres?</td><td>Mijn adres is Stationsstraat 12 in 6000 Charleroi.</td></tr>
+<tr><td><b>Uit welk</b> land kom je?</td><td>Ik kom uit België.</td></tr>
+<tr><td><b>Waar</b> kom je <b>vandaan</b>?</td><td>Ik kom uit België.</td></tr>
+<tr><td><b>Wat</b> is je geboorteland?</td><td>Mijn geboorteland is België.</td></tr>
+<tr><td><b>Wat</b> is je nationaliteit?</td><td>Ik ben Belg.</td></tr>
+<tr><td><b>Wat</b> is je moedertaal?</td><td>Mijn moedertaal is Frans.</td></tr>
+<tr><td><b>Welke</b> taal / talen spreek je?</td><td>Ik spreek Frans, Engels en een beetje Nederlands.</td></tr>
+<tr><td><b>Wat</b> doe je?</td><td>Ik ben student.</td></tr>
+<tr><td>Vind je Nederlands interessant?</td><td>Ja, ik vind Nederlands interessant!</td></tr>
+<tr><td><b>Wat</b> is jouw favoriete Nederlandse woord?</td><td>Mijn favoriete Nederlandse woord is „gezellig”.</td></tr>
+</tbody></table></div>
+<p class="note">Les réponses sont un exemple inventé (Thomas Dubois) : remplace par tes informations.</p></div></details><details class="d"><summary>7 Dialogue de première rencontre <span class="src">p. 18</span></summary><div><p>Voir le modèle de dialogue plus bas (« Modèles pour l’oral »).</p></div></details><details class="d"><summary>8 Les aptonymes <span class="src">p. 19–21</span></summary><div>
+<p><b>Article 1.</b> <span class="ans">Een aptoniem</span> est un nom qui correspond à ce que fait son porteur (souvent son métier). Exemples du post : <i lang="nl">Rijkman</i>, banquier ; <i lang="nl">Pil</i>, pharmacien ; la boucherie <i lang="nl">Van der Ham</i>.</p>
+<p><b>Article 2.</b></p><ol>
+<li><i>Nomen est omen</i> = « le nom est un présage » : ton nom annonce ce que tu deviendras.</li>
+<li><span class="ans">« ons » = les Flamands</span> (la Flandre, la Belgique néerlandophone).</li>
+<li><span class="ans">« de noorderburen » = les Néerlandais.</span></li>
+<li>Réponse possible : presque tous les exemples qu’elle connaît sont néerlandais ; aux Pays-Bas, beaucoup de noms de famille sont des mots courants (<i lang="nl">Bakker, Visser, Smit</i>).</li>
+<li><i lang="nl">Rijkman</i> (rijk = riche) → banquier · <i lang="nl">Metzelaar</i> (≈ metselaar, maçon) → architecte · <i lang="nl">Uitslag</i> (éruption cutanée) → dermatologue · <i lang="nl">Van Taerve</i> (≈ tarwe, froment) → boulanger · <i lang="nl">Pil</i> (pilule) → pharmacien · <i lang="nl">Potloot</i> (≈ potlood, crayon) → artiste · <i lang="nl">Van der Ham</i> (jambon) → boucherie.</li></ol>
+<p><b>Article 3.</b></p>
+<div class="scroll"><table class="tbl"><tbody>
+<tr><td lang="nl">Beenhakker</td><td class="ans" lang="nl">verkoper van rolstoelen</td><td class="note">« coupeur de jambes »</td></tr>
+<tr><td lang="nl">Rob Scheepbouwer</td><td class="ans" lang="nl">havenmeester van Rotterdam</td><td class="note">« constructeur de navires »</td></tr>
+<tr><td lang="nl">mw. dr I.C. Notting</td><td class="ans" lang="nl">oogarts</td><td class="note">« I see nothing »</td></tr>
+<tr><td lang="nl">Gert Oostindie</td><td class="ans" lang="nl">hoogleraar koloniale geschiedenis</td><td class="note">« Indes orientales »</td></tr>
+<tr><td lang="nl">Peter Taal</td><td class="ans" lang="nl">taaladviseur NOS</td><td class="note">taal = langue</td></tr>
+<tr><td lang="nl">Edwin Kist</td><td class="ans" lang="nl">begrafenisondernemer</td><td class="note">kist = cercueil</td></tr>
+<tr><td lang="nl">Hennie de Haan</td><td class="ans" lang="nl">voorzitter van de vakbond van de pluimveehouders</td><td class="note">haan = coq</td></tr>
+<tr><td lang="nl">Bambi Otter</td><td class="ans" lang="nl">medewerker dierenbescherming</td><td class="note">deux animaux</td></tr>
+<tr><td lang="nl">logo Vakgarage</td><td class="ans" lang="nl">vakgarage</td><td class="note">case restante ; le nom propre est caché sur la photo</td></tr>
+</tbody></table></div></div></details><details class="d"><summary>D. Présenter quelqu’un : « dit is / dit zijn » <span class="src">p. 22–25</span></summary><div>
+<p><b>Ce qu’on remarque (p. 22) :</b> <i lang="nl">dit/dat</i> s’emploie ici aussi avec des mots en <b>de</b> (<i lang="nl">Dit is mijn oudste broer</i>) et au pluriel, avec <b>zijn</b> (<i lang="nl">Dit zijn mijn twee broers</i>). <b>Dit</b> = proche (ici), <b>dat</b> = éloigné (là-bas).</p>
+<p><b>3.1</b></p>
+<div class="two" lang="nl">
+<ol><li><span class="ans">Dit is Roger Dedonder.</span></li><li><span class="ans">Hij komt uit Gent.</span></li><li><span class="ans">Hij woont in Rotselaar.</span></li><li><span class="ans">Roger is leraar.</span></li><li><span class="ans">Hij spreekt Nederlands, Frans en Duits.</span></li></ol>
+<ol><li><span class="ans">Dit is Maria Vandeputte.</span></li><li><span class="ans">Ze is geboren in Brugge.</span></li><li><span class="ans">Ze woont in Tienen.</span></li><li><span class="ans">Ze is huisvrouw.</span></li><li><span class="ans">Ze spreekt Nederlands en Spaans.</span></li></ol>
+</div>
+<p><b>3.2</b> (modèle) <i lang="nl">Dit is Lucas. Hij is geboren in Bergen. Hij woont in Charleroi.</i></p>
+<p><b>3.3</b> <span class="ans" lang="nl">Dit is een printer. · Dat zijn boeken. · Dit zijn kinderen. · Dat zijn aardappelen.</span></p>
+<p><b>3.4</b> <span class="ans" lang="nl">Wie is dit? / Wat doet zij? → Dit is een kapster (kapper). · Wie zijn dat? → Dat zijn politieagenten.</span></p></div></details><details class="d"><summary>E. L’alphabet et la prononciation <span class="src">p. 26–30</span></summary><div>
+<p class="note">Les exercices « note les lettres difficiles » et la dictée de noms (2.1, p. 30) sont personnels ou dictés en classe. Voici les pièges de prononciation à connaître.</p>
+<div class="scroll"><table class="tbl stack"><thead><tr><th>Son</th><th>Règle</th><th>Exemples</th></tr></thead><tbody>
+<tr><td class="k">w</td><td>Comme le début de « huit » ; jamais « ou ».</td><td lang="nl">woord, waar, wat, wie</td></tr>
+<tr><td class="k">h</td><td>Toujours prononcé, comme un soupir.</td><td lang="nl">haan ≠ aan, heet ≠ eet</td></tr>
+<tr><td class="k">g, ch</td><td>g doux, guttural ; ch = g ; sch = s + g ; -isch = « is ».</td><td lang="nl">dag, nacht, schrijven, logisch, Belgisch</td></tr>
+<tr><td class="k">ng, nk</td><td>ng = un seul son (anglais « song ») ; nk = ng + k.</td><td lang="nl">ring, zanger ; denken, Frankrijk</td></tr>
+<tr><td class="k">t, d, s finaux</td><td>Prononcés ; d final = t ; ti = « tsi » ; th = t.</td><td lang="nl">het debat, woord, politie, station, theater, reis</td></tr>
+<tr><td class="k">e</td><td>Courte (pen), longue (nemen), muette (de, het, een, -ig, -lijk, -achtig).</td><td lang="nl">zeg · delen · prachtig, moeilijk</td></tr>
+<tr><td class="k">voyelles</td><td>i court ≠ ie long ; o court ≠ oo long ; u court ≠ uu long.</td><td lang="nl">kip / tien · bom / boom · druk / vuur</td></tr>
+<tr><td class="k">diphtongues</td><td>ui, ou/au, eu (≈ « mieux »), oe (= « goût »), ei/ij.</td><td lang="nl">huis, blauw, deur, goed, trein, wijn</td></tr>
+</tbody></table></div></div></details><details class="d"><summary>Grammaire du Thema 1 : où sont les exercices <span class="src">p. 106–123</span></summary><div><ul>
+<li>p. 106 pronoms, p. 109–111 présent → <a href="#present">onglet Présent</a></li>
+<li>p. 111–112 structure de la phrase, p. 115–117 questions → <a href="#phrase">onglet Phrase</a></li>
+<li>p. 119 syllabes, p. 126 adjectif, p. 131 article et de/het → <a href="#orthographe">onglet Syllabes, de/het</a></li></ul></div></details></div><div class="k-pager"><a class="k-prev" href="#orthographe">← Syllabes, de/het</a><label class="k-done"><input data-k-done="thema1" type="checkbox"/> J'ai maîtrisé ce chapitre</label><span></span></div></div></div></section>
+<footer class="foot">
+<p>Sources : syllabus « Nederlands op de Werkvloer I, Deel 1 &amp; 2 » (BAB1 FWEG, 2026-2027, L. Stevens et S. De Ro) et document « Taalhandelingen » (BA1 26-27). Les traductions françaises du Thema 1, les corrigés et les modèles ont été ajoutés pour cette synthèse. La progression des cartes reste dans ce navigateur.</p>
+<a class="toplink" href="#haut">Remonter aux onglets</a>
+</footer>
+</main>
+<footer class="k-foot"><div class="k-wrap"><p class="k-avert" role="note">Ces synthèses peuvent contenir des erreurs : reste attentif et vérifie avec ton cours. Une erreur repérée ? <span class="k-nw">Contacte-moi</span> sur Instagram : <a href="https://www.instagram.com/krtl.erkan/" rel="noopener" target="_blank">@krtl.erkan</a></p><p>Synthèse basée uniquement sur les supports du cours (syllabus Thema 1 et document Taalhandelingen), sans recherche en ligne. Les erreurs repérées dans les sources sont signalées.</p><p>Projet imaginé et tenu à jour par <strong>Erkan</strong> · <a href="https://claude.ai/artifact/SQNDuv4oLYbhoWkQHpQhVA" rel="noopener" target="_blank">Toutes les synthèses</a></p></div></footer><script>(function () {
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var navh = function () { var n = document.querySelector('.topbar'); return n ? n.offsetHeight : 0; };
+  function setTab(sec, pid, scroll) {
+    if (!sec) return;
+    $$('.k-tabs [role=tab]', sec).forEach(function (b) {
+      var on = b.getAttribute('aria-controls') === pid;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    $$('.k-panel', sec).forEach(function (p) { p.hidden = p.id !== pid; });
+    try { window.dispatchEvent(new Event('resize')); } catch (e) {}
+    if (scroll) {
+      var head = sec.querySelector('.k-chead');
+      if (head) {
+        var y = window.scrollY + head.getBoundingClientRect().bottom - navh();
+        if (window.scrollY > y) window.scrollTo(0, y);
+      }
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.k-tabs [role=tab]');
+    if (b) { setTab(b.closest('[data-k-ch]'), b.getAttribute('aria-controls'), true); return; }
+    var t = e.target.closest('[data-all]');
+    if (t) {
+      var items = $$('details.sec', t.closest('.k-panel'));
+      var open = items.some(function (d) { return !d.open; });
+      items.forEach(function (d) { d.open = open; });
+      t.textContent = open ? 'Tout replier' : 'Tout déplier';
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    var b = e.target.closest && e.target.closest('.k-tabs [role=tab]');
+    if (!b || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+    var all = $$('[role=tab]', b.parentNode), i = all.indexOf(b);
+    var nx = all[(i + (e.key === 'ArrowRight' ? 1 : all.length - 1)) % all.length];
+    nx.focus(); setTab(nx.closest('[data-k-ch]'), nx.getAttribute('aria-controls'), false);
+  });
+  document.addEventListener('toggle', function (e) {
+    var d = e.target;
+    if (d && d.matches && d.matches('details.sec') && d.open) { try { window.dispatchEvent(new Event('resize')); } catch (x) {} }
+  }, true);
+  /* Case « J'ai maîtrisé ce chapitre » ajoutée par la mise en page commune */
+  var KEY = document.documentElement.getAttribute('data-key');
+  if (KEY) {
+    var store = {}; try { store = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { store = {}; }
+    var paint = function () {
+      $$('input[data-k-done]').forEach(function (c) { c.checked = !!store[c.getAttribute('data-k-done')]; });
+      $$('[data-k-chip]').forEach(function (a) { a.classList.toggle('ok', !!store[a.getAttribute('data-k-chip')]); });
+    };
+    document.addEventListener('change', function (e) {
+      var c = e.target; if (!c.matches || !c.matches('input[data-k-done]')) return;
+      store[c.getAttribute('data-k-done')] = c.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (x) {}
+      paint();
+    });
+    paint();
+  }
+  window.revealEl = function (el) {
+    var p = el.closest('.k-panel'), sec = el.closest('[data-k-ch]');
+    if (p && sec) setTab(sec, p.id, false);
+    var d = el.closest('details.sec'); if (d) d.open = true;
+  };
+  window.resetTabs = function (v) {
+    var sec = typeof v === 'string' ? document.querySelector('[data-k-ch="' + v + '"]') : v;
+    var first = sec && sec.querySelector('.k-panel');
+    if (first) setTab(sec, first.id, false);
+  };
+})();
+</script><script>
+{
+const TAAL = [{"nl":"Hallo zeggen","fr":"Dire bonjour","e":[["Hey","Salut"],["Dag Patrick","Bonjour Patrick"],["Dag iedereen","Bonjour tout le monde"],["Hallo","Hello"],["Goeiemorgen/ goedemorgen","Bonjour (le matin)"],["Goeiemiddag/ goedemiddag","Bonjour (à midi, dans l’après-midi)"],["Goeienavond/ goedenavond","Bonsoir"],["Goeiedag","Bonjour (uniquement pour des situations formelles)"]]},{"nl":"Afscheid nemen","fr":"Dire au revoir","e":[["Dag mevrouw/ meneer (formeel)","Au revoir madame/ monsieur"],["Tot ziens (formeel)","Au revoir"],["Daaag (informeel)","Au revoir"],["Dadaaa (informeel)","Au revoir"],["Salukes (informeel) / Salut (informeel) / Saluutjes (informeel)","Au revoir"],["Tot zo (formeel) / Tot sebiet (informeel)","À tout de suite"],["Tot straks","À tantôt"],["Tot de volgende (keer)","À la prochaine"],["Tot morgen","À demain"],["Tot maandag","À lundi"],["Fijn weekend","Bon week-end"],["Tot volgende week","À la semaine prochaine"],["Tot binnenkort","À bientôt"]]},{"nl":"Hoe gaat het?","fr":"Comment vas-tu ?","e":[["Alles goe(d)? / Hoe is ‘t? – Hoe is het? / Ça va? / Hoe gaat het?","Comment vas-tu ?"]]},{"nl":"Jezelf voorstellen","fr":"Se présenter","e":[["Ik ben Julie","Je suis Julie"],["Ik ben 23 jaar","J’ai 23 ans"],["Ik kom uit België","Je viens de Belgique"],["Ik werk op de marketingdienst","Je travaille au département marketing"],["Ik woon in Brussel, in Elsene","J’habite à Bruxelles, à Ixelles"],["Ik werk als boekhouder","Je travaille comme comptable"]]},{"nl":"Waar…?","fr":"Où… ?","e":[["Waar is Fatima?","Où est Fatima ?"],["Waar is het toilet/ de wc?","Où sont les toilettes ?"],["Waar is de cafetaria?","Où est la cantine ?"],["Waar kan ik … vinden?","Où puis-je trouver … ?"],["Waar ga je naartoe?","Où vas-tu ?"],["Ben je op kantoor?","Es-tu au bureau ?"],["Ik moet even naar …","Je dois vite aller à …"],["Hij is even naar …","Il est vite allé à …"],["Ik zit in …","Je suis dans/ à …"]]},{"nl":"De familie","fr":"La famille","e":[["Ben je getrouwd?","Tu es marié(e) ?"],["Heb je kinderen?","Tu as des enfants ?"],["Waar wonen je ouders?","Où habitent tes parents ?"],["Mijn familie woont in Madrid.","Ma famille vit à Madrid."],["Ik mis mijn ouders en mijn broer en zus.","Mes parents, mon frère et ma sœur me manquent."],["Mijn nicht heeft een kleine baby.","Ma cousine a un petit bébé."],["Ik heb een nonkel die in Brussel woont.","J’ai un oncle qui habite à Bruxelles."],["Mijn opa is gestorven.","Mon grand-père est décédé."],["Ja, twee jongens en een meisje.","Oui, deux garçons et une fille."],["Hoe oud is hij/ ze?","Il/ elle a quel âge ?"],["Hoe oud zijn ze?","Ils ont quel âge ?"],["Anne zit in de tweede kleuterklas.","Anne est en deuxième maternelle."],["Maïté zit in het vijfde leerjaar.","Maïté est en cinquième primaire."],["Maxim zit in het derde middelbaar.","Maxim est en troisième secondaire."],["Toon doet/ studeert boekhouding op de hogeschool.","Toon étudie la comptabilité à la haute école."],["Dorien gaat naar de universiteit.","Dorien va à l’université."],["Lore zit op kot in Leuven.","Lore a un kot à Louvain."],["Hij doet een master psychologie.","Il fait un master en psychologie."],["Welke richting doet hij/ ze?","Qu’est-ce qu’il/ elle fait comme études ?"]]},{"nl":"Relaties","fr":"Relations","e":[["Ik ben vrijgezel.","Je suis célibataire."],["Ik heb een vriend.","J’ai un compagnon."],["Ik heb een vriendin.","J’ai une copine."],["We zijn drie jaar samen.","Nous sommes ensemble depuis trois ans."],["Het is uit tussen ons.","C’est fini entre nous."],["We zijn al tien jaar getrouwd.","Nous sommes mariés depuis dix ans."],["Ik ben gescheiden.","Je suis divorcé(e)."]]},{"nl":"De vrije tijd","fr":"Le temps libre","e":[["Wat doe jij in je vrije tijd?","Que fais-tu pendant ton temps libre ?"],["Ik lees graag.","J’aime lire."],["Ik kook graag.","J’aime cuisiner."],["Ik werk graag in de tuin.","J’aime jardiner."],["Ik volg elke dinsdag lessen.","Je suis des cours chaque mardi."],["Ik ga drie keer per week lopen.","Je vais courir trois fois par semaine."],["Ik ben aan mijn conditie aan het werken.","Je travaille sur ma condition physique."],["Ik wil een paar kilo’s kwijt.","Je veux perdre quelques kilos."],["We spelen elke week volleybal.","Nous jouons au volleyball chaque semaine."],["Doe/ speel jij graag …?","Est-ce que tu aimes faire/ jouer … ?"],["Ik kijk veel tv.","Je regarde souvent la télé."],["Sporten","Faire du sport"],["Wandelen","Faire des promenades"],["Fietsen","Faire du vélo"],["Tuinieren","Jardiner"],["Renoveren","Rénover"],["Klussen","Bricoler"],["Spelletjes spelen","Jouer à des jeux de société"],["Gamen","Faire du gaming"],["Gaan shoppen","Faire du shopping"],["Lezen","Lire"],["Koken","Cuisiner"],["Tekenen","Dessiner"],["Schilderen","Peindre"],["Piano/ gitaar/ viool/ saxofoon … spelen","Jouer du piano/ de la guitare/ du violon/ du saxophone …"],["Tv-kijken","Regarder la télé"]]},{"nl":"Sport – Ik ga …","fr":"Sport – Je vais …","e":[["Joggen/ lopen","Courir"],["Zwemmen","Nager"],["Squashen","Jouer au squash"],["Tennissen","Jouer au tennis"],["Badmintonnen","Jouer au badminton"],["Fitnessen","Faire du fitness"],["Dansen","Danser"],["Voetballen","Jouer au foot"],["Volleyballen","Jouer au volleyball"],["Basketten","Jouer au basketball"],["Klimmen","Faire de l’escalade"],["Crossfitten","Faire du Crossfit"],["Kayaken","Faire du kayak"],["Een keer per week","Une fois par semaine"],["Twee keer per week","Deux fois par semaine"],["Elke dag","Chaque jour"],["Elke woensdag","Chaque mercredi"]]},{"nl":"Graag/ niet graag","fr":"Exprimer ce qu’on (n’) aime (pas)","e":[["Ik speel (niet) graag voetbal.","Je (n’) aime (pas) jouer au foot."],["Ik drink (niet) graag koffie.","Je (n’) aime (pas) boire du café."],["Ik ga (niet) graag naar feestjes.","Je (n’) aime (pas) aller aux fêtes."],["Ik eet (niet) graag in de refter.","Je (n’) aime (pas) manger dans le réfectoire."],["Ik heb (niet) graag meeting in de namiddag.","Je (n’) aime (pas) avoir des réunions dans l’après-midi."],["Ik babbel (niet) graag met collega’s.","Je (n’) aime (pas) papoter avec les collègues."],["Ik werk (niet) graag van thuis uit.","Je (n’) aime (pas) travailler de la maison."]]},{"nl":"Gelukkige verjaardag!","fr":"Bon anniversaire !","e":[["Proficiat!","Félicitations !"],["Wanneer is je verjaardag?","C’est quand, ton anniversaire ?"],["Wanneer ben je jarig?","C’est quand, ton anniversaire ?"],["Mijn verjaardag is op elf april.","Mon anniversaire, c’est le onze avril."],["Ik ben jarig op elf april.","Mon anniversaire, c’est le onze avril."],["Vier dat goed!","Fête ça bien !"],["Geniet ervan!","Profitez-en !"],["Amuseer u!","Amuse-toi ! / Amusez-vous !"],["Ik trakteer!","Je régale !/ C’est moi qui invite !"],["Kom je naar mijn verjaardagsfeest?","Tu viens à ma fête d’anniversaire ?"],["Een klein cadeautje voor je verjaardag.","Un petit cadeau pour ton anniversaire."]]},{"nl":"Vieren","fr":"Fêter","e":[["Gelukkig Nieuwjaar!","Bonne année !"],["Vrolijk Kerstfeest!","Joyeux Noël !"],["Vrolijk Pasen!","Joyeuses Pâques !"],["De feestdag","Le jour férié"],["Het eindejaar","La fin de l’année"],["Oudejaarsavond","Réveillon"],["Nieuwjaar","Nouvel an"],["Pasen","Pâques"],["Kerstavond","Réveillon de Noël"],["Kerstmis","Noël"],["De ramadan","Le ramadan"],["Vieren","Fêter"]]},{"nl":"Mensen bedanken","fr":"Remercier les gens","e":[["Dank u (formeel)","Merci"],["Dank u wel (formeel)","Merci"],["Dankjewel (formeel)","Merci"],["Merci (informeel)","Merci"],["Mercikes (informeel)","Merci"],["Bedankt","Merci"],["Dikke merci (informeel)","Un grand merci"],["Heel erg bedankt (formeel)","Un grand merci"],["‘t is niks (informeel)","De rien"],["Graag gedaan (formeel)","De rien"],["Alstublieft","S’il vous plaît"],["Alsjeblieft","S’il te plaît"]]},{"nl":"Pendelen","fr":"Faire la navette","e":[["Ik woon in …","J’habite à …"],["Hoe lang doe je erover?","Tu mets combien de temps ?"],["Ik doe er anderhalf uur over.","Je mets une heure et demie."],["Ik vertrek om …","Je pars à …"],["Ik kom aan rond …","J’arrive vers …"],["Het is miserie.","C’est la misère."],["Ik kom met de auto.","Je viens en voiture."],["Ik sta elke dag in de file.","Je suis dans les embouteillages chaque jour."],["Ik zit vast in het verkeer.","Je suis coincé dans le trafic."],["De pendelaar","Le navetteur"],["De file","L’embouteillage"],["Het verkeer","Le trafic"],["Het woon-werkverkeer","La navette"],["De auto/ de wagen","La voiture"],["Rijden","Conduire / rouler"],["Nemen/ pakken","Prendre"],["Vastzitten","Être coincé"],["Vertrekken","Partir"],["Aankomen","Arriver"],["Ik doe er … over om … te …","Je mets … pour …"]]},{"nl":"De trein","fr":"Le train","e":[["Ik neem/ pak de trein in Hasselt om halfzeven.","Je prends le train à Hasselt à six heures trente."],["Ik moet overstappen in Leuven.","Je dois changer de train à Louvain."],["Ik stap af in Brussel-Noord.","Je descends à Bruxelles-Nord."],["Mijn trein is afgeschaft.","Mon train a été supprimé."],["Mijn trein heeft vertraging.","Mon train a du retard."]]},{"nl":"Het openbaar vervoer","fr":"Les transports en commun","e":[["Het station","La gare"],["Het Centraal Station","La Gare Centrale"],["Spoor 1, 2, 3, …","Voie 1, 2, 3 …"],["Het perron","Le quai"],["Het loket","Le guichet"],["De bestemming","La destination"],["De richting","La direction"],["De halte","L’arrêt"],["De volgende halte","Le prochain arrêt"],["De vertraging","Le retard"],["Afgeschaft","Supprimé"],["De bus","Le bus"],["De trein","Le train"],["De metro","Le métro"],["De tram","Le tram"],["Het buskot/ bushokje","L’abribus"],["Opstappen","Monter"],["Goedkoop","Bon marché"],["Duur","Cher"],["Voordelig","Avantageux"]]},{"nl":"Te laat","fr":"En retard","e":[["Sorry dat ik te laat ben!","Désolé(e) pour mon retard."],["Ik zat vast in de file.","J’étais coincé(e) dans le trafic."],["Er was een ongeval op de E40.","Il y a eu un accident sur la E40."],["Ik heb mij overslapen.","Je ne me suis pas réveillé(e)."],["Ik heb mijn trein gemist.","J’ai raté mon train."],["Te laat","En retard"],["Zich overslapen","Ne pas entendre son réveil"],["Deze morgen","Ce matin"],["Missen","Rater"]]},{"nl":"Het middageten","fr":"Le repas de midi","e":[["Ik heb honger.","J’ai faim."],["Ik ga dood van de honger.","Je crève de faim."],["Gaan we naar de cafetaria?","On va à la cantine ?"],["Gaan we een broodje halen?","On va chercher un sandwich ?"],["Gaan we iets eten?","On va chercher quelque chose à manger ?"],["Waar heb je zin in?","De quoi as-tu envie ?"],["We kunnen een pizza bestellen.","Nous pouvons commander une pizza."],["Heb je iets bij om te eten?","Tu as apporté quelque chose ?"],["Ik heb overschot bij.","J’ai apporté des restes."],["Ik heb soep bij.","J’ai apporté du potage."],["Ik heb een slaatje bij.","J’ai apporté une salade."],["Ik heb pasta bij.","J’ai apporté des pâtes."],["Ik heb boterhammen bij.","J’ai apporté des tartines."],["Ik eet ’s middags altijd warm.","Je prends toujours un repas chaud à midi."],["Ik heb zin in een dessertje.","J’ai envie d’un dessert."],["Ik sta op regime/ dieet.","Je suis au régime."],["Ik probeer wat te vermageren.","J’essaie de perdre quelques kilos."],["Ik moet een beetje opletten.","Je dois faire un peu attention."]]},{"nl":"Hoe was je weekend?","fr":"Comment était ton week-end ?","e":[["Iets speciaals gedaan?","Tu as fait qq chose de spécial ?"],["We zijn bij vrienden geweest.","On est allé chez des amis."],["We zijn bij familie geweest.","On a rendu visite à la famille."],["We zijn op restaurant geweest.","Nous sommes allés au resto."],["We zijn gaan sporten.","On a fait du sport."],["We zijn gaan shoppen.","On a fait du shopping."],["We zijn iets gaan drinken.","On a pris un verre."],["We zijn iets gaan eten.","On est allé manger (au resto)."],["We zijn naar het bos geweest.","Nous sommes allés au bois."],["We zijn gaan wandelen.","On a fait une promenade."],["We zijn gaan fietsen.","On a fait du vélo."],["We hadden een feestje.","On avait une fête."],["Niks speciaals.","Rien de spécial."],["We hebben het huishouden gedaan.","On a fait le ménage."],["We hebben gekuist.","On a nettoyé."],["We hebben de was gedaan.","On a fait la lessive."]]},{"nl":"Plannen voor het weekend?","fr":"Projets pour le week-end ?","e":[["Heb je al plannen voor het weekend?","Tu as déjà des projets pour le week-end ?"],["Ga je iets speciaals doen dit weekend?","Tu vas faire quelque chose de spécial ce week-end ?"],["Ik weet het nog niet.","Je ne sais pas encore."],["We zullen zien.","On verra."],["Zondagmorgen hebben we een brunch.","Dimanche matin, nous avons un brunch."],["Zaterdagavond hebben we een feestje.","Samedi soir nous avons une fête."],["Zaterdagvoormiddag doen we altijd de inkopen.","Samedi matin, on fait toujours les courses."],["Zaterdagnamiddag heb ik tekenles.","Samedi après-midi, j’ai un cours de dessin."],["Morgen heb ik training (van de voetbal/ de volleybal/ …).","Demain, j’ai un entrainement (de foot, de volleyball, …)."],["Het weekend","Le week-end"],["De plannen","Les projets"],["Iets","Quelque chose"],["Niks/ niets","Rien"],["Het feestje","La fête"],["Leuk/ plezant","Chouette, sympa"],["Zich amuseren","S’amuser"],["Amuseer je!","Amuse-toi bien !"]]},{"nl":"Plannen voor de vakantie?","fr":"Des projets pour les vacances ?","e":[["Heb je al plannen voor de vakantie?","Tu as des projets pour les vacances ?"],["Heb je plannen voor het lange/ verlengde weekend?","Tu as des projets pour le long week-end ?"],["Ga je op vakantie?","Tu pars en vacances ?"],["Neem je vakantie?","Tu prends des congés ?"],["Maak je de brug?","Tu fais le pont ?"],["Ik moet werken.","Je dois travailler."],["Ik heb geen verlofdagen meer.","Je n’ai plus de jours de congés."],["Ik ben al op vakantie geweest in juni.","Je suis déjà parti en vacances en juin."],["We blijven thuis met de kinderen.","Nous restons à la maison avec les enfants."],["Ik wil rusten en veel slapen","Je veux me reposer et beaucoup dormir."],["Ik moet er even tussenuit.","J’ai besoin d’une vraie pause."],["De kinderen gaan op kamp.","Les enfants partent en stage."],["We gaan kamperen.","On va faire du camping."],["We gaan op vakantie naar Spanje.","On part en vacances en Espagne."],["Goede/ fijne vakantie!","Passez de bonnes vacances !"],["De vakantie","Les vacances"],["De vakantieplannen","Les projets pour les vacances"],["Het verlof","Le congé"],["De verlofdag","Le jour de congé"],["Een lang/ verlengd weekend","Un long week-end"],["De brug maken","Faire le pont"],["Thuis","À la maison"],["De uitstap","L’excursion"],["Het bezoek","La visite"],["Rusten","Se reposer"],["Slapen","Dormir"],["Uitslapen","Faire la grasse matinée"],["Het kamp","Le stage (pour les enfants)"],["Op kamp","En stage"],["Kamperen","Faire du camping"],["De krokusvakantie","Le congé de Carnaval (vacances de détente)"],["De paasvakantie","Les vacances de Pâques"],["De zomervakantie/ de grote vakantie","Les vacances d’été"],["De herfstvakantie","Les vacances d’automne"],["De kerstvakantie","Les vacances de Noël"]]},{"nl":"Moe","fr":"Fatigué","e":[["Ik ben moe.","Je suis fatigué."],["Ik ben kapot.","Je suis crevé."],["Ik heb niet goed geslapen.","Je n’ai pas bien dormi."],["Ik heb een klopje/ klopke.","J’ai un coup de mou/ de pompe."],["Ik moet dit weekend slaap inhalen.","Ce week-end, j’ai du sommeil à rattraper."],["Ik kan morgen uitslapen.","Demain, je peux faire la grasse matinée."]]},{"nl":"Over het weer praten","fr":"Parler de la météo","e":[["Wat een weer!","Quel temps ! (positif ou négatif)"],["Wat voor weer geven ze volgende week?","Quelle météo prédisent-ils pour la semaine prochaine ?"],["Ze geven de hele week regen.","Ils prédisent de la pluie pour toute la semaine."],["Het regent dat het giet.","Il pleut à verse./ Il drache."],["Het wordt koud, maar zonnig.","Il va faire froid, mais ensoleillé."],["Kan je de chauffage/ verwarming opzetten?","Peux-tu allumer le chauffage ?"],["Da’s triestig hè, zo’n grijs weer?","C’est triste, non, ce temps gris ?"],["Het weer","Le temps/ la météo"],["Het is goed weer.","Il fait beau."],["Het is slecht weer.","Il fait mauvais."],["Warm","Chaud"],["(Snik)heet","Atrocement chaud"],["IJskoud","Glacial"],["De regen","La pluie"],["Regenen","Pleuvoir"],["De sneeuw","La neige"],["Sneeuwen","Neiger"],["De zon","Le soleil"],["Zonnig","Ensoleillé"],["Bewolkt","Nuageux"],["Grijs","Gris"],["Mistig","Brumeux"],["Droog","Sec"],["Onweer","Orage (avec tonnerre)"],["Ze geven…","Ils prédisent…"],["De hele dag","Toute la journée"],["De hele week","Toute la semaine"]]}];
+
+const T1 = [
+ {nl:"Woordenschatlijst: dialogen", fr:"Mots des dialogues", p:"p. 31–32", e:[
+  ["Welkom","Bienvenue"],["Allemaal","Tous, tout le monde"],["De cursus (de cursussen)","Le cours (les cours)"],["De docent (de docenten)","Le professeur, l’enseignant(e)"],["Andere","Autre(s)"],["Lesgeven","Donner cours, enseigner"],["De dag (de dagen)","Le jour (les jours)"],["Beginnen","Commencer"],["Kennismaken (met)","Faire connaissance (avec)"],["De naam","Le nom"],["De voornaam","Le prénom"],["De achternaam","Le nom de famille"],["Het land","Le pays"],["Komen","Venir"],["De buurman","Le voisin"],["Heten","S’appeler"],["Waar … vandaan?","D’où … ?"],["Wonen","Habiter"],["Nu","Maintenant"],["Het adres","L’adresse"],["Het nummer","Le numéro"],["Het antwoord","La réponse"],["De postcode","Le code postal"],["Mevrouw","Madame"],["Meneer","Monsieur"],["Ook","Aussi"],["Zeggen","Dire"],["Hier","Ici"],["Al","Déjà"],["Het jaar","L’année, l’an"],["Verdergaan","Continuer"],["De les","La leçon, le cours"],["Hebben","Avoir"],["Iedereen","Tout le monde"],["Het boek","Le livre"],["De tekst","Le texte"],["De bladzijde","La page"],["Op bladzijde …","À la page …"],["Op welke bladzijde …?","À quelle page … ?"],["Luisteren (naar)","Écouter"],["Lezen","Lire"],["Stoppen","Arrêter"],["De pauze","La pause"],["Even","Un instant, un moment"],["Tot straks","À tantôt (le même jour)"],["Straks","Tantôt, tout à l’heure"]]},
+ {nl:"Beroepen", fr:"Professions", p:"p. 32 et textes", e:[
+  ["De politieagent","Le policier"],["De leraar","Le professeur, l’enseignant"],["De bakker","Le boulanger"],["De acteur / de actrice","L’acteur / l’actrice"],["De zanger","Le chanteur"],["De schrijver","L’écrivain"],["De gids","Le guide"],["De psycholoog","Le psychologue"],["De kok","Le cuisinier"],["De dokter","Le médecin"],["De winkelier","Le commerçant"],["De stewardess","L’hôtesse de l’air"],["De journalist","Le journaliste"],["De piloot","Le pilote"],["De kapper / de kapster","Le coiffeur / la coiffeuse"],["De tandarts","Le dentiste"],["De voetballer","Le footballeur"],["De ober","Le serveur"],["De boekhouder","Le comptable"],["De bediende","L’employé(e)"],["De arbeider","L’ouvrier"],["De huisvrouw","La femme au foyer"],["De econoom","L’économiste"],["De student / de studente","L’étudiant / l’étudiante"]]},
+ {nl:"Plaatsnamen", fr:"Lieux", p:"p. 32–33", e:[
+  ["De bank","La banque"],["Het centrum","Le centre"],["Ik woon in het centrum.","J’habite au centre."],["Ik ga naar het centrum.","Je vais au centre."],["De gemeente","La commune"],["De bakker","La boulangerie (chez le boulanger)"],["Het restaurant","Le restaurant"],["Het strand","La plage"],["De supermarkt","Le supermarché"],["De fitness","La salle de sport"],["De kerk / de moskee","L’église / la mosquée"],["Het theater","Le théâtre"],["De zee","La mer"],["Het bos","Le bois, la forêt"],["De snackbar","Le snack, la friterie"],["Het stadion","Le stade"],["Het station","La gare"],["De kapper","Le coiffeur (le salon)"],["De bioscoop","Le cinéma"],["Het museum","Le musée"],["De bibliotheek","La bibliothèque"],["Parijs / Brussel / Rome","Paris / Bruxelles / Rome"]]},
+ {nl:"Groeten en afscheid nemen", fr:"Saluer et prendre congé", p:"p. 10–11", e:[
+  ["Leuk u te ontmoeten.","Ravi(e) de vous rencontrer."],["Aangename kennismaking!","Enchanté(e) !"],["Aangenaam!","Enchanté(e) !"],["Insgelijks!","De même ! (réponse)"],["Goedemorgen / goeiemorgen (7–12 u)","Bonjour (matin, formel)"],["Goedemiddag / goeiemiddag (12–18 u)","Bonjour (après-midi, formel)"],["Goedenavond / goeienavond (18–23 u)","Bonsoir (formel)"],["Dag / Hallo / Hoi / Hey","Bonjour, salut (informel)"],["Hoe gaat het (ermee)?","Comment ça va ?"],["Hoe is het (ermee)?","Comment ça va ?"],["Hoe gaat het met je / jou / u?","Comment vas-tu / allez-vous ?"],["Goed, dank je / u! En met jou / u?","Bien, merci ! Et toi / vous ?"],["Met mij gaat alles goed!","Moi, tout va bien !"],["Het gaat wel.","Ça va, sans plus."],["Ja, prima!","Oui, très bien !"],["Het gaat niet zo goed.","Ça ne va pas très bien."],["Het gaat slecht.","Ça va mal."],["Nee, niet echt.","Non, pas vraiment."],["Nog een fijne dag!","Bonne journée ! (formel)"],["Ik wens u nog een goedendag.","Je vous souhaite une bonne journée."],["Tot snel!","À bientôt ! (informel)"],["Tot later!","À plus tard ! (aujourd’hui ou un autre jour)"],["Doei! / Doeg!","Salut ! Ciao ! (informel)"],["Het spijt me dat te horen.","Je suis désolé(e) de l’apprendre."],["Ik leg het je later uit.","Je t’explique plus tard."],["Ik moet terug aan het werk.","Je dois retourner au travail."]]},
+ {nl:"Zich voorstellen", fr:"Se présenter, demander des informations", p:"p. 14–15", e:[
+  ["Wie ben jij?","Qui es-tu ?"],["Wat is je / jouw naam?","Quel est ton nom ?"],["Wat is je / jouw voornaam?","Quel est ton prénom ?"],["Wat is je / jouw achternaam?","Quel est ton nom de famille ?"],["Hoe heet jij?","Comment t’appelles-tu ?"],["Ik heet Susy. / Mijn naam is Susy Wall.","Je m’appelle Susy. / Mon nom est Susy Wall."],["Wat is je adres?","Quelle est ton adresse ?"],["Mijn adres is Hofstraat 22 in 3581 Utrecht.","Mon adresse est Hofstraat 22, 3581 Utrecht."],["Waar woon je?","Où habites-tu ?"],["Ik woon in de stad / in een dorp.","J’habite en ville / dans un village."],["Ik woon op het platteland.","J’habite à la campagne."],["Ik woon aan de zee.","J’habite à la mer."],["Uit welk land kom je?","De quel pays viens-tu ?"],["Waar kom je vandaan?","D’où viens-tu ?"],["Ik ben afkomstig uit Engeland.","Je suis originaire d’Angleterre."],["Ik ben geboren en getogen in Engeland.","Je suis né(e) et j’ai grandi en Angleterre."],["Wat is je geboorteland?","Quel est ton pays de naissance ?"],["Wat is je nationaliteit?","Quelle est ta nationalité ?"],["Wat doe je?","Que fais-tu ? (métier, activité)"],["Ik werk als boekhouder / accountant.","Je travaille comme comptable."],["Ik werk in de financiële sector.","Je travaille dans le secteur financier."],["Ik werk bij Colruyt.","Je travaille chez Colruyt."],["Ik doe een studentenjob.","J’ai un job étudiant."],["Wat is je beroep?","Quelle est ta profession ?"],["Ik ben bediende / arbeider.","Je suis employé(e) / ouvrier(ère)."],["Ik werk als jobstudent.","Je travaille comme jobiste."],["Ik heb geen werk: ik ben werkloos.","Je n’ai pas de travail : je suis au chômage."],["Wat studeer je?","Qu’est-ce que tu étudies ?"],["Ik studeer Economie en Beheerwetenschappen.","J’étudie les sciences économiques et de gestion."],["Waar studeer je?","Où étudies-tu ?"],["Ik studeer in Bergen.","J’étudie à Mons. (studeren in + lieu)"],["Ik studeer aan de Universiteit van Mons.","J’étudie à l’Université de Mons. (studeren aan + école)"],["Ik studeer aan de faculteit economie.","J’étudie à la faculté d’économie."],["Wat is je moedertaal?","Quelle est ta langue maternelle ?"],["Frans is mijn moedertaal.","Le français est ma langue maternelle."],["Welke taal / talen spreek je?","Quelle(s) langue(s) parles-tu ?"],["Ik spreek vlot Nederlands.","Je parle couramment néerlandais."],["Ik spreek een beetje Nederlands.","Je parle un peu néerlandais."]]},
+ {nl:"Iemand anders voorstellen", fr:"Présenter quelqu’un", p:"p. 22–25", e:[
+  ["Dit is mijn huis.","Voici ma maison. (dit = proche)"],["Dat is jouw telefoon.","Ça, c’est ton téléphone. (dat = éloigné)"],["Kijk, dit zijn mijn nieuwe schoenen.","Regarde, ce sont mes nouvelles chaussures."],["Dit is mijn medecursist / medecursiste.","Voici mon / ma camarade de cours."],["Dit zijn mijn vrienden, Paul en Karin.","Voici mes amis, Paul et Karin."],["Wie is dit?","Qui est-ce ?"],["Wie zijn dat?","Qui sont-ils ?"],["Wat is dit?","Qu’est-ce que c’est ?"],["Wat zijn dat?","Qu’est-ce que c’est ? (pluriel)"],["Hij is geboren in China.","Il est né en Chine."],["Ze studeert Nederlands in Utrecht.","Elle étudie le néerlandais à Utrecht."],["Ze werken aan de universiteit.","Ils travaillent à l’université."]]},
+ {nl:"Spellen", fr:"Épeler", p:"p. 29", e:[
+  ["Kun je dat spellen? / Kunt u dat spellen?","Peux-tu / Pouvez-vous épeler ça ?"],["Hoe spel je dat? / Hoe spelt u dat?","Comment ça s’épelle ?"],["met dubbele S","avec deux S"],["met een hoofdletter","avec une majuscule"],["met een kleine letter","avec une minuscule"],["in één woord / aan elkaar geschreven","en un seul mot / attaché"],["in drie woorden","en trois mots"],["de spatie","l’espace (entre deux mots)"]]},
+ {nl:"In de les", fr:"Phrases utiles en classe", p:"p. 4", e:[
+  ["Hoe zeg je … in het Nederlands?","Comment dit-on … en néerlandais ?"],["Wat is … in het Nederlands?","Qu’est-ce que … en néerlandais ?"],["Ik begrijp dat niet. Wat betekent …?","Je ne comprends pas. Que signifie … ?"],["Zeg je dat zo in het Nederlands of is dat fout?","Ça se dit comme ça en néerlandais ou c’est faux ?"],["Wat zeg je? / Wat zegt u?","Qu’est-ce que tu dis / vous dites ?"],["Wat bedoel je? / Wat bedoelt u?","Que veux-tu / voulez-vous dire ?"],["Kan je / u dat even herhalen?","Peux-tu / Pouvez-vous répéter ?"],["Hoe spel je dat?","Comment ça s’épelle ?"],["Hoe zeg je dat?","Comment dit-on ça ?"],["Hoe schrijf je dat?","Comment ça s’écrit ?"],["Ik begrijp het (niet).","Je (ne) comprends (pas)."],["Ik versta het (niet).","J’entends bien / je n’entends pas (ce qui est dit)."],["Ik weet het (niet).","Je (ne) sais (pas)."],["Kan je een beetje luider / harder spreken?","Peux-tu parler un peu plus fort ?"],["Kan je een beetje stiller / zachter spreken?","Peux-tu parler un peu moins fort ?"],["Kan je een beetje trager / langzamer spreken?","Peux-tu parler un peu plus lentement ?"],["Kan je een beetje sneller spreken?","Peux-tu parler un peu plus vite ?"],["Kan je een beetje duidelijker praten?","Peux-tu parler un peu plus clairement ?"]]},
+ {nl:"Taalkundig jargon", fr:"Jargon grammatical", p:"p. 2–3", e:[
+  ["Het alfabet","L’alphabet"],["De letter","La lettre"],["De klank","Le son"],["De klinker = de vocaal","La voyelle"],["De medeklinker = de consonant","La consonne"],["De hoofdletter","La majuscule"],["De kleine letter","La minuscule"],["De uitgang","La terminaison"],["Het prefix / het suffix","Le préfixe / le suffixe"],["Het woord","Le mot"],["De zin","La phrase"],["De taal","La langue"],["De vraag","La question"],["Het enkelvoud = de singularis","Le singulier"],["Het meervoud = de pluralis","Le pluriel"],["Het geslacht: mannelijk, vrouwelijk, onzijdig","Le genre : masculin, féminin, neutre"],["Het getal","Le nombre (singulier, pluriel)"],["Het leesteken","Le signe de ponctuation"],["De punt / de komma","Le point / la virgule"],["Het uitroepteken / het vraagteken","Le point d’exclamation / d’interrogation"],["Het aanhalingsteken / de dubbele punt","Le guillemet / les deux-points"],["Het substantief","Le nom (substantif)"],["Het adjectief","L’adjectif"],["Het werkwoord = het verbum","Le verbe"],["Het persoonlijk voornaamwoord","Le pronom personnel"],["Het bezittelijk voornaamwoord","Le possessif"],["Het telwoord","Le numéral"],["Het voorzetsel = de prepositie","La préposition"],["Het vragend voornaamwoord","Le pronom interrogatif"],["Het (on)bepaald lidwoord","L’article (in)défini"],["Het onderwerp = het subject","Le sujet"],["Het hoofdwerkwoord","Le verbe principal"],["Het hulpwerkwoord","Le verbe auxiliaire"],["Het modale werkwoord","Le verbe modal"],["De negatie","La négation"],["Het lijdend voorwerp = het direct object","Le complément d’objet direct (COD)"],["Het meewerkend voorwerp = het indirect object","Le complément d’objet indirect (COI)"],["Bijwoord van plaats / manier / tijd","Complément de lieu / manière / temps"],["Inversie","L’inversion"]]}
+];
+
+/* land, FR, talen, man, vrouw, adjectief, remarque, hors liste, variantes du pays */
+const NAT = [
+ ["België","Belgique","Nederlands, Frans, Duits","Belg","Belgische","Belgisch","",0,""],
+ ["Bulgarije","Bulgarie","Bulgaars","Bulgaar","Bulgaarse","Bulgaars","",0,""],
+ ["China","Chine","Chinees","Chinees","Chinese","Chinees","adjectif : Chinees → Chinese",0,""],
+ ["Denemarken","Danemark","Deens","Deen","Deense","Deens","",0,""],
+ ["Duitsland","Allemagne","Duits","Duitser","Duitse","Duits","p. 15 écrit par erreur « Engelsman/Engelse »",0,""],
+ ["Estland","Estonie","Ests","Est","Estse","Ests","",0,""],
+ ["Finland","Finlande","Fins","Fin","Finse","Fins","",0,""],
+ ["Frankrijk","France","Frans","Fransman","Franse","Frans","",0,""],
+ ["Griekenland","Grèce","Grieks","Griek","Griekse","Grieks","",0,""],
+ ["Hongarije","Hongrie","Hongaars","Hongaar","Hongaarse","Hongaars","",0,""],
+ ["Ierland","Irlande","Iers, Engels","Ier","Ierse","Iers","corr.: le syllabus ne cite que Iers",0,""],
+ ["Italië","Italie","Italiaans","Italiaan","Italiaanse","Italiaans","corr.: le syllabus écrit « een Italiaans »",0,""],
+ ["Kroatië","Croatie","Kroatisch","Kroaat","Kroatische|Kroaatse","Kroatisch","corr.: le syllabus écrit « Kroaatse »",0,""],
+ ["Letland","Lettonie","Lets","Let","Letse","Lets","",0,""],
+ ["Litouwen","Lituanie","Litouws","Litouwer","Litouwse","Litouws","",0,""],
+ ["Luxemburg","Luxembourg","Luxemburgs, Frans, Duits","Luxemburger","Luxemburgse","Luxemburgs","corr.: le syllabus oublie le luxembourgeois",0,""],
+ ["Malta","Malte","Maltees, Engels","Maltees|Maltezer|Malteser","Maltese","Maltees","corr.: le syllabus écrit « Malteser » et oublie l’anglais",0,""],
+ ["Nederland","Pays-Bas","Nederlands","Nederlander","Nederlandse","Nederlands","",0,""],
+ ["Oostenrijk","Autriche","Duits","Oostenrijker","Oostenrijkse","Oostenrijks","",0,""],
+ ["Polen","Pologne","Pools","Pool","Poolse","Pools","",0,""],
+ ["Portugal","Portugal","Portugees","Portugees","Portugese","Portugees","adjectif : Portugees → Portugese",0,""],
+ ["Roemenië","Roumanie","Roemeens","Roemeen","Roemeense","Roemeens","",0,""],
+ ["Rusland","Russie","Russisch","Rus","Russische","Russisch","",0,""],
+ ["Slovenië","Slovénie","Sloveens","Sloveen","Sloveense","Sloveens","",0,""],
+ ["Slowakije","Slovaquie","Slowaaks","Slowaak","Slowaakse","Slowaaks","",0,""],
+ ["Spanje","Espagne","Spaans","Spanjaard","Spaanse","Spaans","",0,""],
+ ["Tsjechië","Tchéquie","Tsjechisch","Tsjech","Tsjechische|Tsjechse","Tsjechisch","corr.: le syllabus écrit « Tsjechse »",0,""],
+ ["Verenigd Koninkrijk","Royaume-Uni","Engels","Engelsman|Brit","Engelse|Britse","Engels|Brits","Engelsman = Angleterre ; Royaume-Uni entier : Brit, Britse, Brits",0,"het Verenigd Koninkrijk|Verenigd Koninkrijk|Groot-Brittannië|Engeland"],
+ ["De Verenigde Staten (de VS)","États-Unis","Engels","Amerikaan","Amerikaanse","Amerikaans","",0,"de Verenigde Staten|Verenigde Staten|de VS|VS|Amerika"],
+ ["Zweden","Suède","Zweeds","Zweed","Zweedse","Zweeds","",0,""],
+ ["Engeland","Angleterre","Engels","Engelsman","Engelse","Engels","dialogue p. 5",1,"Engeland|het Verenigd Koninkrijk|Verenigd Koninkrijk"],
+ ["Australië","Australie","Engels","Australiër","Australische","Australisch","exercice p. 106",1,""],
+ ["Japan","Japon","Japans","Japanner","Japanse","Japans","exercice p. 116",1,""],
+ ["Zuid-Korea","Corée du Sud","Koreaans","Zuid-Koreaan","Zuid-Koreaanse","Zuid-Koreaans","exercice p. 116",1,"Zuid-Korea|Korea"],
+ ["Zwitserland","Suisse","Duits, Frans, Italiaans, Reto-Romaans","Zwitser","Zwitserse","Zwitsers","exemple p. 130",1,""]
+];
+
+/* verbes : infinitif, sens, radical, règles, formes irrégulières */
+const VERBS = [
+ ["werken","travailler","werk","reg"],["wonen","habiter","woon","vow"],["heten","s’appeler","heet","vow t"],["spreken","parler","spreek","vow"],["studeren","étudier","studeer","vow"],["leren","apprendre","leer","vow"],["wachten","attendre","wacht","t"],["lijken","ressembler","lijk","reg"],["schrijven","écrire","schrijf","vf"],["rijden","rouler, conduire","rijd","d"],["blijven","rester","blijf","vf"],["voelen","sentir, ressentir","voel","reg"],["fietsen","faire du vélo","fiets","reg"],["drinken","boire","drink","reg"],["kosten","coûter","kost","t"],["zoeken","chercher","zoek","reg"],["gebruiken","utiliser","gebruik","reg"],["starten","démarrer, commencer","start","t"],["regenen","pleuvoir","regen","reg schwa"],["ruiken","sentir (odeur)","ruik","reg"],["brengen","apporter, amener","breng","reg"],["bedoelen","vouloir dire","bedoel","reg"],["begrijpen","comprendre","begrijp","reg"],["beginnen","commencer","begin","cons"],["zeggen","dire","zeg","cons"],["denken","penser","denk","reg"],["weten","savoir","weet","vow t"],["maken","faire","maak","vow"],["eten","manger","eet","vow t"],["lezen","lire","lees","zs vow"],["zitten","être assis","zit","cons t"],["slapen","dormir","slaap","vow"],["vliegen","voler (avion)","vlieg","reg"],["horen","entendre","hoor","vow"],["lachen","rire","lach","reg"],["verliezen","perdre","verlies","zs"],["ontbijten","prendre le petit-déjeuner","ontbijt","t"],["nemen","prendre","neem","vow"],["poetsen","nettoyer, brosser","poets","reg"],["vertrekken","partir","vertrek","cons"],["stoppen","arrêter","stop","cons"],["praten","parler, bavarder","praat","vow t"],["spelen","jouer","speel","vow"],["kijken","regarder","kijk","reg"],["koken","cuisiner","kook","vow"],["wandelen","se promener","wandel","reg schwa"],["luisteren","écouter","luister","reg schwa"],["reizen","voyager","reis","zs"],["verhuizen","déménager","verhuis","zs"],["geven","donner","geef","vf vow"],["lopen","marcher, courir","loop","vow"],["vinden","trouver","vind","d"],["worden","devenir","word","d"],["kopen","acheter","koop","vow"],["betalen","payer","betaal","vow"],["bellen","téléphoner","bel","cons"],["sturen","envoyer","stuur","vow"],["ontmoeten","rencontrer","ontmoet","t"],["pakken","prendre","pak","cons"],["rennen","courir","ren","cons"],["missen","rater, manquer","mis","cons"],["dansen","danser","dans","reg"],["zwemmen","nager","zwem","cons"],["vieren","fêter","vier","reg"],["bestellen","commander","bestel","cons"],["rusten","se reposer","rust","t"],["sporten","faire du sport","sport","t"],["moeten","devoir","moet","t"],["kuisen","nettoyer","kuis","zs"],["leven","vivre","leef","vf vow"],["telefoneren","téléphoner","telefoneer","vow"],["tekenen","dessiner","teken","reg schwa"],["kennen","connaître","ken","cons"],["hopen","espérer","hoop","vow"],["zetten","mettre","zet","cons t"],["antwoorden","répondre","antwoord","d"],["kiezen","choisir","kies","zs"],["volgen","suivre","volg","reg"],["liggen","être couché","lig","cons"],["zingen","chanter","zing","reg"],
+ ["houden","aimer (houden van), tenir","houd","d",{ik:"houd|hou",jij:"houdt",inv:"houd|hou",u:"houdt",invu:"houdt",hij:"houdt",wij:"houden"}],
+ ["komen","venir","kom","irr",{ik:"kom",jij:"komt",inv:"kom",u:"komt",invu:"komt",hij:"komt",wij:"komen"},"Voyelle courte malgré ko-men : ik kom, hij komt (jamais « koom »)."],
+ ["zijn","être",null,"irr",{ik:"ben",jij:"bent",inv:"ben",u:"bent",invu:"bent",hij:"is",wij:"zijn"}],
+ ["hebben","avoir",null,"irr",{ik:"heb",jij:"hebt",inv:"heb",u:"hebt|heeft",invu:"hebt|heeft",hij:"heeft",wij:"hebben"}],
+ ["gaan","aller",null,"irr an",{ik:"ga",jij:"gaat",inv:"ga",u:"gaat",invu:"gaat",hij:"gaat",wij:"gaan"}],
+ ["staan","être debout",null,"irr an",{ik:"sta",jij:"staat",inv:"sta",u:"staat",invu:"staat",hij:"staat",wij:"staan"}],
+ ["verstaan","comprendre (entendre)",null,"irr an",{ik:"versta",jij:"verstaat",inv:"versta",u:"verstaat",invu:"verstaat",hij:"verstaat",wij:"verstaan"}],
+ ["slaan","frapper",null,"irr an",{ik:"sla",jij:"slaat",inv:"sla",u:"slaat",invu:"slaat",hij:"slaat",wij:"slaan"}],
+ ["doen","faire",null,"irr an",{ik:"doe",jij:"doet",inv:"doe",u:"doet",invu:"doet",hij:"doet",wij:"doen"}],
+ ["zien","voir",null,"irr an",{ik:"zie",jij:"ziet",inv:"zie",u:"ziet",invu:"ziet",hij:"ziet",wij:"zien"}],
+ ["kunnen","pouvoir",null,"irr modal",{ik:"kan",jij:"kunt|kan",inv:"kun|kan",u:"kunt|kan",invu:"kunt|kan",hij:"kan",wij:"kunnen"}],
+ ["willen","vouloir",null,"irr modal",{ik:"wil",jij:"wilt|wil",inv:"wil",u:"wilt|wil",invu:"wilt|wil",hij:"wil",wij:"willen"}],
+ ["mogen","pouvoir (permission)",null,"irr modal",{ik:"mag",jij:"mag",inv:"mag",u:"mag",invu:"mag",hij:"mag",wij:"mogen"}],
+ ["zullen","futur, « aller »",null,"irr modal",{ik:"zal",jij:"zult|zal",inv:"zul|zal",u:"zult|zal",invu:"zult|zal",hij:"zal",wij:"zullen"}]
+];
+const RULES = {
+ reg:"Régulier : radical = infinitif − en, puis + t (je, u, hij) ou + en (pluriel).",
+ vow:"Syllabe ouverte longue (ex. spre-ken) : la voyelle est doublée dans le radical pour rester longue (ik spreek).",
+ cons:"Consonne double après voyelle courte (pak-ken) : une seule consonne au radical (ik pak).",
+ vf:"v → f en fin de radical (blijven → ik blijf).",
+ zs:"z → s en fin de radical (lezen → ik lees).",
+ t:"Radical en -t : pas de -t ajouté (hij wacht, jij wacht, wacht jij?).",
+ d:"Radical en -d : on ajoute le -t, écrit dt, prononcé [t] (hij vindt) ; en inversion avec jij : vind jij?",
+ schwa:"e muet : pas de voyelle doublée (wandelen → ik wandel, regenen → het regent).",
+ irr:"Irrégulier : formes à apprendre par cœur.",
+ an:"Infinitif en -n / -an : radical = ga, sta, doe, zie, sla ; pluriel = infinitif.",
+ modal:"Verbe de modalité, hors des pages 107–111 : ik kan, jij kunt (kan), hij kan."
+};
+
+const EX_PRESENT = [
+ {id:"pron", title:"Le bon pronom sujet", src:"p. 106", items:[
+  {q:"Dit is Mustafa, mijn buurman. ___ woont in de Emmastraat.", a:["Hij"]},
+  {q:"De andere docent heet Herman. ___ geeft jullie twee dagen les.", a:["Hij"]},
+  {q:"Juha en Arto, komen ___ uit Finland?", a:["jullie"]},
+  {q:"Mijn naam is Shirley en ___ kom uit Australië.", a:["ik"]},
+  {q:"Mevrouw Govers, hebt ___ het boek?", a:["u"]},
+  {q:"Dit is de andere docent. ___ heet Anne-Marie.", a:["Ze|Zij"]},
+  {q:"Jullie docenten zijn Herman en Anne-Marie. ___ geven les.", a:["Ze|Zij"]},
+  {q:"Ning komt uit China. En ___, Yin? Kom ___ ook uit China?", a:["jij","jij|je"]},
+  {q:"___ bent nu twee dagen in België en ___ spreekt al Nederlands!", a:["Jij|Je|U","je|jij|u"]},
+  {q:"Sander is de vriend van Susy. ___ werkt in Brussel.", a:["Hij"]},
+  {q:"Dit is mijn zus. ___ is studente aan de VUB.", a:["Ze|Zij"]},
+  {q:"Sander en Susy zijn vrienden van Jan. ___ komen uit Limburg.", a:["Ze|Zij"]}]},
+ {id:"t1p15", title:"Thema 1, ex. 4 : le présent pour se présenter", src:"p. 15", items:[
+  {q:"Ik ___ Ning.", a:["ben|heet"]},{q:"Mijn achternaam ___ Wall.", a:["is"]},{q:"Hij ___ in China geboren.", a:["is"]},{q:"We ___ in Utrecht.", a:["wonen"]},{q:"Ze ___ schrijver van beroep.", a:["is"]},{q:"Ik ___ bij Proximus.", a:["werk"]},{q:"De twee zussen ___ afkomstig uit Frankrijk.", a:["zijn"]},{q:"Mijn broer ___ boekhouding aan de ULB.", a:["studeert"]},{q:"Mijn moedertaal ___ Nederlands maar ik ___ ook een beetje Frans.", a:["is","spreek"]},{q:"Ik ___ uit Luxemburg.", a:["kom"]}]},
+ {id:"oefA", title:"Oefening A", src:"p. 109", items:[
+  {q:"Nico ___ (wachten) al bijna een uur op de trein.", a:["wacht"]},{q:"Jij ___ (lijken) helemaal niet op jouw zus.", a:["lijkt"]},{q:"Hoeveel e-mails ___ (schrijven) jij per dag?", a:["schrijf"]},{q:"Elke ochtend ___ (rijden) Frank naar zijn werk.", a:["rijdt"]},{q:"Ik ___ (blijven) thuis want ik ___ (voelen) me ziek.", a:["blijf","voel"]},{q:"Mijn ouders ___ (fietsen) elke dag.", a:["fietsen"]},{q:"Wil je een biertje? – Nee dank je, ik ___ (drinken) geen alcohol.", a:["drink"]},{q:"Hoeveel ___ (kosten) deze pennen?", a:["kosten"]},{q:"Pardon, wat ___ (zoeken) u?", a:["zoekt"]},{q:"Denise heeft een fiets, maar ze ___ (gebruiken) hem nooit.", a:["gebruikt"]},{q:"De marathon ___ (starten) om twee uur.", a:["start"]},{q:"Oh nee, het ___ (regenen) en ik heb geen paraplu!", a:["regent"]},{q:"Ik ___ (ruiken) de geur van pannenkoeken.", a:["ruik"]},{q:"Marcel ___ (brengen) elke morgen zijn dochtertje naar school.", a:["brengt"]},{q:"Wat ___ (bedoelen) je? Ik ___ (begrijpen) het niet.", a:["bedoel","begrijp"]}]},
+ {id:"oefB", title:"Oefening B", src:"p. 109–110", items:[
+  {q:"Wanneer ___ (beginnen) je met jouw nieuwe werk?", a:["begin"]},{q:"Maaike ___ (zeggen) dat haar laptop kapot is.", a:["zegt"]},{q:"___ (denken) je echt dat het een goed idee is?", a:["Denk"]},{q:"Sorry, maar ik ___ (weten) het niet.", a:["weet"]},{q:"Vanavond ___ (rijden) we naar Brussel.", a:["rijden"]},{q:"Waar ___ (komen) jullie vandaan?", a:["komen"]},{q:"Ze (3e pers. sg.) ___ (maken) grappen over mijn oude auto.", a:["maakt"]},{q:"Sandra ___ (eten) vandaag pannenkoeken.", a:["eet"]},{q:"Welk boek ___ (lezen) je?", a:["lees"]},{q:"Mijn hond ___ (zitten) het liefst op het balkon.", a:["zit"]},{q:"Sst! Ilse ___ (slapen) al!", a:["slaapt"]},{q:"Volgende week ___ (vliegen) Victor en Sarah met KLM naar Spanje.", a:["vliegen"]},{q:"Waar ___ (leren) je Nederlands?", a:["leer"]},{q:"Hallo? Mark…? ___ (horen) je me?", a:["Hoor"]},{q:"Carla en Dagmar ___ (lachen) met hem.", a:["lachen"]}]},
+ {id:"oefC", title:"Oefening C", src:"p. 110", note:"C11 : le syllabus donne « verliest » comme infinitif ; l’infinitif est verliezen.", items:[
+  {q:"Wanneer ___ (komen) jouw favoriete band naar Nederland?", a:["komt"]},{q:"Rianne en Niels ___ (zijn) broer en zus.", a:["zijn"]},{q:"Het ___ (beginnen) nu echt hard te regenen.", a:["begint"]},{q:"___ (houden) je meer van bruine of witte chocola?", a:["Houd|Hou"]},{q:"Wat ___ (doen) je dit weekend?", a:["doe"]},{q:"Welke talen ___ (spreken) jullie?", a:["spreken"]},{q:"Zij ___ (gaan) naar de supermarkt met haar moeder.", a:["gaat"]},{q:"___ (hebben) u misschien een paar euro voor het Rode Kruis?", a:["Hebt|Heeft"]},{q:"Mijn kat ___ (heten) Dimitri.", a:["heet"]},{q:"___ (zijn) jij de zus van Natasha?", a:["Ben"]},{q:"Het Belgisch voetbalteam ___ (verliezen) weer een wedstrijd.", a:["verliest"]},{q:"Jouw nieuwe schoenen ___ (staan) goed bij jouw jas.", a:["staan"]},{q:"Wat ___ (hebben) jij in die tas zitten?", a:["heb"]},{q:"Wat zeg je? Ik ___ (verstaan) je niet!", a:["versta"]},{q:"___ (weten) je misschien hoe laat het ___ (zijn)?", a:["Weet","is"]}]},
+ {id:"brief", type:"text", title:"La lettre à Bert", src:"p. 110–111", text:"Hoi Bert, hoe gaat het met jou? Ik vertel je even hoe een week bij mij verloopt. Eerst ___ (ontbijten) ik met twee boterhammen en een kopje chocolademelk. Daarna ___ (nemen) ik een douche, ___ (poetsen) mijn tanden, en kleed ik me aan. De school ___ (beginnen) om 8.15, ik ___ (vertrekken) dus om 7.50. Ik ___ (gaan) te voet naar school. De lessen ___ (stoppen) om 12.30. Ik ___ (eten) in het restaurant en dan ___ (praten) ik met vrienden. Om 13.20 ___ (starten) we terug en we ___ (werken) tot 16.00. Na de school ___ (maken) ik mijn huiswerk. Op dinsdag ___ (hebben) ik basketbaltraining, op woensdag ___ (gaan) ik met mijn broer zwemmen en op vrijdag ___ (komen) mijn beste vriend bij me thuis. Hij ___ (heten) Filip. Hij ___ (zijn) dol op computerspelletjes en muziek. En jij? Wat ___ (doen) je door de week? Hoe laat ___ (beginnen) de school? Hoe ___ (gaan) je naar school? Met de bus? ___ (hebben) je een beste vriend? Hoe ___ (heten) hij? Tot ziens, Patrick", a:["ontbijt","neem","poets","begint","vertrek","ga","stoppen","eet","praat","starten","werken","maak","heb","ga","komt","heet","is","doe","begint","ga","Heb","heet"]}
+];
+
+const EX_PHRASE = [
+ {id:"match", title:"Ex. 1 : relier la question à la réponse", src:"p. 115", pre:"<ul class='matchlist' lang='nl'><li>a. Ik studeer Nederlands.</li><li>b. Ik kom uit Frankrijk.</li><li>c. Ik heet Susy.</li><li>d. Ik ben Ning.</li><li>e. Ik spreek Nederlands en Frans.</li><li>f. Ik woon al tien jaar in België.</li><li>g. Ik woon in Antwerpen.</li></ul>", items:[
+  {q:"1. Wie ben jij? → ___", a:["d"]},{q:"2. Waar woon jij? → ___", a:["g"]},{q:"3. Uit welk land kom jij? → ___", a:["b"]},{q:"4. Welke taal / talen spreek jij? → ___", a:["e"]},{q:"5. Hoe heet jij? → ___", a:["c"]},{q:"6. Wat doe jij? → ___", a:["a"]},{q:"7. Hoelang ben jij al in België? → ___", a:["f"]}]},
+ {id:"lisa", type:"open", title:"Ex. 2 : interview de Lisa (poser la question)", src:"p. 115–116", items:[
+  {q:"Ik ben Lisa van Nevel.", m:"Wie ben jij? / Hoe heet je?"},{q:"Ik ben econoom.", m:"Wat doe je? / Wat is je beroep?"},{q:"Ik heb bewondering voor Adam Smith.", m:"Voor wie heb je bewondering?"},{q:"Ik ben geboren in Hasselt.", m:"Waar ben je geboren?"},{q:"Hasselt ligt in de provincie Limburg.", m:"In welke provincie ligt Hasselt? / Waar ligt Hasselt?"},{q:"Nee, nu woon ik in Kessel-Lo.", m:"Woon je nog in Hasselt? (la réponse commence par « nee » : c’est une question oui/non, sans mot interrogatif)"},{q:"Ik werk in Leuven aan de universiteit, aan de KUL.", m:"Waar werk je?"},{q:"Ik begin te werken om 9 uur.", m:"Hoe laat begin je te werken? / Wanneer begin je te werken?"},{q:"Ik werk daar ondertussen 3 jaar.", m:"Hoelang werk je daar al?"},{q:"Ik spreek vlot Nederlands en Engels en een beetje Frans.", m:"Welke talen spreek je?"}]},
+ {id:"merken", title:"Ex. 3.1 : d’où vient cette marque ?", src:"p. 116", note:"Réponse complète : « Toyota komt uit Japan. » Pour deux marques : komen (pluriel).", items:[
+  {q:"Toyota komt uit ___.", a:["Japan"]},{q:"Audi komt uit ___.", a:["Duitsland"]},{q:"Porsche komt uit ___.", a:["Duitsland"]},{q:"Skoda komt uit ___.", a:["Tsjechië"]},{q:"Hyundai en Kia komen uit ___.", a:["Zuid-Korea|Korea"]},{q:"Ford komt uit ___.", a:["de Verenigde Staten|Verenigde Staten|Amerika|de VS"]},{q:"Nissan komt uit ___.", a:["Japan"]},{q:"Fiat komt uit ___.", a:["Italië"]},{q:"Renault komt uit ___.", a:["Frankrijk"]},{q:"Volvo komt uit ___.", a:["Zweden"]}]},
+ {id:"prep", title:"Ex. 3.5 : waar + préposition ou préposition + wie ?", src:"p. 116–117", note:"Personne → préposition + wie. Chose → waar + préposition en un mot.", items:[
+  {q:"___ werk jij op maandag? — Ik werk op maandag met Elise.", a:["Met wie"]},{q:"___ schrijf je die kaart? — Voor jouw verjaardag!", a:["Waarvoor|Waarom"]},{q:"___ maak je die cake? — Met eieren, bloem, boter en suiker.", a:["Waarmee"]},{q:"___ bel je? — Ik bel naar de secretaris.", a:["Naar wie|Wie"]},{q:"___ denk je? — Ik denk aan Elisa!", a:["Aan wie"]},{q:"___ denk je? — Ik denk aan de examens.", a:["Waaraan"]},{q:"___ stem je? — Ik stem voor Sofie.", a:["Voor wie"]},{q:"___ stem je? — Ik stem voor plan A.", a:["Waarvoor"]},{q:"___ is deze telefoon? — Van mij! Dank je!", a:["Van wie"]},{q:"___ ben je bezig? — Ik ben bezig met een groepswerk.", a:["Waarmee"]}]},
+ {id:"herf", type:"open", title:"Préposition en fin de question", src:"p. 117", items:[
+  {q:"2. Waarvoor schrijf je die kaart?", m:"Waar schrijf je die kaart voor?"},{q:"3. Waarmee maak je die cake?", m:"Waar maak je die cake mee? (met → mee)"},{q:"6. Waaraan denk je?", m:"Waar denk je aan?"},{q:"8. Waarvoor stem je?", m:"Waar stem je voor?"},{q:"10. Waarmee ben je bezig?", m:"Waar ben je mee bezig?"},{q:"1, 4, 5, 7, 9 (des personnes)", m:"Impossible : « préposition + wie » ne se sépare pas."}]}
+];
+
+const EX_ORTH = [
+ {id:"sylb", title:"Couper en syllabes", src:"p. 119", note:"Écris avec des tirets : com-pu-ter.", items:[
+  {q:"Computer → ___", a:["com-pu-ter"]},{q:"Handboek → ___", a:["hand-boek"]},{q:"Letter → ___", a:["let-ter"]},{q:"Koffietas → ___", a:["kof-fie-tas"]},{q:"Universiteit → ___", a:["u-ni-ver-si-teit"]},{q:"Autobus → ___", a:["au-to-bus"]},{q:"Ticket → ___", a:["tic-ket"]},{q:"Directeur → ___", a:["di-rec-teur"]}]},
+ {id:"adj", title:"Le bon adjectif", src:"p. 126", items:[
+  {q:"Oh nee! Ik heb mijn ___ (glas) spiegel laten vallen!", a:["glazen"]},{q:"De ___ (klein) man is 1 meter 55 groot.", a:["kleine"]},{q:"Ik vind het meisje niet ___ (mooi).", a:["mooi"]},{q:"De cursus Nederlands lijkt me niet ___ (gemakkelijk).", a:["gemakkelijk"]},{q:"___ (eerlijk) mannen vind je niet meer.", a:["Eerlijke"]},{q:"De buurman heeft een ___ (hout) tuinstoel gemaakt.", a:["houten"]},{q:"De ___ (sympathiek) vrouw heeft mij een cadeautje gegeven.", a:["sympathieke"]},{q:"Een ___ (groot) huis is niet gemakkelijk om te poetsen.", a:["groot"]},{q:"Ik heb twee ___ (karton) dozen nodig voor mijn spullen.", a:["kartonnen"]},{q:"Die ___ (Frans) vrouwen zijn ___ (blond).", a:["Franse","blond"]}]},
+ {id:"lidw", type:"text", title:"de, het ou pas d’article", src:"p. 131–132", note:"Pas d’article : tape / (ou -, 0, x). Le n° 4 est le pronom het (= het pakketje).", text:"Bij ___ voordeur heeft ___ postbode een pakketje geleverd. ___ pakketje ziet er fragiel uit. Daarom ben ik heel voorzichtig wanneer ik ___ naar binnen breng. Wanneer ik binnen ben, neem ik ___ mes uit ___ keukenkast en snijd ik ___ pakje open. Het is helemaal niet wat ik verwachtte: ___ hoopje oefeningen dat ___ docent Nederlands mij beloofd had. Ik had wel iets leukers verwacht. ___ enthousiasme van in ___ begin is nu helemaal weg. Nu ik de oefeningen bekijk, zie ik wel ___ kwaliteit ervan. ___ leven is dus toch niet altijd slecht! ___ regering geeft gratis kaartjes voor ___ openbaar vervoer. Dat is ___ geschenk dat men ons geeft na ___ problemen in ___ strijd tegen het coronavirus. Je kan kaartjes bestellen via ___ website hello-belgium.be. Dat heeft ___ premier Wilmès aangekondigd. ___ premier zei dit op televisie. Met ___ kaartje kan je elke maand twee gratis ritten maken. Zo kan je heel België doorkruisen, van ___ Samber tot ___ Schelde. Om ___ veiligheid te garanderen, zal ___ aantal reizigers wel beperkt worden. Maar laat dat ___ geluk van de reizigers niet verminderen. Want ___ bedrag dat je anders betaalt voor een kaartje op ___ openbaar vervoer in ___ België is hoog. Je kunt kaartjes bestellen tot ___ Pasen volgend jaar.", a:["de","de","het","het","het","de","het","het","de","het","het","de","het","de","het","het","de","de","de","∅","de","het","de","de","de","het","het","het","het","∅","∅"]}
+];
+
+const EX_T1 = [
+ {id:"t1voc1", title:"3.1 Le mot qui convient", src:"p. 8", items:[
+  {q:"Volgende week start de ___ Nederlands op dinsdagavond.", a:["cursus"]},{q:"Later wil ik ___ in het secundair onderwijs.", a:["lesgeven"]},{q:"Ik ___ in Mons, de ___ is 7000.", a:["woon","postcode"]},{q:"Wie kent het ___ op deze vraag?", a:["antwoord"]},{q:"Neem jullie boek op ___ twaalf.", a:["bladzijde"]},{q:"Het is belangrijk om tijdens de les goed naar de ___ te luisteren.", a:["docent|leraar"]},{q:"Waar komt de nieuwe cursist ___? Hij komt uit China.", a:["vandaan"]},{q:"Vandaag gaan we ___ naar een gesprek op de radio tussen de koning en de premier.", a:["luisteren"]}]},
+ {id:"t1voc2", title:"3.2 Les mots manquants", src:"p. 8", items:[
+  {q:"Ik ben Marc en ik kom ___ Duitsland.", a:["uit"]},{q:"___ is jouw achternaam, Silke?", a:["Wat"]},{q:"Woont ___ ook hier, mevrouw?", a:["u"]},{q:"We luisteren ___ de cd.", a:["naar"]},{q:"Jullie beginnen ___ tekst 1.", a:["met"]},{q:"___ kom jij vandaan, Tim?", a:["Waar"]},{q:"___ welk nummer woont hij?", a:["Op"]},{q:"Woont ze ook ___ Brussel?", a:["in"]}]}
+];
+
+/* phrases à construire : français, mots, réponses acceptées, schéma */
+const SENT = [
+ {fr:"J’habite à Bruxelles.", t:["Ik","woon","in","Brussel"], ok:["Ik woon in Brussel.","In Brussel woon ik."], r:[["Ik","1s"],["woon","v"],["in Brussel.","r"]]},
+ {fr:"Demain, je travaille à la maison.", t:["Morgen","werk","ik","thuis"], ok:["Morgen werk ik thuis.","Ik werk morgen thuis.","Thuis werk ik morgen."], r:[["Morgen","1"],["werk","v"],["ik","s"],["thuis.","r"]]},
+ {fr:"Où habites-tu ?", t:["Waar","woon","je"], ok:["Waar woon je?"], r:[["Waar","1"],["woon","v"],["je?","s"]]},
+ {fr:"Tu travailles chaque lundi à Bruxelles ?", t:["Werk","jij","elke","maandag","in","Brussel"], ok:["Werk jij elke maandag in Brussel?"], r:[["Werk","v"],["jij","s"],["elke maandag in Brussel?","r"]]},
+ {fr:"D’où viens-tu ?", t:["Waar","kom","je","vandaan"], ok:["Waar kom je vandaan?"], r:[["Waar","1"],["kom","v"],["je","s"],["vandaan?","r"]]},
+ {fr:"Michel n’aime pas manger des moules.", t:["Michel","eet","niet","graag","mosselen"], ok:["Michel eet niet graag mosselen.","Mosselen eet Michel niet graag."], r:[["Michel","1s"],["eet","v"],["niet graag mosselen.","r"]]},
+ {fr:"Non, j’habite à Mons depuis déjà sept ans.", t:["Nee,","ik","woon","al","zeven","jaar","in","Bergen"], ok:["Nee, ik woon al zeven jaar in Bergen.","Nee, al zeven jaar woon ik in Bergen."], r:[["Nee,","0"],["ik","1s"],["woon","v"],["al zeven jaar in Bergen.","r"]]},
+ {fr:"Oui, ce soir je regarde la télé.", t:["Ja,","ik","kijk","vanavond","tv"], ok:["Ja, ik kijk vanavond tv.","Ja, vanavond kijk ik tv."], r:[["Ja,","0"],["ik","1s"],["kijk","v"],["vanavond tv.","r"]]},
+ {fr:"Quelles langues parles-tu ?", t:["Welke","talen","spreek","jij"], ok:["Welke talen spreek jij?"], r:[["Welke talen","1"],["spreek","v"],["jij?","s"]]},
+ {fr:"Parlez-vous néerlandais ?", t:["Spreekt","u","Nederlands"], ok:["Spreekt u Nederlands?"], r:[["Spreekt","v"],["u","s"],["Nederlands?","r"]]},
+ {fr:"Avec qui travailles-tu ?", t:["Met","wie","werk","je","samen"], ok:["Met wie werk je samen?"], r:[["Met wie","1"],["werk","v"],["je","s"],["samen?","r"]]},
+ {fr:"À quoi penses-tu ?", t:["Waar","denk","je","aan"], ok:["Waar denk je aan?"], r:[["Waar","1"],["denk","v"],["je","s"],["aan?","r"]]},
+ {fr:"Qui est dans le couloir ?", t:["Wie","is","er","in","de","gang"], ok:["Wie is er in de gang?"], r:[["Wie","1"],["is","v"],["er in de gang?","r"]]},
+ {fr:"Chaque jour, je prends le train pour Louvain.", t:["Elke","dag","neem","ik","de","trein","naar","Leuven"], ok:["Elke dag neem ik de trein naar Leuven.","Ik neem elke dag de trein naar Leuven."], r:[["Elke dag","1"],["neem","v"],["ik","s"],["de trein naar Leuven.","r"]]},
+ {fr:"Depuis combien de temps habites-tu en Belgique ?", t:["Hoelang","woon","je","al","in","België"], ok:["Hoelang woon je al in België?"], r:[["Hoelang","1"],["woon","v"],["je","s"],["al in België?","r"]]},
+ {fr:"Le mardi, j’ai entraînement de basket.", t:["Op","dinsdag","heb","ik","basketbaltraining"], ok:["Op dinsdag heb ik basketbaltraining.","Ik heb op dinsdag basketbaltraining."], r:[["Op dinsdag","1"],["heb","v"],["ik","s"],["basketbaltraining.","r"]]},
+ {fr:"Samedi soir, nous avons une fête.", t:["Zaterdagavond","hebben","we","een","feestje"], ok:["Zaterdagavond hebben we een feestje.","We hebben zaterdagavond een feestje."], r:[["Zaterdagavond","1"],["hebben","v"],["we","s"],["een feestje.","r"]]},
+ {fr:"Je viens de Belgique et je parle français.", t:["Ik","kom","uit","België","en","ik","spreek","Frans"], ok:["Ik kom uit België en ik spreek Frans."], r:[["Ik","1s"],["kom","v"],["uit België en ik spreek Frans.","r"]]},
+ {fr:"Mon train a du retard.", t:["Mijn","trein","heeft","vertraging"], ok:["Mijn trein heeft vertraging."], r:[["Mijn trein","1s"],["heeft","v"],["vertraging.","r"]]},
+ {fr:"Le matin, il boit du café.", t:["’s Morgens","drinkt","hij","koffie"], ok:["’s Morgens drinkt hij koffie.","Hij drinkt ’s morgens koffie."], r:[["’s Morgens","1"],["drinkt","v"],["hij","s"],["koffie.","r"]]}
+];
+const SCHEMA = [
+ ["Phrase normale : sujet en position 1", [["Ik","1s"],["woon","v"],["in Brussel.","r"]]],
+ ["Temps en tête : inversion", [["Morgen","1"],["werk","v"],["ik","s"],["thuis.","r"]]],
+ ["COD en tête : inversion", [["Mosselen","1"],["eet","v"],["Michel","s"],["niet graag.","r"]]],
+ ["Mot interrogatif", [["Waar","1"],["woon","v"],["je?","s"]]],
+ ["Question oui/non : position 1 vide", [["Werk","v"],["jij","s"],["elke maandag in Brussel?","r"]]],
+ ["« Nee, » est hors de la phrase", [["Nee,","0"],["ik","1s"],["woon","v"],["al zeven jaar in Bergen.","r"]]]
+];
+const ROLE = {"0":["p0","hors phrase"],"1":["p1","position 1"],"1s":["s","position 1 = sujet"],"v":["v","verbe conjugué"],"s":["s","sujet"],"r":["r","reste"]};
+
+/* de / het : mot, article, règle */
+const DH = [
+ ["politiek","de","-iek → de (sauf het publiek)"],["Mount Everest","de","montagnes → de"],["motor","de","-or → de"],["zomer","de","saisons → de"],["dienst","de","radical + -st → de"],["hondje","het","diminutif → het"],["verslag","het","préfixe inaccentué ver- → het"],["gemis","het","préfixe ge- → het"],["individu","het","exception : het individu"],["letter","de","lettres → de"],["professor","de","-or, personnes → de"],["zuiden","het","points cardinaux → het"],["uitgeverij","de","-ij → de"],["generatie","de","-tie → de"],["liefde","de","-de → de"],["verhuur","de","exception : de verhuur (malgré ver-)"],["gesteente","het","exception : het gesteente (malgré -te)"],["lerares","de","-es (personne) → de"],["enthousiasme","het","-asme → het"],["wildernis","de","-nis → de"],["periode","de","-ode → de"],["bagage","de","-age → de"],["curator","de","-or → de"],["roos","de","fleurs → de"],["verlies","het","préfixe ver- → het"],["centrum","het","-um → het"],["arbeider","de","personnes, métiers → de"],["verzekering","de","-ing → de"],["testament","het","-ment → het"],["eten","het","infinitif employé comme nom → het"],["publiek","het","exception : het publiek (malgré -iek)"],["datum","de","exception : de datum (malgré -um)"],["discipline","de","-ine → de"],["cultuur","de","-uur → de"],["overval","de","dérivé sans préfixe → de"],["ontslag","het","préfixe ont- → het"],["crisis","de","-is → de"],["werk","het","exception : het werk"],["piramide","de","-ide → de"],["hoogte","de","-te → de"],["viool","de","instruments → de"],["magazine","het","exception : het magazine (malgré -ine)"],["vonnis","het","exception : het vonnis (malgré -nis)"],["cosmetica","de","-ica → de"],["administratie","de","-tie → de"],
+ ["boekje","het","diminutif → het"],["ontbijt","het","préfixe ont- → het"],["begin","het","préfixe be- → het"],["verhaal","het","préfixe ver- → het"],["beroep","het","préfixe be- → het"],["bedrag","het","préfixe be- → het"],["verkoop","de","exception : de verkoop"],["ontvangst","de","exception : de ontvangst"],["leven","het","infinitif → het"],["goud","het","métaux → het"],["Nederlands","het","langues → het"],["voetbal","het","jeux, sports → het"],["project","het","-ect → het"],["realisme","het","-isme → het"],["voedsel","het","-sel → het"],["hoop","de","dérivé sans préfixe → de"],["aankoop","de","dérivé sans préfixe → de"],["kind","het","exception : het kind"],["personeel","het","exception : het personeel"],["schoonheid","de","-heid → de"],["kwaliteit","de","-iteit → de"],["salaris","het","exception : het salaris"],["garage","de","-age → de"],["analyse","de","-se → de"],["einde","het","exception : het einde"],["politie","de","-tie → de"],["maatschappij","de","-ij → de"],["winst","de","radical + -st → de"],["apotheek","de","-theek → de"],["natuur","de","-uur → de"],
+ ["land","het","vocabulaire du Thema 1 : à mémoriser"],["adres","het","vocabulaire du Thema 1 : à mémoriser"],["antwoord","het","vocabulaire du Thema 1 : à mémoriser"],["nummer","het","vocabulaire du Thema 1 : à mémoriser"],["jaar","het","vocabulaire du Thema 1 : à mémoriser"],["boek","het","vocabulaire du Thema 1 : à mémoriser"],["station","het","vocabulaire du Thema 1 : à mémoriser"],["strand","het","vocabulaire du Thema 1 : à mémoriser"],["bos","het","vocabulaire du Thema 1 : à mémoriser"],["museum","het","-um → het"],["theater","het","vocabulaire du Thema 1 : à mémoriser"],["stadion","het","vocabulaire du Thema 1 : à mémoriser"],["restaurant","het","vocabulaire du Thema 1 : à mémoriser"],["naam","de","vocabulaire du Thema 1 : à mémoriser"],["les","de","vocabulaire du Thema 1 : à mémoriser"],["tekst","de","vocabulaire du Thema 1 : à mémoriser"],["bladzijde","de","-de → de"],["cursus","de","vocabulaire du Thema 1 : à mémoriser"],["docent","de","personnes → de"],["postcode","de","vocabulaire du Thema 1 : à mémoriser"],["gemeente","de","vocabulaire du Thema 1 : à mémoriser"],["zee","de","vocabulaire du Thema 1 : à mémoriser"],["bibliotheek","de","-theek → de"],["bioscoop","de","vocabulaire du Thema 1 : à mémoriser"],["supermarkt","de","vocabulaire du Thema 1 : à mémoriser"]
+];
+
+/* ---------- outils ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/ ([?!:;»])/g, "\u00a0$1").replace(/« /g, "«\u00a0").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store = {
+ get(k, d) { try { const v = localStorage.getItem("nl1:" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+ set(k, v) { try { localStorage.setItem("nl1:" + k, JSON.stringify(v)); } catch (e) {} }
+};
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const NONE = /^(\/|-|0|x|geen|ø|∅|niets|rien|aucun|\(\/\))$/;
+const norm = s => String(s == null ? "" : s).normalize("NFC").toLowerCase().replace(/[’‘`´]/g, "'").replace(/[  ]/g, " ").replace(/[.!?;:,„”“"]/g, " ").replace(/\s+/g, " ").trim();
+const deacc = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
+const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+function grade(input, alts) {
+ let n = norm(input);
+ if (!n) return "empty";
+ const A = alts.map(norm);
+ if (A.includes("∅") && NONE.test(n)) n = "∅";
+ if (A.includes(n)) return "ok";
+ if (A.map(deacc).includes(deacc(n))) return "near";
+ return "bad";
+}
+
+/* ---------- navigation ---------- */
+const VIEWS = ["vocab","present","phrase","nationalites","orthographe","thema1"];
+function route() {
+ let h = location.hash.slice(1);
+ if (!VIEWS.includes(h)) h = "vocab";
+ $$(".view").forEach(v => { v.hidden = v.id !== "v-" + h; });
+ if (window.resetTabs) resetTabs(document.getElementById("v-" + h));
+ $$("#k-chips a").forEach(a => { if (a.getAttribute("href") === "#" + h) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+ const cur = $('#k-chips a[aria-current="page"]');
+ if (cur && cur.scrollIntoView) cur.scrollIntoView({block: "nearest", inline: "nearest"});
+}
+addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); });
+
+/* ---------- vocabulaire ---------- */
+const FAM = {taal: "Document Taalhandelingen", th1: "Syllabus — Thema 1"};
+const DECKS = {}; const ORDER = [];
+const addDeck = (id, fam, label, e) => { DECKS[id] = {id, fam, label, e}; ORDER.push(id); };
+TAAL.forEach((s, i) => addDeck("t" + i, "taal", s.nl + " — " + s.fr, s.e.map(([nl, fr]) => ({nl, fr, s: s.nl}))));
+T1.forEach((g, i) => addDeck("s" + i, "th1", g.nl + " — " + g.fr + " (" + g.p + ")", g.e.map(([nl, fr]) => ({nl, fr, s: g.nl}))));
+addDeck("nat", "th1", "Landen — pays, langues, nationalités (p. 33–34)", NAT.map(r => ({nl: r[0], fr: r[1] + " · " + r[2] + " · een " + r[3].split("|")[0] + " / een " + r[4].split("|")[0], s: "Landen"})));
+const uniq = list => { const seen = new Set(); return list.filter(x => { const k = norm(x.nl) + "|" + norm(x.fr); if (seen.has(k)) return false; seen.add(k); return true; }); };
+const VIRT = {
+ all: uniq(ORDER.flatMap(id => DECKS[id].e)),
+ taal: uniq(ORDER.filter(id => DECKS[id].fam === "taal").flatMap(id => DECKS[id].e)),
+ th1: uniq(ORDER.filter(id => DECKS[id].fam === "th1").flatMap(id => DECKS[id].e))
+};
+const entriesOf = id => VIRT[id] || (DECKS[id] ? DECKS[id].e : VIRT.all);
+const famOf = id => VIRT[id] ? id : (DECKS[id] ? DECKS[id].fam : "all");
+const keyOf = e => e.nl + "|" + e.fr;
+const known = new Set(store.get("known", []));
+const saveKnown = () => store.set("known", [...known]);
+
+$("#deck").innerHTML =
+ '<option value="all">Tout le vocabulaire (' + VIRT.all.length + ')</option>' +
+ '<option value="taal">Tout le document Taalhandelingen (' + VIRT.taal.length + ')</option>' +
+ '<option value="th1">Tout le Thema 1 du syllabus (' + VIRT.th1.length + ')</option>' +
+ ["taal", "th1"].map(f => '<optgroup label="' + esc(FAM[f]) + '">' + ORDER.filter(id => DECKS[id].fam === f).map(id => '<option value="' + id + '">' + esc(DECKS[id].label) + " (" + DECKS[id].e.length + ")</option>").join("") + "</optgroup>").join("");
+
+const fc = {deck: store.get("deck", "all"), dir: store.get("dir", "nl"), todo: false, list: [], i: 0, flip: false, mode: "cards"};
+if (!VIRT[fc.deck] && !DECKS[fc.deck]) fc.deck = "all";
+$("#deck").value = fc.deck;
+
+function setPressed(a, b, on) { $(a).setAttribute("aria-pressed", on ? "true" : "false"); $(b).setAttribute("aria-pressed", on ? "false" : "true"); }
+function fcBuild() {
+ let L = entriesOf(fc.deck);
+ if (fc.todo) L = L.filter(e => !known.has(keyOf(e)));
+ fc.list = shuffle(L); fc.i = 0; fc.flip = false;
+ fcRender();
+}
+function fcStats() {
+ const E = entriesOf(fc.deck), k = E.filter(e => known.has(keyOf(e))).length;
+ $("#fc-meter").style.width = (E.length ? k / E.length * 100 : 0) + "%";
+ $("#fc-count").textContent = k + " / " + E.length + " cartes marquées « Je savais »";
+}
+function fcRender() {
+ fcStats();
+ const n = fc.list.length, card = $("#card");
+ if (!n) {
+  card.classList.remove("flipped");
+  $("#card-front").innerHTML = '<p class="c-sec">Paquet terminé</p><p class="c-word">Toutes les cartes sont connues.</p><p class="c-hint">Décoche « Seulement les cartes à revoir » ou choisis un autre paquet.</p>';
+  $("#card-back").innerHTML = ""; $("#fc-pos").textContent = "0 / 0"; return;
+ }
+ if (fc.i >= n) fc.i = 0;
+ const e = fc.list[fc.i], ask = fc.dir === "nl" ? "nl" : "fr", ans = ask === "nl" ? "fr" : "nl";
+ $("#card-front").innerHTML = '<p class="c-sec">' + esc(e.s) + '</p><p class="c-word" lang="' + ask + '">' + esc(e[ask]) + '</p><p class="c-hint">Touchez la carte pour voir la traduction</p>';
+ $("#card-back").innerHTML = '<p class="c-sec">' + esc(e.s) + '</p><p class="c-word sm" lang="' + ask + '">' + esc(e[ask]) + '</p><p class="c-ans" lang="' + ans + '">' + esc(e[ans]) + "</p>" + (known.has(keyOf(e)) ? '<p class="c-tag">Déjà marquée « Je savais »</p>' : "");
+ card.classList.toggle("flipped", fc.flip);
+ const face = fc.flip ? $("#card-back") : $("#card-front");
+ face.classList.remove("face"); void face.offsetWidth; face.classList.add("face");
+ $("#fc-pos").textContent = (fc.i + 1) + " / " + n;
+}
+function fcFlip() { if (!fc.list.length) return; fc.flip = !fc.flip; fcRender(); }
+function fcMove(d) { const n = fc.list.length; if (!n) return; fc.i = (fc.i + d + n) % n; fc.flip = false; fcRender(); }
+$("#card").addEventListener("click", fcFlip);
+$("#card").addEventListener("keydown", ev => {
+ if (ev.key === " " || ev.key === "Enter") { ev.preventDefault(); fcFlip(); }
+ else if (ev.key === "ArrowRight") fcMove(1);
+ else if (ev.key === "ArrowLeft") fcMove(-1);
+});
+$("#fc-prev").addEventListener("click", () => fcMove(-1));
+$("#fc-next").addEventListener("click", () => fcMove(1));
+$("#fc-yes").addEventListener("click", () => {
+ const e = fc.list[fc.i]; if (!e) return;
+ known.add(keyOf(e)); saveKnown();
+ if (fc.todo) { fc.list.splice(fc.i, 1); fc.flip = false; fcRender(); } else fcMove(1);
+});
+$("#fc-no").addEventListener("click", () => {
+ const e = fc.list[fc.i]; if (!e) return;
+ known.delete(keyOf(e)); saveKnown();
+ fc.list.splice(fc.i, 1);
+ fc.list.splice(Math.min(fc.i + 3, fc.list.length), 0, e);
+ fc.flip = false; fcRender();
+});
+$("#fc-shuffle").addEventListener("click", fcBuild);
+let resetArm = 0;
+$("#fc-reset").addEventListener("click", () => {
+ const b = $("#fc-reset");
+ if (Date.now() - resetArm < 4000) { entriesOf(fc.deck).forEach(e => known.delete(keyOf(e))); saveKnown(); b.textContent = "Remettre à zéro"; resetArm = 0; fcBuild(); }
+ else { resetArm = Date.now(); b.textContent = "Confirmer : effacer ce paquet"; setTimeout(() => { if (resetArm && Date.now() - resetArm >= 4000) { b.textContent = "Remettre à zéro"; resetArm = 0; } }, 4100); }
+});
+$("#fc-todo").addEventListener("change", ev => { fc.todo = ev.target.checked; fcBuild(); });
+$("#deck").addEventListener("change", ev => { fc.deck = ev.target.value; store.set("deck", fc.deck); fcBuild(); listRender(); if (fc.mode === "quiz") qzStart(); });
+function setDir(d) { fc.dir = d; store.set("dir", d); setPressed("#dir-nl", "#dir-fr", d === "nl"); fc.flip = false; fcRender(); if (fc.mode === "quiz") qzStart(); }
+$("#dir-nl").addEventListener("click", () => setDir("nl"));
+$("#dir-fr").addEventListener("click", () => setDir("fr"));
+function setMode(m) { fc.mode = m; setPressed("#m-cards", "#m-quiz", m === "cards"); $("#cardbox").hidden = m !== "cards"; $("#quizbox").hidden = m !== "quiz"; if (m === "quiz") qzStart(); }
+$("#m-cards").addEventListener("click", () => setMode("cards"));
+$("#m-quiz").addEventListener("click", () => setMode("quiz"));
+
+const qz = {list: [], pool: [], i: 0, score: 0, done: false};
+function qzStart() {
+ const E = entriesOf(fc.deck);
+ qz.pool = E.length >= 8 ? E : entriesOf(famOf(fc.deck));
+ qz.list = shuffle(E).slice(0, Math.min(10, E.length)); qz.i = 0; qz.score = 0; qzRender();
+}
+function qzRender() {
+ const box = $("#quiz");
+ if (!qz.list.length) { box.innerHTML = '<p class="c-sec">Quiz</p><p class="c-word">Paquet vide.</p>'; return; }
+ if (qz.i >= qz.list.length) {
+  box.innerHTML = '<p class="c-sec">Résultat</p><p class="q-score">' + qz.score + " / " + qz.list.length + '</p><p>' + (qz.score === qz.list.length ? "Sans faute." : "Refais une série : les questions changent.") + '</p><button class="btn pri" id="qz-again">Nouvelle série</button>';
+  return;
+ }
+ const e = qz.list[qz.i], ask = fc.dir === "nl" ? "nl" : "fr", ans = ask === "nl" ? "fr" : "nl", good = e[ans];
+ const seen = new Set([norm(good)]), opts = [];
+ for (const o of shuffle(qz.pool)) { const k = norm(o[ans]); if (seen.has(k) || norm(o[ask]) === norm(e[ask])) continue; seen.add(k); opts.push(o[ans]); if (opts.length === 3) break; }
+ const all = shuffle([good, ...opts]);
+ box.innerHTML = '<p class="c-sec">Question ' + (qz.i + 1) + " / " + qz.list.length + " · " + esc(e.s) + '</p><p class="c-word" lang="' + ask + '">' + esc(e[ask]) + '</p><div class="opts">' + all.map(o => '<button class="opt" data-ok="' + (o === good ? 1 : 0) + '" lang="' + ans + '">' + esc(o) + "</button>").join("") + '</div><p class="fb" id="qz-fb"></p><div class="row" id="qz-nav" hidden><button class="btn pri" id="qz-next">' + (qz.i + 1 < qz.list.length ? "Question suivante" : "Voir le résultat") + "</button></div>";
+ qz.done = false;
+}
+$("#quiz").addEventListener("click", ev => {
+ const o = ev.target.closest(".opt");
+ if (o && !qz.done) {
+  qz.done = true; const ok = o.dataset.ok === "1"; if (ok) qz.score++;
+  $$(".opt", $("#quiz")).forEach(b => { if (b.dataset.ok === "1") b.classList.add("ok"); else if (b === o) b.classList.add("bad"); b.setAttribute("aria-disabled", "true"); });
+  const fb = $("#qz-fb"); fb.textContent = ok ? "Juste." : "Faux. La bonne réponse est en vert."; fb.className = "fb " + (ok ? "ok" : "bad");
+  $("#qz-nav").hidden = false; $("#qz-next").focus();
+  return;
+ }
+ if (ev.target.closest("#qz-next")) { qz.i++; qzRender(); }
+ if (ev.target.closest("#qz-again")) qzStart();
+});
+
+function listRender() {
+ const q = norm($("#vsearch").value);
+ let rows;
+ if (q) { const dq = deacc(q); rows = VIRT.all.filter(e => deacc(norm(e.nl)).includes(dq) || deacc(norm(e.fr)).includes(dq)); }
+ else rows = entriesOf(fc.deck);
+ $("#vcount").textContent = q ? rows.length + " résultat(s) dans tout le vocabulaire" : rows.length + " entrées dans ce paquet";
+ let html = "", last = null;
+ for (const e of rows) {
+  if (e.s !== last) { html += '<tr class="grp"><th colspan="2">' + esc(e.s) + "</th></tr>"; last = e.s; }
+  html += '<tr><td lang="nl">' + esc(e.nl) + '</td><td lang="fr" class="fr">' + esc(e.fr) + "</td></tr>";
+ }
+ $("#vtable tbody").innerHTML = html || '<tr><td colspan="2" class="empty">Aucun résultat.</td></tr>';
+}
+$("#vsearch").addEventListener("input", listRender);
+$("#vhide").addEventListener("change", ev => $("#vtable").classList.toggle("hidefr", ev.target.checked));
+$("#vtable").addEventListener("click", ev => { const tr = ev.target.closest("tr"); if (tr && $("#vtable").classList.contains("hidefr")) tr.classList.toggle("show"); });
+
+/* ---------- présent ---------- */
+const V = {}; VERBS.forEach(v => { V[v[0]] = v; });
+function conj(v) {
+ if (v[4]) return v[4];
+ const st = v[2], t = /t$/.test(st) ? st : st + "t";
+ return {ik: st, jij: t, inv: st, u: t, invu: t, hij: t, wij: v[0]};
+}
+const first = s => s.split("|")[0];
+function showForm(form, v) {
+ const f = first(form), alt = form.split("|").slice(1);
+ const isIrr = v[3].split(" ").includes("irr");
+ let h = esc(f);
+ if (!isIrr) {
+  if (f === v[0] && /en$/.test(f)) h = esc(f.slice(0, -2)) + "<mark>en</mark>";
+  else if (v[2] && f === v[2] + "t") h = esc(v[2]) + "<mark>t</mark>";
+ }
+ return h + (alt.length ? ' <span class="z">ou ' + alt.map(esc).join(", ") + "</span>" : "");
+}
+function cjShow(inf) {
+ const v = V[inf]; if (!v) return;
+ const c = conj(v), tags = v[3].split(" ");
+ const stemT = v[2] && /t$/.test(v[2]) && !tags.includes("irr");
+ $("#cj-sec").textContent = v[0] + " — " + v[1];
+ const rows = [
+  ["ik", showForm(c.ik, v)],
+  ["je / jij", showForm(c.jij, v) + (stemT ? ' <span class="z">pas de -t ajouté</span>' : "")],
+  ["u", showForm(c.u, v)],
+  ["hij / zij / het", showForm(c.hij, v)],
+  ["we / jullie / zij", showForm(c.wij, v)]
+ ];
+ const inv = cap(first(c.inv)) + " jij? · " + cap(first(c.invu)) + " u? · " + cap(first(c.hij)) + " hij?";
+ const notes = tags.filter(t => RULES[t]).map(t => RULES[t]).concat(v[5] ? [v[5]] : []);
+ $("#cj-out").innerHTML = '<table class="conj"><tbody>' + rows.map(r => "<tr><td>" + r[0] + '</td><td lang="nl">' + r[1] + "</td></tr>").join("") + '<tr class="inv"><td>en question</td><td lang="nl">' + esc(inv) + "</td></tr></tbody></table>" +
+  '<div class="badges">' + notes.map(t => '<span class="badge">' + esc(t) + "</span>").join("") + "</div>";
+ $$("#cj-chips button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === inf ? "true" : "false"));
+}
+$("#cj-n").textContent = VERBS.length;
+$("#cj-list").innerHTML = VERBS.map(v => '<option value="' + v[0] + '">' + esc(v[1]) + "</option>").join("");
+const CHIPS = ["werken","wachten","vinden","rijden","lezen","blijven","spreken","zitten","heten","wandelen","zijn","hebben","gaan","komen"];
+$("#cj-chips").innerHTML = CHIPS.map(c => '<button data-v="' + c + '" aria-pressed="false">' + c + "</button>").join("");
+$("#cj-chips").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) { $("#cj-in").value = b.dataset.v; cjShow(b.dataset.v); } });
+$("#cj-in").addEventListener("input", ev => {
+ const k = norm(ev.target.value);
+ if (V[k]) cjShow(k);
+ else if (k.length > 3 && !VERBS.some(v => v[0].startsWith(k))) $("#cj-out").innerHTML = '<p class="note">Ce verbe n’est pas dans la liste du cours. Tape le début d’un verbe pour voir les propositions.</p>';
+});
+$("#cj-rnd").addEventListener("click", () => { const v = pick(VERBS); $("#cj-in").value = v[0]; cjShow(v[0]); });
+
+const PERS = [
+ ["ik", "ik", "ik …"], ["jij", "jij", "jij …"], ["inv", "inv", "… jij? (question : le verbe d’abord)"], ["u", "u", "u …"], ["invu", "invu", "… u? (question)"],
+ ["hij", "hij", "hij …"], ["zij", "hij", "zij (= elle) …"], ["het", "hij", "het …"], ["wij", "wij", "wij …"], ["jullie", "wij", "jullie …"], ["zijpl", "wij", "zij (= ils) …"]
+];
+const dr = {cur: null, ok: 0, n: 0, streak: 0, done: false};
+function drPool() {
+ const s = $("#dr-set").value;
+ if (s === "irr") return VERBS.filter(v => v[3].includes("irr"));
+ if (s === "trap") return VERBS.filter(v => !/^reg$/.test(v[3]));
+ return VERBS;
+}
+function drNew() {
+ const v = pick(drPool()), p = pick(PERS), c = conj(v);
+ dr.cur = {v, p, ans: c[p[1]]}; dr.done = false;
+ const cue = p[0] === "inv" ? "… jij morgen?" : p[0] === "invu" ? "… u morgen?" : p[2];
+ $("#dr-sec").textContent = "Verbe : " + v[0] + " (" + v[1] + ")";
+ $("#dr-q").innerHTML = '<span lang="nl">' + esc(cue) + "</span>" + (cue !== p[2] ? "<small>" + esc(p[2]) + "</small>" : "<small>Tape seulement la forme du verbe.</small>");
+ $("#dr-in").value = ""; $("#dr-in").className = "txt"; $("#dr-fb").textContent = ""; $("#dr-fb").className = "fb";
+}
+function drStats() { $("#dr-ok-n").textContent = dr.ok; $("#dr-n").textContent = dr.n; $("#dr-streak").textContent = dr.streak; }
+function drCheck(giveUp) {
+ if (!dr.cur || dr.done) { drNew(); $("#dr-in").focus(); return; }
+ const alts = dr.cur.ans.split("|"), g = giveUp ? "bad" : grade($("#dr-in").value, alts);
+ if (g === "empty") return;
+ dr.done = true; dr.n++;
+ const fb = $("#dr-fb"), tags = dr.cur.v[3].split(" ").filter(t => RULES[t] && t !== "reg");
+ const plural = dr.cur.p[1] === "wij";
+ const why = plural ? " Au pluriel : la forme de l’infinitif." : dr.cur.v[5] ? " " + dr.cur.v[5] : (tags.length ? " " + tags.map(t => RULES[t]).join(" ") : "");
+ if (g === "ok" || g === "near") { dr.ok++; dr.streak++; fb.className = "fb ok"; fb.textContent = "Juste : " + alts.join(" / ") + "." + (g === "near" ? " (attention à l’accent)" : ""); }
+ else { dr.streak = 0; fb.className = "fb bad"; fb.textContent = "Réponse : " + alts.join(" / ") + "." + why; }
+ drStats();
+}
+$("#dr-ok").addEventListener("click", () => drCheck(false));
+$("#dr-show").addEventListener("click", () => drCheck(true));
+$("#dr-next").addEventListener("click", () => { drNew(); $("#dr-in").focus(); });
+$("#dr-in").addEventListener("keydown", ev => { if (ev.key === "Enter") { ev.preventDefault(); drCheck(false); } });
+$("#dr-set").addEventListener("change", () => drNew());
+
+/* ---------- exercices à trous ---------- */
+function blankHTML(a, label) {
+ const w = Math.max(5, Math.min(22, first(a).length + 3));
+ return '<input class="blank" lang="nl" style="width:' + w + 'ch" data-a="' + esc(a) + '" aria-label="' + esc(label) + '" autocomplete="off" autocapitalize="off" spellcheck="false">';
+}
+function itemHTML(it, n) {
+ const parts = it.q.split("___");
+ let h = esc(parts[0]);
+ for (let k = 1; k < parts.length; k++) h += blankHTML(it.a[k - 1], "Réponse " + n + (parts.length > 2 ? "." + k : "")) + esc(parts[k]);
+ return h;
+}
+function exHTML(ex) {
+ const head = '<div class="ex-h"><h4>' + esc(ex.title) + '</h4><span class="src">' + esc(ex.src) + "</span></div>" + (ex.note ? '<p class="ex-note">' + esc(ex.note) + "</p>" : "") + (ex.pre || "");
+ if (ex.type === "open") {
+  return '<div class="ex">' + head + '<ol class="fill">' + ex.items.map(it => '<li><span lang="nl">' + esc(it.q) + '</span><details class="mini"><summary>Voir la réponse</summary><span class="ans" lang="nl">' + esc(it.m) + "</span></details></li>").join("") + "</ol></div>";
+ }
+ let body;
+ if (ex.type === "text") {
+  const parts = ex.text.split("___");
+  body = '<p class="ptext" lang="nl">' + esc(parts[0]) + parts.slice(1).map((p, k) => blankHTML(ex.a[k], "Trou " + (k + 1)) + esc(p)).join("") + "</p>";
+ } else body = '<ol class="fill" lang="nl">' + ex.items.map((it, i) => "<li>" + itemHTML(it, i + 1) + "</li>").join("") + "</ol>";
+ return '<div class="ex" data-ex="' + ex.id + '">' + head + body + '<div class="ex-b"><button class="btn pri" data-act="check">Vérifier</button><button class="btn" data-act="show">Corrigé</button><button class="btn ghost" data-act="clear">Effacer</button><span class="ex-score" aria-live="polite"></span></div></div>';
+}
+function exMount(sel, list) { $(sel).innerHTML = list.map(exHTML).join(""); }
+exMount("#ex-present", EX_PRESENT);
+exMount("#ex-phrase", EX_PHRASE);
+exMount("#ex-orth", EX_ORTH);
+exMount("#ex-t1-voc", EX_T1);
+document.addEventListener("click", ev => {
+ const b = ev.target.closest(".ex-b .btn"); if (!b) return;
+ const box = b.closest(".ex"), act = b.dataset.act, inputs = $$("input.blank", box);
+ let ok = 0;
+ inputs.forEach(inp => {
+  const alts = inp.dataset.a.split("|");
+  inp.classList.remove("ok", "bad", "near", "shown");
+  if (act === "clear") { inp.value = ""; return; }
+  if (act === "show") { inp.value = alts[0]; inp.classList.add("shown"); return; }
+  const g = grade(inp.value, alts);
+  if (g === "ok") { inp.classList.add("ok"); ok++; }
+  else if (g === "near") { inp.classList.add("near"); ok++; }
+  else if (g === "bad") inp.classList.add("bad");
+ });
+ const sc = $(".ex-score", box);
+ sc.textContent = act === "check" ? ok + " / " + inputs.length + " juste(s)" : "";
+});
+document.addEventListener("keydown", ev => {
+ if (ev.key !== "Enter" || !ev.target.classList || !ev.target.classList.contains("blank")) return;
+ ev.preventDefault();
+ const box = ev.target.closest(".ex"), inputs = $$("input.blank", box), i = inputs.indexOf(ev.target);
+ if (i < inputs.length - 1) inputs[i + 1].focus(); else $('[data-act="check"]', box).click();
+});
+
+/* ---------- phrase ---------- */
+const chips = r => '<div class="strip" lang="nl">' + r.map(([w, k]) => '<span class="chip ' + ROLE[k][0] + '"><small>' + ROLE[k][1] + "</small>" + esc(w) + "</span>").join("") + "</div>";
+$("#schema").innerHTML = SCHEMA.map(([lab, r]) => '<div class="ex-row"><span class="lab">' + esc(lab) + "</span>" + chips(r) + "</div>").join("");
+const sb = {order: shuffle(SENT.map((_, i) => i)), i: 0, picked: [], bank: [], done: false, ok: 0, n: 0};
+$("#sb-tot").textContent = SENT.length;
+function sbLoad() {
+ const s = SENT[sb.order[sb.i]];
+ sb.picked = []; sb.done = false;
+ sb.bank = shuffle(s.t.map((w, i) => ({w, i})));
+ if (sb.bank.length > 1 && sb.bank.every((x, k) => x.i === k)) sb.bank.reverse();
+ $("#sb-sec").textContent = "Phrase " + (sb.i + 1) + " / " + SENT.length;
+ $("#sb-fr").textContent = s.fr;
+ $("#sb-fb").textContent = ""; $("#sb-fb").className = "fb"; $("#sb-sol").innerHTML = "";
+ sbDraw();
+}
+function sbDraw() {
+ $("#sb-ans").innerHTML = sb.picked.map((x, k) => '<button class="tok" data-k="' + k + '" lang="nl">' + esc(x.w) + "</button>").join("");
+ $("#sb-bank").innerHTML = sb.bank.map((x, k) => '<button class="tok" data-b="' + k + '" lang="nl">' + esc(x.w) + "</button>").join("");
+}
+$("#sb-bank").addEventListener("click", ev => { const b = ev.target.closest(".tok"); if (!b || sb.done) return; sb.picked.push(sb.bank.splice(+b.dataset.b, 1)[0]); sbDraw(); });
+$("#sb-ans").addEventListener("click", ev => { const b = ev.target.closest(".tok"); if (!b || sb.done) return; sb.bank.push(sb.picked.splice(+b.dataset.k, 1)[0]); sbDraw(); });
+function sbFinish(ok, shown) {
+ const s = SENT[sb.order[sb.i]];
+ sb.done = true; sb.n++; if (ok) sb.ok++;
+ $("#sb-okn").textContent = sb.ok; $("#sb-n").textContent = sb.n;
+ const fb = $("#sb-fb");
+ fb.className = "fb " + (ok ? "ok" : "bad");
+ fb.textContent = ok ? "Juste." : (shown ? "Solution :" : "Pas tout à fait. Solution :");
+ $("#sb-sol").innerHTML = '<p lang="nl"><b>' + s.ok.map(esc).join("</b> ou <b>") + "</b></p>" + chips(s.r);
+}
+$("#sb-ok").addEventListener("click", () => {
+ if (sb.done) return;
+ const s = SENT[sb.order[sb.i]];
+ if (sb.picked.length < s.t.length) { $("#sb-fb").className = "fb near"; $("#sb-fb").textContent = "Utilise tous les mots."; return; }
+ const ans = norm(sb.picked.map(x => x.w).join(" "));
+ sbFinish(s.ok.some(o => norm(o) === ans), false);
+});
+$("#sb-show").addEventListener("click", () => { if (!sb.done) sbFinish(false, true); });
+$("#sb-clr").addEventListener("click", () => { if (sb.done) return; sb.bank = sb.bank.concat(sb.picked); sb.picked = []; sbDraw(); });
+$("#sb-next").addEventListener("click", () => { sb.i = (sb.i + 1) % SENT.length; if (sb.i === 0) sb.order = shuffle(sb.order); sbLoad(); });
+
+/* ---------- nationalités ---------- */
+const infl = a => a.split("|").map(x => /ees$/.test(x) ? x.slice(0, -3) + "ese" : x + "e").join("|");
+$("#nat-table").innerHTML = '<thead><tr><th>Land</th><th>Pays</th><th>Taal</th><th>Man</th><th>Vrouw</th><th>Adjectief</th><th>Remarque</th></tr></thead><tbody>' +
+ NAT.map(r => {
+  const isCorr = /^corr/.test(r[6]), rem = r[6].replace(/^corr\.:\s*/, "");
+  return '<tr><td class="k" lang="nl">' + esc(r[0]) + (r[7] ? '<span class="xtra">hors liste</span>' : "") + "</td><td>" + esc(r[1]) + '</td><td lang="nl">' + esc(r[2]) + '</td><td lang="nl">een ' + esc(first(r[3])) + '</td><td lang="nl">een ' + esc(first(r[4])) + '</td><td lang="nl">' + esc(first(r[5])) + " (-e : " + esc(first(infl(r[5]))) + ")</td><td><span>" + (isCorr ? '<span class="corr">corr.</span> ' : "") + esc(rem) + "</span></td></tr>";
+ }).join("") + "</tbody>";
+const nq = {cur: null, ok: 0, n: 0, streak: 0, done: false};
+const landIn = r => r[8] ? first(r[8]) : r[0];
+function nqNew() {
+ const pool = NAT.filter(r => $("#nq-extra").checked || !r[7]);
+ const r = pick(pool), sel = $("#nq-type").value, t = sel === "mix" ? pick(["taal", "man", "vrouw", "adj", "land"]) : sel;
+ let q, sub, ans;
+ if (t === "taal") { q = r[0] + " → welke taal?"; sub = "Une langue officielle de ce pays (" + r[1] + ")"; ans = r[2].split(", ").join("|"); }
+ else if (t === "man") { q = "Een man uit " + landIn(r) + " is een …"; sub = "L’homme (" + r[1] + ")"; ans = r[3]; }
+ else if (t === "vrouw") { q = "Een vrouw uit " + landIn(r) + " is een …"; sub = "La femme (" + r[1] + ")"; ans = r[4]; }
+ else if (t === "adj") { q = "een … specialiteit (" + r[0] + ")"; sub = "L’adjectif accordé devant un mot en de"; ans = infl(r[5]); }
+ else { q = "Een " + first(r[3]) + " komt uit …"; sub = "Le pays"; ans = r[8] || r[0]; }
+ nq.cur = {r, ans}; nq.done = false;
+ $("#nq-sec").textContent = "Quiz · " + r[1];
+ $("#nq-q").innerHTML = '<span lang="nl">' + esc(q) + "</span><small>" + esc(sub) + "</small>";
+ $("#nq-in").value = ""; $("#nq-fb").textContent = ""; $("#nq-fb").className = "fb";
+}
+function nqCheck(giveUp) {
+ if (!nq.cur || nq.done) { nqNew(); $("#nq-in").focus(); return; }
+ const alts = nq.cur.ans.split("|"), raw = $("#nq-in").value.replace(/^\s*een\s+/i, "");
+ const g = giveUp ? "bad" : grade(raw, alts);
+ if (g === "empty") return;
+ nq.done = true; nq.n++;
+ const fb = $("#nq-fb"), rem = nq.cur.r[6] && /^corr/.test(nq.cur.r[6]) ? " Note : " + nq.cur.r[6].replace(/^corr\.:\s*/, "") + "." : "";
+ if (g !== "bad") { nq.ok++; nq.streak++; fb.className = "fb " + (g === "ok" ? "ok" : "near"); fb.textContent = (g === "ok" ? "Juste" : "Juste, mais attention à l’accent") + " : " + alts[0] + "." + rem; }
+ else { nq.streak = 0; fb.className = "fb bad"; fb.textContent = "Réponse : " + alts[0] + (alts.length > 1 ? " (aussi accepté : " + alts.slice(1).join(", ") + ")" : "") + "." + rem; }
+ $("#nq-okn").textContent = nq.ok; $("#nq-n").textContent = nq.n; $("#nq-streak").textContent = nq.streak;
+}
+$("#nq-ok").addEventListener("click", () => nqCheck(false));
+$("#nq-show").addEventListener("click", () => nqCheck(true));
+$("#nq-next").addEventListener("click", () => { nqNew(); $("#nq-in").focus(); });
+$("#nq-in").addEventListener("keydown", ev => { if (ev.key === "Enter") { ev.preventDefault(); nqCheck(false); } });
+$("#nq-type").addEventListener("change", nqNew);
+$("#nq-extra").addEventListener("change", nqNew);
+
+/* ---------- de / het ---------- */
+const dh = {order: shuffle(DH.map((_, i) => i)), i: 0, ok: 0, n: 0, streak: 0, done: false};
+function dhLoad() {
+ const w = DH[dh.order[dh.i]];
+ dh.done = false;
+ $("#dh-sec").textContent = "Mot " + (dh.i + 1) + " / " + DH.length;
+ $("#dh-word").textContent = "… " + w[0];
+ $("#dh-fb").textContent = ""; $("#dh-fb").className = "fb";
+ $$(".dh-btns button").forEach(b => b.classList.remove("pick-ok", "pick-bad"));
+}
+function dhAnswer(a, btn) {
+ if (dh.done) return;
+ const w = DH[dh.order[dh.i]], ok = a === w[1];
+ dh.done = true; dh.n++;
+ if (ok) { dh.ok++; dh.streak++; } else dh.streak = 0;
+ btn.classList.add(ok ? "pick-ok" : "pick-bad");
+ $("#dh-word").innerHTML = '<span class="' + w[1] + '">' + w[1] + "</span> " + esc(w[0]);
+ const fb = $("#dh-fb"); fb.className = "fb " + (ok ? "ok" : "bad"); fb.textContent = (ok ? "Juste. " : "Faux. ") + w[2];
+ $("#dh-okn").textContent = dh.ok; $("#dh-n").textContent = dh.n; $("#dh-streak").textContent = dh.streak;
+}
+$("#dh-de").addEventListener("click", ev => dhAnswer("de", ev.currentTarget));
+$("#dh-het").addEventListener("click", ev => dhAnswer("het", ev.currentTarget));
+$("#dh-next").addEventListener("click", () => { dh.i = (dh.i + 1) % DH.length; if (dh.i === 0) dh.order = shuffle(dh.order); dhLoad(); });
+
+/* ---------- démarrage ---------- */
+setPressed("#dir-nl", "#dir-fr", fc.dir === "nl");
+fcBuild(); listRender(); cjShow("werken"); drNew(); drStats(); sbLoad(); nqNew(); dhLoad(); route();
+}
+</script>
+</body>
+</html>
