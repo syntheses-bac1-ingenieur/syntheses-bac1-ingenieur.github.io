@@ -22,6 +22,9 @@ N, SR, PAR = 800, 44100, 1470            # images ajoutées, son, échantillons 
 L, H, Y0, Y1 = 720, 1280, 185, 925       # vidéo, et bande redessinée (entre l'en-tête et le personnage)
 K = 3                                    # suréchantillonnage des dessins
 GAIN = 1.3                               # niveau de la voix dans les vidéos d'origine
+# mots que la voix lit mal (« kot » devient « ko ») ; la bulle garde la vraie orthographe
+PRONONCE = {'à Mons': 'à Monss', 'kot': 'kotte', 'ONEM': 'Onème', 'Res ': 'Rèss ', "l'abusus": "l'abuzuss", 'non facere': 'nonne fasséré', 'loues ': 'loue ', 'isolent': 'isole',
+            **{f'{a} plus': f'{a} pluss' for a in ('Offre', 'nullité,', 'euros,', 'donc', 'bien', 'nettement')}}
 ACCENTS = [(106, 62, 159), (255, 106, 86), (36, 184, 168), (60, 177, 115), (45, 125, 208), (231, 70, 77)]
 TON = {'ok': (60, 177, 115), 'non': (231, 70, 77)}
 # ouverture de la bouche selon le volume de la voix (relevé sur les vidéos d'origine, corrélation 0,93)
@@ -37,6 +40,7 @@ def police(nom, px): return ImageFont.truetype(f'{ICI}Poppins-{nom}.ttf', px * K
 
 def dire(voix, texte, debit):
     from piper_tts import SynthesisConfig
+    for mot, son in PRONONCE.items(): texte = texte.replace(mot, son)
     x = np.concatenate([c.audio_float_array for c in voix.synthesize(texte, syn_config=SynthesisConfig(length_scale=debit))])
     b = np.flatnonzero(np.abs(x) > .012); x = x[max(0, b[0] - 300):b[-1] + 800]
     return np.interp(np.arange(2 * len(x)) / 2, np.arange(len(x)), x).astype(np.float32)     # 22,05 -> 44,1 kHz, comme la voix d'origine
