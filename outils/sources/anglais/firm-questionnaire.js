@@ -3,7 +3,7 @@ var Q=[{"q": "How old is Mitch at the start of the story?", "o": ["22", "25", "3
 var L="ABCD";
 function draw(c){
   var h='<p class="muted"><span class="pill b-en">Entraînement</span>'+Q.length+' questions, corrigées au clic.</p>';
-  Q.forEach(function(q,i){h+='<div class="q" data-i="'+i+'"><p>'+(i+1)+'. '+q.q+'</p><div class="opts">'+q.o.map(function(o,j){return '<button data-j="'+j+'">'+L[j]+'. '+o+'</button>'}).join('')+'</div><div class="expl" hidden></div></div>'});
+  Q.forEach(function(q,i){var p=melanger(q.o);[q.o,q.e,q.a]=[p.map(j=>q.o[j]),p.map(j=>q.e[j]),p.indexOf(q.a)];h+='<div class="q" data-i="'+i+'"><p>'+(i+1)+'. '+q.q+'</p><div class="opts">'+q.o.map(function(o,j){return '<button data-j="'+j+'">'+L[j]+'. '+o+'</button>'}).join('')+'</div><div class="expl" hidden></div></div>'});
   h+='<div class="row"><span class="score" data-cur></span> <button class="btn" data-reset>Recommencer</button></div>';
   c.innerHTML=h;var ans=0,good=0;
   c.querySelectorAll('.q').forEach(function(qd){var q=Q[+qd.dataset.i];

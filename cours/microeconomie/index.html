@@ -11,7 +11,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/icone-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/icone-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="/assets/icone-1024.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Synthèses">
 <link rel="preload" href="/assets/polices/synthese-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=2d1819c6"><link rel="stylesheet" href="/cours/microeconomie/page.css?v=2d1819c6">
+<link rel="stylesheet" href="/assets/site.css?v=6e051232"><link rel="stylesheet" href="/cours/microeconomie/page.css?v=6e051232">
 <script>try{localStorage.getItem('s-theme')==='nuit'&&(document.documentElement.dataset.theme='nuit')}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Synthèses","item":"https://syntheses-bac1-ingenieur.github.io/"},{"@type":"ListItem","position":2,"name":"Introduction à la microéconomie","item":"https://syntheses-bac1-ingenieur.github.io/cours/microeconomie/"}]}</script>
 </head>
@@ -21,6 +21,38 @@
 <header class="barre topbar"><a class="barre-marque" href="/" aria-label="Synthèses, accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h16v5.4h-2.5V5.6H8.6l6.3 6.4-6.3 6.4h8.9v-2.8H20V21H4v-1.9l7-7.1-7-7.1z"/></svg><span>Synthèses</span></a><button class="barre-plan" type="button" aria-expanded="false" aria-controls="plan"><b class="sr">Chapitres, ouvert : </b><span>Microéconomie</span></button><nav class="barre-nav" aria-label="Site"><a href="/" aria-current="true">Cours</a><a href="/videos/">Vidéos</a><a href="/commentaires/">Commentaires</a></nav><button class="barre-cherche" type="button" aria-keyshortcuts="Control+K Meta+K"><i class="ic" style="--i:var(--ic-loupe)"></i><span>Rechercher</span><kbd aria-hidden="true">Ctrl K</kbd></button><button class="barre-theme" type="button" aria-pressed="false" aria-label="Passer en lecture de nuit"><i class="ic"></i></button></header>
 <div class="page">
 <aside class="rail" id="plan" aria-label="Chapitres"><div class="rail-in"><button class="rail-ferme" type="button" aria-label="Fermer"><i class="ic" style="--i:var(--ic-croix)"></i></button><p class="rail-titre"><a href="#accueil">Microéconomie</a></p><div class="avance"><i></i></div><p class="avance-t" data-vide="7 chapitres"></p><ol class="plan"><li data-vue="accueil" data-rang="0" data-compte="0"><a href="#accueil"><span class="num"></span><span>Accueil</span><i class="ic fait"></i></a></li><li data-vue="ch1" data-rang="1"><a href="#ch1"><span class="num">1</span><span>Introduction à l’économie</span><i class="ic fait"></i></a></li><li data-vue="ch2" data-rang="2"><a href="#ch2"><span class="num">2</span><span>Le fonctionnement des marchés</span><i class="ic fait"></i></a></li><li data-vue="ch3" data-rang="3"><a href="#ch3"><span class="num">3</span><span>L’intervention publique</span><i class="ic fait"></i></a></li><li data-vue="ch4" data-rang="4"><a href="#ch4"><span class="num">4</span><span>Les fondements de l’offre</span><i class="ic fait"></i></a></li><li data-vue="ch5" data-rang="5"><a href="#ch5"><span class="num">5</span><span>Concurrence parfaite et monopole</span><i class="ic fait"></i></a></li><li data-vue="ch6" data-rang="6"><a href="#ch6"><span class="num">6</span><span>La concurrence imparfaite</span><i class="ic fait"></i></a></li><li data-vue="ch7" data-rang="7"><a href="#ch7"><span class="num">7</span><span>Les fondements de la demande</span><i class="ic fait"></i></a></li><li data-vue="formulaire" data-rang="8" data-compte="0"><a href="#formulaire"><span class="num"></span><span>Formulaire</span><i class="ic fait"></i></a></li></ol><div class="rail-pied"><a href="/cours/microeconomie-exercices/"><i class="ic" style="--i:var(--ic-exercice)"></i>Syllabus d’exercices</a><a href="/videos/#micro"><i class="ic" style="--i:var(--ic-video)"></i>24 vidéos de micro</a><a href="/commentaires/?page=microeconomie"><i class="ic" style="--i:var(--ic-signaler)"></i>Signaler une erreur</a></div><div hidden><div class="k-chips" id="mnav"></div><div hidden=""><ul id="toc"></ul></div></div></div></aside>
+<script>
+/* Lecture des nombres tapés à la main, commune à toutes les pages qui calculent. Essai : node outils/essais/nombre.mjs
+   Acceptés : espaces des milliers, virgule ou point décimal, « % », « € », vrai signe moins (−).
+   « 12.000 » vaut douze mille dans les cours qui écrivent ainsi leurs milliers (milliers = true : comptabilité, droit).
+   Ailleurs il peut se lire 12000 ou 12 : la page le dit au lieu de deviner. */
+function lireNombre(texte, milliers) {
+  const brut = String(texte ?? '').trim();
+  let t = brut.replace(/^€\s*|\s*[€%]$/g, '').replace(/[−–]/g, '-').replace(/^([-+])\s+/, '$1').replace(/(\d)\s(?=\d{3}(?!\d))/g, '$1');
+  if (!t) return null;
+  if (/^[-+]?[1-9]\d{0,2}(\.\d{3})+(,\d*)?$/.test(t)) {
+    if (!milliers && /^[^.]+\.\d+$/.test(t)) throw Error(`«\u00a0${brut}\u00a0» peut se lire ${t.replace('.', '')} ou ${t.replace('.', ',')}\u00a0: écrire l’un des deux.`);
+    t = t.replace(/\./g, '');
+  }
+  t = t.replace(',', '.');
+  if (!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t) || !isFinite(t)) throw Error(`«\u00a0${brut.slice(0, 40)}\u00a0» n’est pas un nombre.`);
+  return Number(t);
+}
+// un champ refusé est marqué, et l'erreur sait de quel champ elle vient
+function refuser(champ, message) { champ.setAttribute('aria-invalid', 'true'); throw Object.assign(Error(message), { champ }); }
+// pendant la frappe, « 12 00 » ou un signe seul sont des nombres en cours d'écriture, pas des erreurs
+function lireChamp(champ, milliers) {
+  let v; try { v = lireNombre(champ.value.replace(/\s/g, '').replace(/^[-+−–]$/, ''), milliers); } catch (e) { refuser(champ, e.message); }
+  champ.removeAttribute('aria-invalid'); return v;
+}
+function direErreur(sortie, message) { if (sortie.textContent === message) return; const p = document.createElement('p'); p.className = 'illisible'; if (!sortie.closest('[aria-live]')) p.setAttribute('role', 'alert'); p.textContent = message; sortie.replaceChildren(p); }
+// une saisie illisible prend la place du résultat : jamais un résultat faux, jamais l'ancien
+const garder = (calcul, sortie) => () => { try { calcul(); } catch (e) { if (!e.champ) throw e; direErreur(sortie, e.message); } };
+</script>
+<script>
+/* QCM : ordre d'affichage des réponses, tiré au hasard. Donne les numéros d'origine, car les réponses gardées dans le navigateur s'y réfèrent. */
+function melanger(options) { const p = options.map((_, i) => i); for (let i = p.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; } return p; }
+</script>
 <main id="main"><h1 class="sr" data-titre hidden>Introduction à la microéconomie</h1><section class="view" id="accueil" data-n="" data-short="Accueil"><div class="k-intro tete accueil"><div class="scene" data-objet="microeconomie" aria-hidden="true"><img src="/assets/objets/microeconomie.webp" srcset="/assets/objets/microeconomie-s.webp 480w, /assets/objets/microeconomie.webp 960w" sizes="(min-width:68rem) 34vw, 25rem" width="960" height="720" alt="" decoding="async"></div><div class="k-wrap"><span class="k-eyebrow">Introduction à la microéconomie · Bloc 1 · 2026-2027</span><h1>Synthèse de microéconomie</h1><p class="k-lead">Les chapitres 1 à 7 du cours, réécrits pour être compris du premier coup. Tes annotations des diapos sont intégrées là où elles servent, les graphiques se manipulent comme au tableau, et chaque chapitre se termine par les QCM des TP, corrigés.</p></div></div><div class="k-wrap corps"><div><h2>Sept chapitres et un formulaire</h2><ol class="registre"><li data-ch="ch1"><a href="#ch1"><span class="n">1</span><b>Introduction à l’économie</b><span class="etat"></span><small>La rareté, le coût d’opportunité, le raisonnement à la marge et les systèmes économiques. 6 sections, quiz.</small></a></li><li data-ch="ch2"><a href="#ch2"><span class="n">2</span><b>Le fonctionnement des marchés</b><span class="etat"></span><small>Demande, offre, équilibre et chocs, élasticités, rôle du temps et spéculation. 8 sections, 3 exercices corrigés, quiz.</small></a></li><li data-ch="ch3"><a href="#ch3"><span class="n">3</span><b>L’intervention publique</b><span class="etat"></span><small>Prix plafond et plancher, taxes indirectes, externalités et taxe pigouvienne. 4 sections, 1 exercice corrigé, quiz.</small></a></li><li data-ch="ch4"><a href="#ch4"><span class="n">4</span><b>Les fondements de l’offre</b><span class="etat"></span><small>Production, coûts à court et à long terme, recettes, profit et condition de fermeture. 8 sections, quiz.</small></a></li><li data-ch="ch5"><a href="#ch5"><span class="n">5</span><b>Concurrence parfaite et monopole</b><span class="etat"></span><small>Les quatre structures de marché, la concurrence pure et parfaite, le monopole. 3 sections, 1 exercice corrigé, quiz.</small></a></li><li data-ch="ch6"><a href="#ch6"><span class="n">6</span><b>La concurrence imparfaite</b><span class="etat"></span><small>Concurrence monopolistique, oligopole, théorie des jeux et intérêt du public. 5 sections, 1 exercice corrigé, quiz.</small></a></li><li data-ch="ch7"><a href="#ch7"><span class="n">7</span><b>Les fondements de la demande</b><span class="etat"></span><small>Droite de budget, courbes d’indifférence, optimum, effet de substitution et effet revenu. 10 sections, 8 exercices corrigés, quiz.</small></a></li><li><a href="#formulaire"><span class="n"></span><b>Formulaire</b><small>Toutes les formules et règles de décision des chapitres 1 à 7, au même endroit.</small></a></li></ol></div><div><h2>Pour s’entraîner davantage</h2><ul class="registre"><li><a href="/cours/microeconomie-exercices/"><span class="n"></span><b>Syllabus d’exercices pratiques</b><small>70 exercices et 208 questions corrigées, des petits calculs aux exercices complets avec graphiques.</small></a></li></ul></div><div><h2>Légende des encadrés</h2><ul aria-label="Légende des encadrés" class="legend">
 <li><span class="sw sw-note">a</span>Tes notes de cours</li>
 <li><span class="sw sw-key"></span>À retenir</li>
@@ -1124,34 +1156,6 @@
 </main>
 <footer class="pied"><div class="col"><p>Synthèse basée uniquement sur les supports du cours (slides, TP, notes de cours), sans recherche en ligne. Les erreurs repérées dans les supports sont signalées.</p><p>Sources : diapos du cours « Introduction à la microéconomie » (chapitres 1 à 7, dont tes photos annotées du chapitre 7), rappels de TP (V. Fays et T. Staron), remédiation du chapitre 2 (C. Demoustier) et syllabus de TP 2026-2027. Les exercices du chapitre 7 sont des exercices d'entraînement : aucun exercice de TP pour ce chapitre ne faisait partie des fichiers fournis.</p><p>Projet imaginé et tenu à jour par <b>Erkan</b>.</p><nav aria-label="Pied de page"><a href="/">Toutes les synthèses</a><a href="/videos/">Vidéos</a><a href="/commentaires/?page=microeconomie">Commentaires</a><button type="button" data-theme-bascule>Lecture de nuit</button></nav></div></footer>
 </div>
-<script>
-/* Lecture des nombres tapés à la main, commune à toutes les pages qui calculent. Essai : node outils/essais/nombre.mjs
-   Acceptés : espaces des milliers, virgule ou point décimal, « % », « € », vrai signe moins (−).
-   « 12.000 » vaut douze mille dans les cours qui écrivent ainsi leurs milliers (milliers = true : comptabilité, droit).
-   Ailleurs il peut se lire 12000 ou 12 : la page le dit au lieu de deviner. */
-function lireNombre(texte, milliers) {
-  const brut = String(texte ?? '').trim();
-  let t = brut.replace(/^€\s*|\s*[€%]$/g, '').replace(/[−–]/g, '-').replace(/^([-+])\s+/, '$1').replace(/(\d)\s(?=\d{3}(?!\d))/g, '$1');
-  if (!t) return null;
-  if (/^[-+]?[1-9]\d{0,2}(\.\d{3})+(,\d*)?$/.test(t)) {
-    if (!milliers && /^[^.]+\.\d+$/.test(t)) throw Error(`«\u00a0${brut}\u00a0» peut se lire ${t.replace('.', '')} ou ${t.replace('.', ',')}\u00a0: écrire l’un des deux.`);
-    t = t.replace(/\./g, '');
-  }
-  t = t.replace(',', '.');
-  if (!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t) || !isFinite(t)) throw Error(`«\u00a0${brut.slice(0, 40)}\u00a0» n’est pas un nombre.`);
-  return Number(t);
-}
-// un champ refusé est marqué, et l'erreur sait de quel champ elle vient
-function refuser(champ, message) { champ.setAttribute('aria-invalid', 'true'); throw Object.assign(Error(message), { champ }); }
-// pendant la frappe, « 12 00 » ou un signe seul sont des nombres en cours d'écriture, pas des erreurs
-function lireChamp(champ, milliers) {
-  let v; try { v = lireNombre(champ.value.replace(/\s/g, '').replace(/^[-+−–]$/, ''), milliers); } catch (e) { refuser(champ, e.message); }
-  champ.removeAttribute('aria-invalid'); return v;
-}
-function direErreur(sortie, message) { if (sortie.textContent === message) return; const p = document.createElement('p'); p.className = 'illisible'; if (!sortie.closest('[aria-live]')) p.setAttribute('role', 'alert'); p.textContent = message; sortie.replaceChildren(p); }
-// une saisie illisible prend la place du résultat : jamais un résultat faux, jamais l'ancien
-const garder = (calcul, sortie) => () => { try { calcul(); } catch (e) { if (!e.champ) throw e; direErreur(sortie, e.message); } };
-</script>
 <script>(function () {
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var navh = function () { var n = document.querySelector('.topbar'); return n ? n.offsetHeight : 0; };
@@ -2865,7 +2869,8 @@ const QUIZ = {
 
 };
 function renderQuiz(host) {
-  const list = QUIZ[host.dataset.quiz]; if (!list) return;
+  const src = QUIZ[host.dataset.quiz]; if (!src) return;
+  const list = src.map(q => { const p = melanger(q.o); return { ...q, o: p.map(j => q.o[j]), a: p.indexOf(q.a) }; });
   const headEl = el('div', 'quiz-h'); headEl.append(el('h4', null, `${list.length} questions`));
   const score = el('span', 'score', `0 / ${list.length}`); headEl.append(score); host.append(headEl);
   let good = 0, done = 0;
@@ -2927,6 +2932,6 @@ show(location.hash);
 })();
 </script>
 <script>(()=>{const maj=()=>document.querySelectorAll('#accueil [data-ch]').forEach(l=>{const c=document.querySelector('[data-k-done="'+l.dataset.ch+'"]');l.querySelector('.etat').textContent=c&&c.checked?'maîtrisé':''});addEventListener('hashchange',maj);maj()})()</script>
-<script src="/assets/site.js?v=2d1819c6" defer></script>
+<script src="/assets/site.js?v=6e051232" defer></script>
 </body>
 </html>

@@ -11,7 +11,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/icone-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/icone-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="/assets/icone-1024.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Synthèses">
 <link rel="preload" href="/assets/polices/synthese-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=2d1819c6"><link rel="stylesheet" href="/cours/droit-civil-examens/page.css?v=2d1819c6">
+<link rel="stylesheet" href="/assets/site.css?v=6e051232"><link rel="stylesheet" href="/cours/droit-civil-examens/page.css?v=6e051232">
 <script>try{localStorage.getItem('s-theme')==='nuit'&&(document.documentElement.dataset.theme='nuit')}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Synthèses","item":"https://syntheses-bac1-ingenieur.github.io/"},{"@type":"ListItem","position":2,"name":"Droit civil : schémas et examens blancs","item":"https://syntheses-bac1-ingenieur.github.io/cours/droit-civil-examens/"}]}</script>
 </head>
@@ -31,6 +31,34 @@
     <a href="#p7" data-v="p7"><b>7</b> Obligations</a>
     <a href="#examens" data-v="examens">Examens blancs</a>
   </div></div></div></aside>
+<script>
+/* Lecture des nombres tapés à la main, commune à toutes les pages qui calculent. Essai : node outils/essais/nombre.mjs
+   Acceptés : espaces des milliers, virgule ou point décimal, « % », « € », vrai signe moins (−).
+   « 12.000 » vaut douze mille dans les cours qui écrivent ainsi leurs milliers (milliers = true : comptabilité, droit).
+   Ailleurs il peut se lire 12000 ou 12 : la page le dit au lieu de deviner. */
+function lireNombre(texte, milliers) {
+  const brut = String(texte ?? '').trim();
+  let t = brut.replace(/^€\s*|\s*[€%]$/g, '').replace(/[−–]/g, '-').replace(/^([-+])\s+/, '$1').replace(/(\d)\s(?=\d{3}(?!\d))/g, '$1');
+  if (!t) return null;
+  if (/^[-+]?[1-9]\d{0,2}(\.\d{3})+(,\d*)?$/.test(t)) {
+    if (!milliers && /^[^.]+\.\d+$/.test(t)) throw Error(`«\u00a0${brut}\u00a0» peut se lire ${t.replace('.', '')} ou ${t.replace('.', ',')}\u00a0: écrire l’un des deux.`);
+    t = t.replace(/\./g, '');
+  }
+  t = t.replace(',', '.');
+  if (!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t) || !isFinite(t)) throw Error(`«\u00a0${brut.slice(0, 40)}\u00a0» n’est pas un nombre.`);
+  return Number(t);
+}
+// un champ refusé est marqué, et l'erreur sait de quel champ elle vient
+function refuser(champ, message) { champ.setAttribute('aria-invalid', 'true'); throw Object.assign(Error(message), { champ }); }
+// pendant la frappe, « 12 00 » ou un signe seul sont des nombres en cours d'écriture, pas des erreurs
+function lireChamp(champ, milliers) {
+  let v; try { v = lireNombre(champ.value.replace(/\s/g, '').replace(/^[-+−–]$/, ''), milliers); } catch (e) { refuser(champ, e.message); }
+  champ.removeAttribute('aria-invalid'); return v;
+}
+function direErreur(sortie, message) { if (sortie.textContent === message) return; const p = document.createElement('p'); p.className = 'illisible'; if (!sortie.closest('[aria-live]')) p.setAttribute('role', 'alert'); p.textContent = message; sortie.replaceChildren(p); }
+// une saisie illisible prend la place du résultat : jamais un résultat faux, jamais l'ancien
+const garder = (calcul, sortie) => () => { try { calcul(); } catch (e) { if (!e.champ) throw e; direErreur(sortie, e.message); } };
+</script>
 <main id="main"><h1 class="sr" data-titre hidden>Droit civil : schémas et examens blancs</h1>
 <section class="view" id="v-accueil" data-title="Accueil"><header class="k-intro tete accueil long"><div class="scene" data-objet="droit-civil-examens" aria-hidden="true"><img src="/assets/objets/droit-civil-examens.webp" srcset="/assets/objets/droit-civil-examens-s.webp 480w, /assets/objets/droit-civil-examens.webp 960w" sizes="(min-width:68rem) 34vw, 25rem" width="960" height="720" alt="" decoding="async"></div><div class="k-wrap">
   <span class="k-eyebrow">Introduction au droit et droit civil · UMONS 2026–2027 · cours de G. Meurisse</span>
@@ -1532,34 +1560,6 @@
 <footer class="pied"><div class="col"><p>Contenu basé uniquement sur les sept parties du syllabus « Introduction au droit et droit civil » (UMONS 2026–2027) et ses deux schémas, sans recherche en ligne. Les exemples, schémas, exercices d'entraînement et questions d'examen ont été ajoutés pour la révision ; les erreurs des supports sont signalées à l'endroit concerné.</p><p>Projet imaginé et tenu à jour par <b>Erkan</b>.</p><nav aria-label="Pied de page"><a href="/">Toutes les synthèses</a><a href="/videos/">Vidéos</a><a href="/commentaires/?page=droit-civil-examens">Commentaires</a><button type="button" data-theme-bascule>Lecture de nuit</button></nav></div></footer>
 </div>
 <script>
-/* Lecture des nombres tapés à la main, commune à toutes les pages qui calculent. Essai : node outils/essais/nombre.mjs
-   Acceptés : espaces des milliers, virgule ou point décimal, « % », « € », vrai signe moins (−).
-   « 12.000 » vaut douze mille dans les cours qui écrivent ainsi leurs milliers (milliers = true : comptabilité, droit).
-   Ailleurs il peut se lire 12000 ou 12 : la page le dit au lieu de deviner. */
-function lireNombre(texte, milliers) {
-  const brut = String(texte ?? '').trim();
-  let t = brut.replace(/^€\s*|\s*[€%]$/g, '').replace(/[−–]/g, '-').replace(/^([-+])\s+/, '$1').replace(/(\d)\s(?=\d{3}(?!\d))/g, '$1');
-  if (!t) return null;
-  if (/^[-+]?[1-9]\d{0,2}(\.\d{3})+(,\d*)?$/.test(t)) {
-    if (!milliers && /^[^.]+\.\d+$/.test(t)) throw Error(`«\u00a0${brut}\u00a0» peut se lire ${t.replace('.', '')} ou ${t.replace('.', ',')}\u00a0: écrire l’un des deux.`);
-    t = t.replace(/\./g, '');
-  }
-  t = t.replace(',', '.');
-  if (!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t) || !isFinite(t)) throw Error(`«\u00a0${brut.slice(0, 40)}\u00a0» n’est pas un nombre.`);
-  return Number(t);
-}
-// un champ refusé est marqué, et l'erreur sait de quel champ elle vient
-function refuser(champ, message) { champ.setAttribute('aria-invalid', 'true'); throw Object.assign(Error(message), { champ }); }
-// pendant la frappe, « 12 00 » ou un signe seul sont des nombres en cours d'écriture, pas des erreurs
-function lireChamp(champ, milliers) {
-  let v; try { v = lireNombre(champ.value.replace(/\s/g, '').replace(/^[-+−–]$/, ''), milliers); } catch (e) { refuser(champ, e.message); }
-  champ.removeAttribute('aria-invalid'); return v;
-}
-function direErreur(sortie, message) { if (sortie.textContent === message) return; const p = document.createElement('p'); p.className = 'illisible'; if (!sortie.closest('[aria-live]')) p.setAttribute('role', 'alert'); p.textContent = message; sortie.replaceChildren(p); }
-// une saisie illisible prend la place du résultat : jamais un résultat faux, jamais l'ancien
-const garder = (calcul, sortie) => () => { try { calcul(); } catch (e) { if (!e.champ) throw e; direErreur(sortie, e.message); } };
-</script>
-<script>
 const QP={},QX=[];
 QP[1]=[
 ["Le « droit de propriété » de Léa sur sa voiture est :",["un droit subjectif","le droit objectif","une source matérielle du droit","une règle supplétive"],0,["Oui : c'est une prérogative reconnue à une personne par le droit objectif.","Non : le droit objectif est l'ensemble des règles, pas la prérogative d'une personne.","Non : une source matérielle est un facteur social ou économique qui explique une règle.","Non : une règle supplétive est une règle de droit objectif à laquelle on peut déroger."]],
@@ -1971,6 +1971,6 @@ drawChips();route();
 
 </script>
 
-<script src="/assets/site.js?v=2d1819c6" defer></script>
+<script src="/assets/site.js?v=6e051232" defer></script>
 </body>
 </html>

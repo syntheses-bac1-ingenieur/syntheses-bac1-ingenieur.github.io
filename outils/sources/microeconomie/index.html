@@ -3267,7 +3267,8 @@ const QUIZ = {
 
 };
 function renderQuiz(host) {
-  const list = QUIZ[host.dataset.quiz]; if (!list) return;
+  const src = QUIZ[host.dataset.quiz]; if (!src) return;
+  const list = src.map(q => { const p = melanger(q.o); return { ...q, o: p.map(j => q.o[j]), a: p.indexOf(q.a) }; });
   const headEl = el('div', 'quiz-h'); headEl.append(el('h4', null, `${list.length} questions`));
   const score = el('span', 'score', `0 / ${list.length}`); headEl.append(score); host.append(headEl);
   let good = 0, done = 0;

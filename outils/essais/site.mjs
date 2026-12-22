@@ -12,6 +12,8 @@ if(Object.keys(V).length!==1)mal.push('Plusieurs versions : '+Object.entries(V).
 const TYPES={html:'text/html',js:'text/javascript',css:'text/css',json:'application/json',svg:'image/svg+xml'};
 const s=http.createServer((q,r)=>fs.readFile(fichier(q.url),(e,d)=>{r.writeHead(e?404:200,{'Content-Type':TYPES[fichier(q.url).split('.').pop()]||'application/octet-stream'});r.end(d)}));
 await new Promise(f=>s.listen(0,'127.0.0.1',f));
+// QCM dont les réponses sont gardées alors que leur ordre d'affichage change à chaque chargement
+const QCM={'/cours/droit-civil/':'.qcm .q','/cours/statistique/':'#quiz .q'};
 const CASE='main :is(.k-pager,.k-done,.done,.ex) input[type=checkbox]',TEXTE='main textarea',b=await pw.chromium.launch();
 await Promise.all([1,2,3,4].map(async()=>{for(let p;p=P.shift();){
   const g=await b.newPage({reducedMotion:'reduce'});let ici='#%E0%A4%A';
@@ -22,8 +24,10 @@ await Promise.all([1,2,3,4].map(async()=>{for(let p;p=P.shift();){
   let vue,rang=-1;for(const v of L){await aller(v);if(rang<0){vue=v;rang=await g.evaluate(S=>[...document.querySelectorAll(S)].findIndex(e=>e.offsetParent&&!e.checked&&(e.click(),true)),CASE)}}
   if(p.startsWith('/cours/')){
     const ecrit=p.includes('-exercices');if(ecrit)await g.evaluate(S=>{const t=document.querySelector(S);t.value='essai';t.dispatchEvent(new Event('input',{bubbles:true}))},TEXTE);
+    const choix=QCM[p]&&await g.evaluate(S=>[...document.querySelectorAll(S)].map((_,i)=>{const o=document.querySelectorAll(S)[i].querySelectorAll('.opts button')[1],t=o.textContent.slice(2);o.click();return t}),QCM[p]);
     await g.waitForTimeout(600);await g.reload();await g.waitForTimeout(400);await aller(vue);
     const [c,t]=await g.evaluate(([S,i,T])=>[document.querySelectorAll(S)[i]?.checked,document.querySelector(T)?.value],[CASE,rang,TEXTE]);
+    if(choix){const repris=await g.evaluate(S=>[...document.querySelectorAll(S)].map(q=>(q.querySelector('.ko,.bad')||q.querySelector('.ok,.good'))?.textContent.slice(2)),QCM[p]);if(repris.join('|')!==choix.join('|'))mal.push(`${p} : une réponse de QCM a changé après un rechargement`)}
     if(!c)mal.push(`${p}${ici} : la case cochée est perdue après un rechargement`);if(ecrit&&t!=='essai')mal.push(`${p} : la réponse écrite est perdue après un rechargement`);
   }
   await g.close();

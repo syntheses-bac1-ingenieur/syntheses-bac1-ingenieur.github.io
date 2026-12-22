@@ -70,6 +70,7 @@ var h = '<h3>Partie 2 · Vocabulaire (Units 4 et 6)</h3><p>Même format que le t
 V.forEach(function (S) {
   h += '<div class="ex"><h4>' + S.t + '</h4>' + S.it.map(function (it, i) {
     var q = esc(it[0]).replace("___", '<span class="muted">…</span>').replace(/\[([^\]]+)\]/, "<u>$1</u>");
+    if (S.mcq) { var p = melanger(it[1]); [it[1], it[2], it[3]] = [p.map(j => it[1][j]), p.indexOf(it[2]), p.map(j => it[3][j])]; }
     if (S.mcq) return '<div class="it"><b>' + (i + 1) + '.</b> ' + q + '<div class="row">' + it[1].map(function (o, j) { return '<label class="radio"><input type="radio" name="v' + S.id + i + '" value="' + j + '"> ' + "abcd"[j] + '. ' + esc(o) + '</label>'; }).join("") + '</div><div data-vf="' + S.id + i + '"></div></div>';
     return '<div class="it"><b>' + (i + 1) + '.</b> ' + q + (S.id === "w" ? ' <b>(' + it[1] + ')</b>' : "") + '<div class="row">' + inp(S.id + i) + '</div><div data-vf="' + S.id + i + '"></div></div>';
   }).join("") + '</div>';

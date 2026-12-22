@@ -11,7 +11,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/icone-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/icone-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="/assets/icone-1024.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Synthèses">
 <link rel="preload" href="/assets/polices/synthese-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=2d1819c6"><link rel="stylesheet" href="/cours/microeconomie-exercices/page.css?v=2d1819c6">
+<link rel="stylesheet" href="/assets/site.css?v=6e051232"><link rel="stylesheet" href="/cours/microeconomie-exercices/page.css?v=6e051232">
 <script>try{localStorage.getItem('s-theme')==='nuit'&&(document.documentElement.dataset.theme='nuit')}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Synthèses","item":"https://syntheses-bac1-ingenieur.github.io/"},{"@type":"ListItem","position":2,"name":"Microéconomie, syllabus d’exercices","item":"https://syntheses-bac1-ingenieur.github.io/cours/microeconomie-exercices/"}]}</script>
 </head>
@@ -21,6 +21,17 @@
 <header class="barre topbar"><a class="barre-marque" href="/" aria-label="Synthèses, accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h16v5.4h-2.5V5.6H8.6l6.3 6.4-6.3 6.4h8.9v-2.8H20V21H4v-1.9l7-7.1-7-7.1z"/></svg><span>Synthèses</span></a><button class="barre-plan" type="button" aria-expanded="false" aria-controls="plan"><b class="sr">Chapitres, ouvert : </b><span>Exercices de micro</span></button><nav class="barre-nav" aria-label="Site"><a href="/" aria-current="true">Cours</a><a href="/videos/">Vidéos</a><a href="/commentaires/">Commentaires</a></nav><button class="barre-cherche" type="button" aria-keyshortcuts="Control+K Meta+K"><i class="ic" style="--i:var(--ic-loupe)"></i><span>Rechercher</span><kbd aria-hidden="true">Ctrl K</kbd></button><button class="barre-theme" type="button" aria-pressed="false" aria-label="Passer en lecture de nuit"><i class="ic"></i></button></header>
 <div class="page">
 <aside class="rail" id="plan" aria-label="Chapitres"><div class="rail-in"><button class="rail-ferme" type="button" aria-label="Fermer"><i class="ic" style="--i:var(--ic-croix)"></i></button><p class="rail-titre"><a href="#top">Exercices de micro</a></p><div class="avance"><i></i></div><p class="avance-t" data-vide="70 exercices, 208 questions"></p><ol class="plan" data-mode="defile" data-etapes=".ex"><li data-vue="top" data-rang="0" data-compte="0"><a href="#top"><span class="num"></span><span>Mode d’emploi et sommaire</span><i class="ic fait"></i></a></li><li data-vue="ch1" data-rang="1"><a href="#ch1"><span class="num">1</span><span>Introduction à l’économie</span><i class="ic fait"></i></a></li><li data-vue="ch2" data-rang="2"><a href="#ch2"><span class="num">2</span><span>Le fonctionnement des marchés</span><i class="ic fait"></i></a></li><li data-vue="ch3" data-rang="3"><a href="#ch3"><span class="num">3</span><span>L’intervention publique</span><i class="ic fait"></i></a></li><li data-vue="ch4" data-rang="4"><a href="#ch4"><span class="num">4</span><span>Les fondements de l’offre</span><i class="ic fait"></i></a></li><li data-vue="ch5" data-rang="5"><a href="#ch5"><span class="num">5</span><span>Concurrence parfaite et monopole</span><i class="ic fait"></i></a></li><li data-vue="ch6" data-rang="6"><a href="#ch6"><span class="num">6</span><span>La concurrence imparfaite</span><i class="ic fait"></i></a></li><li data-vue="ch7" data-rang="7"><a href="#ch7"><span class="num">7</span><span>Les fondements de la demande</span><i class="ic fait"></i></a></li></ol><div class="rail-pied"><a href="/cours/microeconomie/"><i class="ic" style="--i:var(--ic-livre)"></i>Synthèse de micro</a><a href="/commentaires/?page=microeconomie-exercices"><i class="ic" style="--i:var(--ic-signaler)"></i>Signaler une erreur</a></div></div></aside>
+<script>
+/* Garde une réponse dans le navigateur. Un échec (mémoire pleine, stockage refusé) s'affiche sous le champ, il ne passe plus inaperçu. */
+function sauver(cle, valeur, champ) {
+  try { localStorage.setItem(cle, valeur); document.querySelectorAll('.non-garde').forEach(m => { if (m.dataset.cle === cle) m.remove(); }); }
+  catch {
+    const place = champ.closest('label') || champ; if (place.nextElementSibling?.matches('.non-garde')) return;
+    const m = document.createElement('p'); m.className = 'illisible non-garde'; m.dataset.cle = cle; m.setAttribute('role', 'alert');
+    m.textContent = 'Non enregistré\u00a0: ce navigateur n’a plus de place ou refuse de garder les réponses.' + (place === champ ? ' Copie la tienne ailleurs avant de fermer la page.' : ''); place.after(m);
+  }
+}
+</script>
 <main id="main"><h1 class="sr" data-titre hidden>Microéconomie, syllabus d’exercices</h1><header id="top" class="tete accueil"><div class="scene" data-objet="microeconomie-exercices" aria-hidden="true"><img src="/assets/objets/microeconomie-exercices.webp" srcset="/assets/objets/microeconomie-exercices-s.webp 480w, /assets/objets/microeconomie-exercices.webp 960w" sizes="(min-width:68rem) 34vw, 25rem" width="960" height="720" alt="" decoding="async"></div><div class="k-wrap"><h1>Syllabus d’exercices de microéconomie</h1><p class="k-lead">45 gammes, 25 exercices complets et 208 questions, chapitres 1 à 7. Chaque question a sa solution détaillée, cachée.</p></div></header>
 <div class="k-wrap colonne depart"><div class="how"><b>Comment l’utiliser</b><p>Commence par les <b>gammes</b> (petits calculs, une compétence à la fois), puis passe aux <b>exercices complets</b>. Les énoncés sont nouveaux : ils ne reprennent pas ceux des TP ni du syllabus, mais n’utilisent que les notions du cours.</p><p>Écris ta réponse ou travaille sur feuille, puis ouvre la solution détaillée. Tes réponses restent seulement dans ce navigateur, et Safari les efface après sept jours d’utilisation sans visite du site : copie ailleurs celles que tu veux garder. Pour les graphiques : prix (ou €) en ordonnée, quantités en abscisse.</p></div><div class="how"><b>Version papier</b><p>Le bouton « Imprimer » donne les énoncés avec de l’espace pour écrire, et tous les corrigés regroupés à la fin.</p></div><div class="tools"><button type="button" class="btn ghost" id="hideall">Masquer toutes les solutions</button><button type="button" class="btn ghost" id="print">Imprimer</button></div>
 <section class="toc" id="sommaire"><h2>Sommaire</h2><ol class="registre"><li><a href="#ch1"><span class="n">1</span><b>Introduction à l’économie</b><small>4 gammes, 3 exercices complets · <span class="sc" data-ch="1">0 / 7 exercices réussis</span></small></a></li><li><a href="#ch2"><span class="n">2</span><b>Comprendre le fonctionnement des marchés</b><small>11 gammes, 7 exercices complets · <span class="sc" data-ch="2">0 / 18 exercices réussis</span></small></a></li><li><a href="#ch3"><span class="n">3</span><b>L’intervention publique dans une économie de marché</b><small>8 gammes, 3 exercices complets · <span class="sc" data-ch="3">0 / 11 exercices réussis</span></small></a></li><li><a href="#ch4"><span class="n">4</span><b>Les fondements de l’offre de biens et services</b><small>6 gammes, 3 exercices complets · <span class="sc" data-ch="4">0 / 9 exercices réussis</span></small></a></li><li><a href="#ch5"><span class="n">5</span><b>Maximisation du profit : concurrence parfaite et monopole</b><small>4 gammes, 3 exercices complets · <span class="sc" data-ch="5">0 / 7 exercices réussis</span></small></a></li><li><a href="#ch6"><span class="n">6</span><b>Maximisation du profit et concurrence imparfaite</b><small>6 gammes, 3 exercices complets · <span class="sc" data-ch="6">0 / 9 exercices réussis</span></small></a></li><li><a href="#ch7"><span class="n">7</span><b>Les fondements de la demande de biens et services</b><small>6 gammes, 3 exercices complets · <span class="sc" data-ch="7">0 / 9 exercices réussis</span></small></a></li></ol></section></div>
@@ -1759,17 +1770,6 @@
 <footer class="pied"><div class="col"><p>Syllabus construit uniquement à partir des supports du cours d’Introduction à la microéconomie (slides des chapitres 1 à 7, TP et syllabus d’exercices). Origine de tous les exercices : Entraînement.</p><p>Projet imaginé et tenu à jour par <b>Erkan</b>.</p><nav aria-label="Pied de page"><a href="/">Toutes les synthèses</a><a href="/videos/">Vidéos</a><a href="/commentaires/?page=microeconomie-exercices">Commentaires</a><button type="button" data-theme-bascule>Lecture de nuit</button></nav></div></footer>
 </div>
 <script>
-/* Garde une réponse dans le navigateur. Un échec (mémoire pleine, stockage refusé) s'affiche sous le champ, il ne passe plus inaperçu. */
-function sauver(cle, valeur, champ) {
-  try { localStorage.setItem(cle, valeur); document.querySelectorAll('.non-garde').forEach(m => { if (m.dataset.cle === cle) m.remove(); }); }
-  catch {
-    const place = champ.closest('label') || champ; if (place.nextElementSibling?.matches('.non-garde')) return;
-    const m = document.createElement('p'); m.className = 'illisible non-garde'; m.dataset.cle = cle; m.setAttribute('role', 'alert');
-    m.textContent = 'Non enregistré\u00a0: ce navigateur n’a plus de place ou refuse de garder les réponses.' + (place === champ ? ' Copie la tienne ailleurs avant de fermer la page.' : ''); place.after(m);
-  }
-}
-</script>
-<script>
 (function(){
  var S={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}}};
  var P='micro-syl-';
@@ -1817,6 +1817,6 @@ function sauver(cle, valeur, champ) {
  });
 })();
 </script><script>window.S_FAIT=v=>{const c=document.querySelector('.mast[data-ch="'+v.slice(2)+'"]');return!!(c&&c.checked)};window.S_COMPTE=()=>{const b=[...document.querySelectorAll('.ex .ok')],f=b.filter(x=>x.checked).length;return{f,t:b.length,texte:f+' exercice'+(f>1?'s':'')+' réussi'+(f>1?'s':'')+' sur '+b.length}}</script>
-<script src="/assets/site.js?v=2d1819c6" defer></script>
+<script src="/assets/site.js?v=6e051232" defer></script>
 </body>
 </html>

@@ -41,8 +41,8 @@ export const tete=({titre,desc,url,css=[],image='/assets/partage.png',extra='',a
 ${theme}${extra}
 </head>`;
 export const SIGMA=`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h16v5.4h-2.5V5.6H8.6l6.3 6.4-6.3 6.4h8.9v-2.8H20V21H4v-1.9l7-7.1-7-7.1z"/></svg>`;
-// fonctions partagées par plusieurs synthèses, placées avant les scripts des pages qui s'en servent
-const PARTAGE=[[/\blire(Nombre|Champ)\(/,'nombre'],[/\bsauver\(/,'sauver']].map(([re,f])=>[re,`<script>\n${lire(ICI+`script/${f}.js`)}</script>\n`]);
+// fonctions partagées par plusieurs synthèses, placées avant le contenu : il contient parfois des scripts qui s'en servent (anglais)
+const PARTAGE=[[/\blire(Nombre|Champ)\(/,'nombre'],[/\bsauver\(/,'sauver'],[/\bmelanger\(/,'melanger']].map(([re,f])=>[re,`<script>\n${lire(ICI+`script/${f}.js`)}</script>\n`]);
 const EVITE='<a class="evite" href="#main">Aller au contenu</a>';
 export const barre=(actif,plan='')=>`<header class="barre topbar"><a class="barre-marque" href="/" aria-label="Synthèses, accueil">${SIGMA}<span>Synthèses</span></a>${plan?`<button class="barre-plan" type="button" aria-expanded="false" aria-controls="plan"><b class="sr">Chapitres, ouvert : </b><span>${plan}</span></button>`:''}<nav class="barre-nav" aria-label="Site">${[['/','Cours','cours'],['/videos/','Vidéos','videos'],['/commentaires/','Commentaires','commentaires']].map(([u,t,k])=>`<a href="${u}"${k===actif?' aria-current="'+(plan?'true':'page')+'"':''}>${t}</a>`).join('')}</nav><button class="barre-cherche" type="button" aria-keyshortcuts="Control+K Meta+K"><i class="ic" style="--i:var(--ic-loupe)"></i><span>Rechercher</span><kbd aria-hidden="true">Ctrl K</kbd></button><button class="barre-theme" type="button" aria-pressed="false" aria-label="Passer en lecture de nuit"><i class="ic"></i></button></header>`;
 export const IG='<a href="https://www.instagram.com/krtl.erkan/" target="_blank" rel="noopener">@krtl.erkan</a>';
@@ -81,10 +81,10 @@ ${avert(p.quoi)}
 ${barre('cours',p.court)}
 ${r.avant||''}<div class="page">
 <aside class="rail" id="plan" aria-label="Chapitres"><div class="rail-in"><button class="rail-ferme" type="button" aria-label="Fermer"><i class="ic" style="--i:var(--ic-croix)"></i></button><p class="rail-titre"><a href="${p.debut||'#'}">${p.court}</a></p><div class="avance"><i></i></div><p class="avance-t" data-vide="${p.vide||''}"></p>${r.railTete||''}${pl}<div class="rail-pied">${(p.liens||[]).map(([u,i,t])=>`<a href="${u}"><i class="ic" style="--i:var(--ic-${i})"></i>${t}</a>`).join('')}<a href="/commentaires/?page=${slug}"><i class="ic" style="--i:var(--ic-signaler)"></i>Signaler une erreur</a></div>${r.rail||''}</div></aside>
-${insecables(fleches(r.main))}
+${PARTAGE.map(([re,s])=>re.test(r.scripts)?s:'').join('')}${insecables(fleches(r.main))}
 <footer class="pied"><div class="col">${r.pied||''}<p>Projet imaginé et tenu à jour par <b>Erkan</b>.</p><nav aria-label="Pied de page"><a href="/">Toutes les synthèses</a><a href="/videos/">Vidéos</a><a href="/commentaires/?page=${slug}">Commentaires</a><button type="button" data-theme-bascule>Lecture de nuit</button></nav></div></footer>
 </div>
-${PARTAGE.map(([re,s])=>re.test(r.scripts)?s:'').join('')}${r.scripts}
+${r.scripts}
 <script src="/assets/site.js?v=${V()}" defer></script>
 </body>
 </html>

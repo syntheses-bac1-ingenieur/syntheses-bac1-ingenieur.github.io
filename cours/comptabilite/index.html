@@ -11,7 +11,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/icone-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/icone-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="/assets/icone-1024.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Synthèses">
 <link rel="preload" href="/assets/polices/synthese-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=2d1819c6"><link rel="stylesheet" href="/cours/comptabilite/page.css?v=2d1819c6">
+<link rel="stylesheet" href="/assets/site.css?v=6e051232"><link rel="stylesheet" href="/cours/comptabilite/page.css?v=6e051232">
 <script>try{localStorage.getItem('s-theme')==='nuit'&&(document.documentElement.dataset.theme='nuit')}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Synthèses","item":"https://syntheses-bac1-ingenieur.github.io/"},{"@type":"ListItem","position":2,"name":"Comptabilité générale 1","item":"https://syntheses-bac1-ingenieur.github.io/cours/comptabilite/"}]}</script>
 </head>
@@ -21,6 +21,34 @@
 <header class="barre topbar"><a class="barre-marque" href="/" aria-label="Synthèses, accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h16v5.4h-2.5V5.6H8.6l6.3 6.4-6.3 6.4h8.9v-2.8H20V21H4v-1.9l7-7.1-7-7.1z"/></svg><span>Synthèses</span></a><button class="barre-plan" type="button" aria-expanded="false" aria-controls="plan"><b class="sr">Chapitres, ouvert : </b><span>Comptabilité générale</span></button><nav class="barre-nav" aria-label="Site"><a href="/" aria-current="true">Cours</a><a href="/videos/">Vidéos</a><a href="/commentaires/">Commentaires</a></nav><button class="barre-cherche" type="button" aria-keyshortcuts="Control+K Meta+K"><i class="ic" style="--i:var(--ic-loupe)"></i><span>Rechercher</span><kbd aria-hidden="true">Ctrl K</kbd></button><button class="barre-theme" type="button" aria-pressed="false" aria-label="Passer en lecture de nuit"><i class="ic"></i></button></header>
 <div class="page">
 <aside class="rail" id="plan" aria-label="Chapitres"><div class="rail-in"><button class="rail-ferme" type="button" aria-label="Fermer"><i class="ic" style="--i:var(--ic-croix)"></i></button><p class="rail-titre"><a href="#accueil">Comptabilité générale</a></p><div class="avance"><i></i></div><p class="avance-t" data-vide="7 chapitres"></p><ol class="plan"><li data-vue="v-accueil" data-rang="0" data-compte="0"><a href="#accueil"><span class="num"></span><span>Accueil</span><i class="ic fait"></i></a></li><li data-vue="v-ch1" data-rang="1"><a href="#ch1"><span class="num">1</span><span>Les comptes annuels</span><i class="ic fait"></i></a></li><li data-vue="v-ch2" data-rang="2"><a href="#ch2"><span class="num">2</span><span>Création de société, bilan et résultat</span><i class="ic fait"></i></a></li><li data-vue="v-ch3" data-rang="3"><a href="#ch3"><span class="num">3</span><span>Les outils comptables</span><i class="ic fait"></i></a></li><li data-vue="v-ch4" data-rang="4"><a href="#ch4"><span class="num">4</span><span>La TVA</span><i class="ic fait"></i></a></li><li data-vue="v-ch5" data-rang="5"><a href="#ch5"><span class="num">5</span><span>Stocks et rémunérations</span><i class="ic fait"></i></a></li><li data-vue="v-ch6" data-rang="6"><a href="#ch6"><span class="num">6</span><span>Actifs immobilisés</span><i class="ic fait"></i></a></li><li data-vue="v-ch7" data-rang="7"><a href="#ch7"><span class="num">7</span><span>Opérations de fin d’exercice</span><i class="ic fait"></i></a></li><li data-vue="v-cartes" data-rang="8" data-compte="0"><a href="#cartes"><span class="num"></span><span>Cartes d’écritures</span><i class="ic fait"></i></a></li><li data-vue="v-pcmn" data-rang="9" data-compte="0"><a href="#pcmn"><span class="num"></span><span>Plan comptable (PCMN)</span><i class="ic fait"></i></a></li></ol><div class="rail-pied"><a href="/commentaires/?page=comptabilite"><i class="ic" style="--i:var(--ic-signaler)"></i>Signaler une erreur</a></div><div hidden><div class="k-chips" id="chips"><a data-v="accueil" href="#accueil">Accueil</a><a data-v="ch1" href="#ch1">1 Comptes annuels</a><a data-v="ch2" href="#ch2">2 Création</a><a data-v="ch3" href="#ch3">3 Outils</a><a data-v="ch4" href="#ch4">4 TVA</a><a data-v="ch5" href="#ch5">5 Stocks &amp; salaires</a><a data-v="ch6" href="#ch6">6 Immobilisés</a><a data-v="ch7" href="#ch7">7 Fin d'exercice</a><a data-v="cartes" href="#cartes">Cartes d'écritures</a><a data-v="pcmn" href="#pcmn">PCMN</a></div></div></div></aside>
+<script>
+/* Lecture des nombres tapés à la main, commune à toutes les pages qui calculent. Essai : node outils/essais/nombre.mjs
+   Acceptés : espaces des milliers, virgule ou point décimal, « % », « € », vrai signe moins (−).
+   « 12.000 » vaut douze mille dans les cours qui écrivent ainsi leurs milliers (milliers = true : comptabilité, droit).
+   Ailleurs il peut se lire 12000 ou 12 : la page le dit au lieu de deviner. */
+function lireNombre(texte, milliers) {
+  const brut = String(texte ?? '').trim();
+  let t = brut.replace(/^€\s*|\s*[€%]$/g, '').replace(/[−–]/g, '-').replace(/^([-+])\s+/, '$1').replace(/(\d)\s(?=\d{3}(?!\d))/g, '$1');
+  if (!t) return null;
+  if (/^[-+]?[1-9]\d{0,2}(\.\d{3})+(,\d*)?$/.test(t)) {
+    if (!milliers && /^[^.]+\.\d+$/.test(t)) throw Error(`«\u00a0${brut}\u00a0» peut se lire ${t.replace('.', '')} ou ${t.replace('.', ',')}\u00a0: écrire l’un des deux.`);
+    t = t.replace(/\./g, '');
+  }
+  t = t.replace(',', '.');
+  if (!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t) || !isFinite(t)) throw Error(`«\u00a0${brut.slice(0, 40)}\u00a0» n’est pas un nombre.`);
+  return Number(t);
+}
+// un champ refusé est marqué, et l'erreur sait de quel champ elle vient
+function refuser(champ, message) { champ.setAttribute('aria-invalid', 'true'); throw Object.assign(Error(message), { champ }); }
+// pendant la frappe, « 12 00 » ou un signe seul sont des nombres en cours d'écriture, pas des erreurs
+function lireChamp(champ, milliers) {
+  let v; try { v = lireNombre(champ.value.replace(/\s/g, '').replace(/^[-+−–]$/, ''), milliers); } catch (e) { refuser(champ, e.message); }
+  champ.removeAttribute('aria-invalid'); return v;
+}
+function direErreur(sortie, message) { if (sortie.textContent === message) return; const p = document.createElement('p'); p.className = 'illisible'; if (!sortie.closest('[aria-live]')) p.setAttribute('role', 'alert'); p.textContent = message; sortie.replaceChildren(p); }
+// une saisie illisible prend la place du résultat : jamais un résultat faux, jamais l'ancien
+const garder = (calcul, sortie) => () => { try { calcul(); } catch (e) { if (!e.champ) throw e; direErreur(sortie, e.message); } };
+</script>
 <main id="main"><h1 class="sr" data-titre hidden>Comptabilité générale 1</h1>
 <section class="view" data-k-ch="accueil" data-v="accueil" id="v-accueil">
 <div class="tete accueil long"><div class="scene" data-objet="comptabilite" aria-hidden="true"><img src="/assets/objets/comptabilite.webp" srcset="/assets/objets/comptabilite-s.webp 480w, /assets/objets/comptabilite.webp 960w" sizes="(min-width:68rem) 34vw, 25rem" width="960" height="720" alt="" decoding="async"></div><div class="wrap">
@@ -1409,34 +1437,6 @@
 </main>
 <footer class="pied"><div class="col"><p>Synthèse basée uniquement sur les supports du cours (slides, syllabus, TP et correctifs), sans recherche en ligne. Les erreurs repérées dans les supports sont signalées.</p><p>Projet imaginé et tenu à jour par <b>Erkan</b>.</p><nav aria-label="Pied de page"><a href="/">Toutes les synthèses</a><a href="/videos/">Vidéos</a><a href="/commentaires/?page=comptabilite">Commentaires</a><button type="button" data-theme-bascule>Lecture de nuit</button></nav></div></footer>
 </div>
-<script>
-/* Lecture des nombres tapés à la main, commune à toutes les pages qui calculent. Essai : node outils/essais/nombre.mjs
-   Acceptés : espaces des milliers, virgule ou point décimal, « % », « € », vrai signe moins (−).
-   « 12.000 » vaut douze mille dans les cours qui écrivent ainsi leurs milliers (milliers = true : comptabilité, droit).
-   Ailleurs il peut se lire 12000 ou 12 : la page le dit au lieu de deviner. */
-function lireNombre(texte, milliers) {
-  const brut = String(texte ?? '').trim();
-  let t = brut.replace(/^€\s*|\s*[€%]$/g, '').replace(/[−–]/g, '-').replace(/^([-+])\s+/, '$1').replace(/(\d)\s(?=\d{3}(?!\d))/g, '$1');
-  if (!t) return null;
-  if (/^[-+]?[1-9]\d{0,2}(\.\d{3})+(,\d*)?$/.test(t)) {
-    if (!milliers && /^[^.]+\.\d+$/.test(t)) throw Error(`«\u00a0${brut}\u00a0» peut se lire ${t.replace('.', '')} ou ${t.replace('.', ',')}\u00a0: écrire l’un des deux.`);
-    t = t.replace(/\./g, '');
-  }
-  t = t.replace(',', '.');
-  if (!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t) || !isFinite(t)) throw Error(`«\u00a0${brut.slice(0, 40)}\u00a0» n’est pas un nombre.`);
-  return Number(t);
-}
-// un champ refusé est marqué, et l'erreur sait de quel champ elle vient
-function refuser(champ, message) { champ.setAttribute('aria-invalid', 'true'); throw Object.assign(Error(message), { champ }); }
-// pendant la frappe, « 12 00 » ou un signe seul sont des nombres en cours d'écriture, pas des erreurs
-function lireChamp(champ, milliers) {
-  let v; try { v = lireNombre(champ.value.replace(/\s/g, '').replace(/^[-+−–]$/, ''), milliers); } catch (e) { refuser(champ, e.message); }
-  champ.removeAttribute('aria-invalid'); return v;
-}
-function direErreur(sortie, message) { if (sortie.textContent === message) return; const p = document.createElement('p'); p.className = 'illisible'; if (!sortie.closest('[aria-live]')) p.setAttribute('role', 'alert'); p.textContent = message; sortie.replaceChildren(p); }
-// une saisie illisible prend la place du résultat : jamais un résultat faux, jamais l'ancien
-const garder = (calcul, sortie) => () => { try { calcul(); } catch (e) { if (!e.champ) throw e; direErreur(sortie, e.message); } };
-</script>
 <script>(function () {
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var navh = function () { var n = document.querySelector('.topbar'); return n ? n.offsetHeight : 0; };
@@ -2044,6 +2044,6 @@ route();
 }
 </script>
 
-<script src="/assets/site.js?v=2d1819c6" defer></script>
+<script src="/assets/site.js?v=6e051232" defer></script>
 </body>
 </html>

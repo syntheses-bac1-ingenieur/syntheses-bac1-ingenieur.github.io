@@ -160,13 +160,15 @@ const btr = $('.barre-cherche');
 if (btr) {
   if (!SOURIS) $('kbd', btr)?.remove(); else if (/Mac|iPhone|iPad/.test(navigator.platform)) $('kbd', btr).textContent = '⌘ K';
   let dlg, champ, liste, index, sel = -1;
-  const monter = async () => {
+  const monter = () => {
     dlg = document.createElement('dialog'); dlg.className = 'palette'; dlg.setAttribute('aria-label', 'Rechercher');
     dlg.innerHTML = `<div class="palette-champ"><i class="ic" style="--i:var(--ic-loupe)"></i><input type="search" placeholder="Un chapitre, une notion, une vidéo" aria-label="Rechercher dans toutes les synthèses" autocomplete="off" spellcheck="false" enterkeyhint="go"><button type="button" aria-label="Fermer"><i class="ic" style="--i:var(--ic-croix)"></i></button></div><ul class="palette-res" role="listbox" aria-label="Résultats"></ul>`;
     B.append(dlg); champ = $('input', dlg); liste = $('ul', dlg);
     champ.addEventListener('input', chercher); $('button', dlg).addEventListener('click', () => dlg.close());
     dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); if (e.target.closest('a')) dlg.close(); });
     dlg.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); dlg.close(); return; } const L = $$('li[role=option]', liste); if (!L.length) return; if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + L.length) % L.length; L.forEach((l, k) => l.classList.toggle('sel', k === sel)); L[sel].scrollIntoView({ block: 'nearest' }); } if (e.key === 'Enter' && e.target === champ) { e.preventDefault(); $('a', L[Math.max(sel, 0)])?.click(); } });
+  };
+  const charger = async () => {
     try { const r = await fetch('/assets/index.json'); if (!r.ok) throw 0; index = (await r.json()).map(x => ({ t: x[0], o: x[1], u: x[2], n: sansAccent(x[0]), c: sansAccent(x[0] + ' ' + x[1]) })); chercher(); }
     catch { liste.innerHTML = '<li class="palette-vide">La recherche n’a pas pu se charger. Vérifie ta connexion, puis rouvre-la.</li>'; }
   };
@@ -178,7 +180,7 @@ if (btr) {
     R.sort((a, b) => b[0] - a[0]);
     liste.innerHTML = R.length ? R.slice(0, 40).map(([, x]) => `<li role="option"><a href="${x.u}">${surligne(x.t, mots)}<span>${ech(x.o)}</span></a></li>`).join('') : `<li class="palette-vide">Aucun résultat pour « ${ech(champ.value.trim())} ». Essaie un mot plus court.</li>`;
   };
-  const ouvre = () => { if (!dlg) monter(); if (!dlg.open) dlg.showModal(); champ.focus(); champ.select(); };
+  const ouvre = () => { if (!dlg) monter(); if (!index) charger(); if (!dlg.open) dlg.showModal(); champ.focus(); champ.select(); };
   btr.addEventListener('click', ouvre);
   addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); ouvre(); } });
 }
@@ -194,7 +196,7 @@ const charger = () => {
   if (moteur) return moteur; const c = document.createElement('canvas'); let gl = null;
   try { gl = c.getContext('webgl2', { alpha: true, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true }); } catch {}
   if (!gl || logiciel(gl)) { couper(); return moteur; } c.addEventListener('webglcontextlost', couper);
-  return moteur = import('/assets/objets.js?v=2d1819c6').then(m => { m.brancher(c, gl); return m; }).catch(() => null);
+  return moteur = import('/assets/objets.js?v=6e051232').then(m => { m.brancher(c, gl); return m; }).catch(() => null);
 };
 const cible = async (el, on, tours = 0) => {
   if (CALME) return; let s = actives.get(el);

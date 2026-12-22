@@ -20,7 +20,8 @@ def garder(x, *champs):
 
 
 def assembler(sujets, reponses):
-    return [{**garder(s, 'title', 'state', 'html_url'), 'R': [garder(r) for r in reponses if r['issue_url'] == s['url']]} for s in sujets if 'pull_request' not in s]
+    sujets = [s for s in sujets if 'pull_request' not in s and s.get('state_reason') != 'not_planned']  # « not planned » : message écarté
+    return [{**garder(s, 'title', 'state', 'html_url'), 'R': [garder(r) for r in reponses if r['issue_url'] == s['url']]} for s in sujets]
 
 
 if __name__ == '__main__':

@@ -1954,7 +1954,7 @@ QCM.temps = [
 ];
 QCM.mix = [];
 function drawQCM(c) {
-  const k = c.dataset.qcm, qs = k === "mix" ? QCM.mix : (CHMAP[k] ? CHMAP[k].qcm : QCM[k]) || [];
+  const k = c.dataset.qcm, qs = (k === "mix" ? QCM.mix : (CHMAP[k] ? CHMAP[k].qcm : QCM[k]) || []).map(q => { const p = melanger(q.o); return { ...q, o: p.map(j => q.o[j]), e: p.map(j => q.e[j]), a: p.indexOf(q.a) }; });
   if (!qs.length) { c.innerHTML = '<p class="muted">Cliquer sur « Nouveau quiz ».</p>'; return; }
   c.innerHTML = `<p class="muted"><span class="pill b-en">Entraînement</span>${qs.length} questions, corrigées au clic.${k === "mix" ? "" : ` Meilleur score : <b data-best>${S.qcm[k] != null ? S.qcm[k] + " %" : "—"}</b>`}</p>` +
     qs.map((q, i) => `<div class="q" data-i="${i}"><p>${i + 1}. ${q.q} ${say(q.q)}${q.from ? ` <span class="muted">(${q.from})</span>` : ""}</p><div class="opts">${q.o.map((o, j) => `<button data-j="${j}">${L[j]}. ${o}</button>`).join("")}</div><div class="expl" hidden></div></div>`).join("") +
@@ -2015,6 +2015,7 @@ $("#firmgram").innerHTML = `<div class="ex"><ol>${FIRM_GRAMMAR.map(g => `<li>${g
 const normT = s => (" " + String(s).toLowerCase().replace(/[’‘]/g, "'").replace(/n't\b/g, " not").replace(/'m\b/g, " am").replace(/'ve\b/g, " have").replace(/'re\b/g, " are").replace(/'ll\b/g, " will").replace(/[^a-z' ]+/g, " ").replace(/\s+/g, " ") + " ");
 function renderExam() {
   const c = $("#exam");
+  [["A", 0], ["D", 1], ["E", 1]].forEach(([P, k]) => EXAM[P].forEach(it => { const p = melanger(it[k]); [it[k], it[k + 1]] = [p.map(j => it[k][j]), p.indexOf(it[k + 1])]; }));
   const sel = (id, opts) => `<select data-a="${id}" aria-label="Réponse ${id}"><option value="">—</option>${opts.map((o, j) => `<option value="${j}">${L[j]} · ${o}</option>`).join("")}</select>`;
   let h = `<div class="ex"><h4>A · Choose the correct answer</h4><p>${EXAM.text.replace(/\((\d+)\) ___/g, "<b>($1)</b> ____")}</p>` +
     EXAM.A.map((it, i) => `<div class="row"><b>${i + 1}</b>${sel("A" + i, it[0])}<span data-fb="A${i}"></span></div>`).join("") + "</div>";

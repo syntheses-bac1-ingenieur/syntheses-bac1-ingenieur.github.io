@@ -77,7 +77,7 @@ const orig=[...new Set(c.E.map(e=>e.o))];
 h+=`<section data-p="ex" hidden><p class="k-small k-mute">Essaie d'abord, puis ouvre la solution. Origine : Cours = slides, TP = travaux pratiques, Supplémentaire = syllabus de remédiation, Interro = interrogation corrigée. Pour t'entraîner davantage : <a href="https://claude.ai/artifact/JUNnpUr7eg2ecxnJmmVxrB" target="_blank" rel="noopener">syllabus d'exercices progressif Math 1</a>.</p>
 <div class="filt"><button class="on" data-f="*">Tous</button>${orig.map(o=>`<button data-f="${o}">${o}</button>`).join('')}</div>
 ${c.E.map((e,i)=>`<div class="ex" data-o="${e.o}"><h4><span class="tag ${e.o}">${e.o}</span>${e.t}</h4><div>${e.st}</div><button class="solbtn" aria-expanded="false" data-sol="${i}">Voir la solution</button><div class="sol" id="sol${c.id}_${i}" hidden>${e.sol}</div></div>`).join('')}</section>`;
-h+=`<section data-p="qcm" hidden>${c.Q.map((q,i)=>`<div class="qc" data-q="${i}"><div class="qq">${i+1}. ${q.q}</div>${q.o.map((o,j)=>`<label><input type="radio" name="q${c.id}${i}" value="${j}"><span>${o}<span class="ex2" hidden>${q.e[j]}</span></span></label>`).join('')}</div>`).join('')}
+h+=`<section data-p="qcm" hidden>${c.Q.map((q,i)=>`<div class="qc" data-q="${i}"><div class="qq">${i+1}. ${q.q}</div>${melanger(q.o).map(j=>`<label><input type="radio" name="q${c.id}${i}" value="${j}"><span>${q.o[j]}<span class="ex2" hidden>${q.e[j]}</span></span></label>`).join('')}</div>`).join('')}
 <button class="qbtn" id="qgo">Corriger</button> <button class="qbtn" id="qre">Recommencer</button><div class="qscore" id="qsc"></div></section>`;
 h+=`<section data-p="outils" hidden>${c.tools}</section>`;
 h+=`<section data-p="form" hidden><h3>Formulaire récapitulatif</h3>${c.F}</section>`;
@@ -88,7 +88,7 @@ if(t.dataset.ch!=null){cur=+t.dataset.ch;render();return}
 if(t.dataset.tab){document.querySelectorAll('.k-tabs button').forEach(b=>b.setAttribute('aria-selected',b===t));document.querySelectorAll('[data-p]').forEach(s=>s.hidden=s.dataset.p!==t.dataset.tab);return}
 if(t.dataset.sol!=null){const d=$('#sol'+c.id+'_'+t.dataset.sol);d.hidden=!d.hidden;t.setAttribute('aria-expanded',!d.hidden);t.textContent=d.hidden?'Voir la solution':'Masquer la solution';return}
 if(t.dataset.f){document.querySelectorAll('.filt button').forEach(b=>b.classList.toggle('on',b===t));document.querySelectorAll('.ex').forEach(x=>x.hidden=!(t.dataset.f=='*'||x.dataset.o==t.dataset.f));return}
-if(t.id=='qgo'){let s=0;c.Q.forEach((q,i)=>{const box=document.querySelector(`.qc[data-q="${i}"]`);const ch=box.querySelector('input:checked');box.querySelectorAll('label').forEach((l,j)=>{l.classList.remove('g','b');l.querySelector('.ex2').hidden=false;if(j==q.g)l.classList.add('g');else if(ch&&+ch.value==j)l.classList.add('b')});if(ch&&+ch.value==q.g)s++});
+if(t.id=='qgo'){let s=0;c.Q.forEach((q,i)=>{const box=document.querySelector(`.qc[data-q="${i}"]`);const ch=box.querySelector('input:checked');box.querySelectorAll('label').forEach(l=>{const j=+l.querySelector('input').value;l.classList.remove('g','b');l.querySelector('.ex2').hidden=false;if(j==q.g)l.classList.add('g');else if(ch&&+ch.value==j)l.classList.add('b')});if(ch&&+ch.value==q.g)s++});
 $('#qsc').textContent=`Score : ${s} / ${c.Q.length}`;const b=S.get('q'+c.id,null);if(b==null||s>b)S.set('q'+c.id,s);return}
 if(t.id=='qre'){render();document.querySelector('[data-tab=qcm]').click();return}
 if(t.dataset.run){try{TOOLS[t.dataset.run]()}catch(e){const o=t.closest('.tool').querySelector('.out');o.textContent='Entrée invalide : '+e.message}}});

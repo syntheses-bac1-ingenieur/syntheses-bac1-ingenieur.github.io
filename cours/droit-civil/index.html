@@ -11,7 +11,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/icone-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/icone-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="/assets/icone-1024.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Synthèses">
 <link rel="preload" href="/assets/polices/synthese-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=2d1819c6"><link rel="stylesheet" href="/cours/droit-civil/page.css?v=2d1819c6">
+<link rel="stylesheet" href="/assets/site.css?v=6e051232"><link rel="stylesheet" href="/cours/droit-civil/page.css?v=6e051232">
 <script>try{localStorage.getItem('s-theme')==='nuit'&&(document.documentElement.dataset.theme='nuit')}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Synthèses","item":"https://syntheses-bac1-ingenieur.github.io/"},{"@type":"ListItem","position":2,"name":"Droit civil","item":"https://syntheses-bac1-ingenieur.github.io/cours/droit-civil/"}]}</script>
 </head>
@@ -21,6 +21,38 @@
 <header class="barre topbar"><a class="barre-marque" href="/" aria-label="Synthèses, accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h16v5.4h-2.5V5.6H8.6l6.3 6.4-6.3 6.4h8.9v-2.8H20V21H4v-1.9l7-7.1-7-7.1z"/></svg><span>Synthèses</span></a><button class="barre-plan" type="button" aria-expanded="false" aria-controls="plan"><b class="sr">Chapitres, ouvert : </b><span>Droit civil</span></button><nav class="barre-nav" aria-label="Site"><a href="/" aria-current="true">Cours</a><a href="/videos/">Vidéos</a><a href="/commentaires/">Commentaires</a></nav><button class="barre-cherche" type="button" aria-keyshortcuts="Control+K Meta+K"><i class="ic" style="--i:var(--ic-loupe)"></i><span>Rechercher</span><kbd aria-hidden="true">Ctrl K</kbd></button><button class="barre-theme" type="button" aria-pressed="false" aria-label="Passer en lecture de nuit"><i class="ic"></i></button></header>
 <div class="page">
 <aside class="rail" id="plan" aria-label="Chapitres"><div class="rail-in"><button class="rail-ferme" type="button" aria-label="Fermer"><i class="ic" style="--i:var(--ic-croix)"></i></button><p class="rail-titre"><a href="#accueil">Droit civil</a></p><div class="avance"><i></i></div><p class="avance-t" data-vide="7 chapitres"></p><ol class="plan"><li data-vue="accueil" data-rang="0" data-compte="0"><a href="#accueil"><span class="num"></span><span>Accueil</span><i class="ic fait"></i></a></li><li data-vue="c1" data-rang="1"><a href="#c1"><span class="num">1</span><span>Introduction au droit</span><i class="ic fait"></i></a></li><li data-vue="c2" data-rang="2"><a href="#c2"><span class="num">2</span><span>Le droit de la preuve</span><i class="ic fait"></i></a></li><li data-vue="c3" data-rang="3"><a href="#c3"><span class="num">3</span><span>Le droit des sûretés</span><i class="ic fait"></i></a></li><li data-vue="c4" data-rang="4"><a href="#c4"><span class="num">4</span><span>Le droit des biens</span><i class="ic fait"></i></a></li><li data-vue="c5" data-rang="5"><a href="#c5"><span class="num">5</span><span>Le droit de propriété</span><i class="ic fait"></i></a></li><li data-vue="c6" data-rang="6"><a href="#c6"><span class="num">6</span><span>Les droits réels d’usage</span><i class="ic fait"></i></a></li><li data-vue="c7" data-rang="7"><a href="#c7"><span class="num">7</span><span>Les obligations et les contrats</span><i class="ic fait"></i></a></li><li data-vue="annexes" data-rang="8" data-compte="0"><a href="#annexes"><span class="num"></span><span>Annexes</span><i class="ic fait"></i></a></li></ol><div class="rail-pied"><a href="/cours/droit-civil-examens/"><i class="ic" style="--i:var(--ic-examen)"></i>Questions d’examens</a><a href="/videos/#droit"><i class="ic" style="--i:var(--ic-video)"></i>74 vidéos de droit civil</a><a href="/commentaires/?page=droit-civil"><i class="ic" style="--i:var(--ic-signaler)"></i>Signaler une erreur</a></div><div hidden><div class="k-chips" id="chips"></div><span class="pill" id="gprog"></span></div></div></aside>
+<script>
+/* Lecture des nombres tapés à la main, commune à toutes les pages qui calculent. Essai : node outils/essais/nombre.mjs
+   Acceptés : espaces des milliers, virgule ou point décimal, « % », « € », vrai signe moins (−).
+   « 12.000 » vaut douze mille dans les cours qui écrivent ainsi leurs milliers (milliers = true : comptabilité, droit).
+   Ailleurs il peut se lire 12000 ou 12 : la page le dit au lieu de deviner. */
+function lireNombre(texte, milliers) {
+  const brut = String(texte ?? '').trim();
+  let t = brut.replace(/^€\s*|\s*[€%]$/g, '').replace(/[−–]/g, '-').replace(/^([-+])\s+/, '$1').replace(/(\d)\s(?=\d{3}(?!\d))/g, '$1');
+  if (!t) return null;
+  if (/^[-+]?[1-9]\d{0,2}(\.\d{3})+(,\d*)?$/.test(t)) {
+    if (!milliers && /^[^.]+\.\d+$/.test(t)) throw Error(`«\u00a0${brut}\u00a0» peut se lire ${t.replace('.', '')} ou ${t.replace('.', ',')}\u00a0: écrire l’un des deux.`);
+    t = t.replace(/\./g, '');
+  }
+  t = t.replace(',', '.');
+  if (!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t) || !isFinite(t)) throw Error(`«\u00a0${brut.slice(0, 40)}\u00a0» n’est pas un nombre.`);
+  return Number(t);
+}
+// un champ refusé est marqué, et l'erreur sait de quel champ elle vient
+function refuser(champ, message) { champ.setAttribute('aria-invalid', 'true'); throw Object.assign(Error(message), { champ }); }
+// pendant la frappe, « 12 00 » ou un signe seul sont des nombres en cours d'écriture, pas des erreurs
+function lireChamp(champ, milliers) {
+  let v; try { v = lireNombre(champ.value.replace(/\s/g, '').replace(/^[-+−–]$/, ''), milliers); } catch (e) { refuser(champ, e.message); }
+  champ.removeAttribute('aria-invalid'); return v;
+}
+function direErreur(sortie, message) { if (sortie.textContent === message) return; const p = document.createElement('p'); p.className = 'illisible'; if (!sortie.closest('[aria-live]')) p.setAttribute('role', 'alert'); p.textContent = message; sortie.replaceChildren(p); }
+// une saisie illisible prend la place du résultat : jamais un résultat faux, jamais l'ancien
+const garder = (calcul, sortie) => () => { try { calcul(); } catch (e) { if (!e.champ) throw e; direErreur(sortie, e.message); } };
+</script>
+<script>
+/* QCM : ordre d'affichage des réponses, tiré au hasard. Donne les numéros d'origine, car les réponses gardées dans le navigateur s'y réfèrent. */
+function melanger(options) { const p = options.map((_, i) => i); for (let i = p.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; } return p; }
+</script>
 <main id="main"><h1 class="sr" data-titre hidden>Droit civil</h1>
 <section class="view" data-k-ch="accueil" id="accueil">
 
@@ -1030,34 +1062,6 @@
 </main>
 <footer class="pied"><div class="col"><p>Synthèse basée uniquement sur les supports du cours (syllabus de droit civil), sans recherche en ligne. Les erreurs du syllabus sont signalées.</p><p>Projet imaginé et tenu à jour par <b>Erkan</b>.</p><nav aria-label="Pied de page"><a href="/">Toutes les synthèses</a><a href="/videos/">Vidéos</a><a href="/commentaires/?page=droit-civil">Commentaires</a><button type="button" data-theme-bascule>Lecture de nuit</button></nav></div></footer>
 </div>
-<script>
-/* Lecture des nombres tapés à la main, commune à toutes les pages qui calculent. Essai : node outils/essais/nombre.mjs
-   Acceptés : espaces des milliers, virgule ou point décimal, « % », « € », vrai signe moins (−).
-   « 12.000 » vaut douze mille dans les cours qui écrivent ainsi leurs milliers (milliers = true : comptabilité, droit).
-   Ailleurs il peut se lire 12000 ou 12 : la page le dit au lieu de deviner. */
-function lireNombre(texte, milliers) {
-  const brut = String(texte ?? '').trim();
-  let t = brut.replace(/^€\s*|\s*[€%]$/g, '').replace(/[−–]/g, '-').replace(/^([-+])\s+/, '$1').replace(/(\d)\s(?=\d{3}(?!\d))/g, '$1');
-  if (!t) return null;
-  if (/^[-+]?[1-9]\d{0,2}(\.\d{3})+(,\d*)?$/.test(t)) {
-    if (!milliers && /^[^.]+\.\d+$/.test(t)) throw Error(`«\u00a0${brut}\u00a0» peut se lire ${t.replace('.', '')} ou ${t.replace('.', ',')}\u00a0: écrire l’un des deux.`);
-    t = t.replace(/\./g, '');
-  }
-  t = t.replace(',', '.');
-  if (!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t) || !isFinite(t)) throw Error(`«\u00a0${brut.slice(0, 40)}\u00a0» n’est pas un nombre.`);
-  return Number(t);
-}
-// un champ refusé est marqué, et l'erreur sait de quel champ elle vient
-function refuser(champ, message) { champ.setAttribute('aria-invalid', 'true'); throw Object.assign(Error(message), { champ }); }
-// pendant la frappe, « 12 00 » ou un signe seul sont des nombres en cours d'écriture, pas des erreurs
-function lireChamp(champ, milliers) {
-  let v; try { v = lireNombre(champ.value.replace(/\s/g, '').replace(/^[-+−–]$/, ''), milliers); } catch (e) { refuser(champ, e.message); }
-  champ.removeAttribute('aria-invalid'); return v;
-}
-function direErreur(sortie, message) { if (sortie.textContent === message) return; const p = document.createElement('p'); p.className = 'illisible'; if (!sortie.closest('[aria-live]')) p.setAttribute('role', 'alert'); p.textContent = message; sortie.replaceChildren(p); }
-// une saisie illisible prend la place du résultat : jamais un résultat faux, jamais l'ancien
-const garder = (calcul, sortie) => () => { try { calcul(); } catch (e) { if (!e.champ) throw e; direErreur(sortie, e.message); } };
-</script>
 <script>(function () {
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var navh = function () { var n = document.querySelector('.topbar'); return n ? n.offsetHeight : 0; };
@@ -1158,8 +1162,8 @@ $$('script[data-q]').forEach(s=>{try{QD[s.dataset.q]=JSON.parse(s.textContent)}c
 const L=j=>String.fromCharCode(65+j);
 const mark=(box,ch,i,j)=>{
  const q=QD[ch][i],el=$(`.q[data-i="${i}"]`,box);if(!el)return;
- $$('.opt',el).forEach((b,k)=>{b.disabled=true;if(k===q.a)b.classList.add('ok');else if(k===j)b.classList.add('ko')});
- $('.fb',el).innerHTML=`<p class="v" style="color:var(${j===q.a?'--ok':'--ko'})">${j===q.a?'Bonne réponse.':'Mauvaise réponse — la bonne réponse est '+L(q.a)+'.'}</p><ul>${q.o.map((o,k)=>`<li class="${k===q.a?'y':'n'}"><b>${L(k)}.</b> ${q.e[k]}</li>`).join('')}</ul>`;
+ $$('.opt',el).forEach(b=>{const k=+b.dataset.j;b.disabled=true;if(k===q.a)b.classList.add('ok');else if(k===j)b.classList.add('ko')});
+ $('.fb',el).innerHTML=`<p class="v" style="color:var(${j===q.a?'--ok':'--ko'})">${j===q.a?'Bonne réponse.':'Mauvaise réponse — la bonne réponse est '+L(q.p.indexOf(q.a))+'.'}</p><ul>${q.p.map((k,n)=>`<li class="${k===q.a?'y':'n'}"><b>${L(n)}.</b> ${q.e[k]}</li>`).join('')}</ul>`;
 };
 const score=ch=>{
  const Q=QD[ch]||[],st=S.q[ch]||{};let ok=0,n=0;
@@ -1171,7 +1175,7 @@ const score=ch=>{
 const renderQ=(ch,only)=>{
  const box=$(`.qcm[data-ch="${ch}"]`),Q=QD[ch];if(!box||!Q)return;
  const st=S.q[ch]||(S.q[ch]={}),idx=only||Q.map((_,i)=>i);
- box.innerHTML=(idx.length?'':'<p>Aucune question ratée : bravo.</p>')+idx.map(i=>{const q=Q[i];return `<div class="q" data-i="${i}"><p class="qq">${i+1}. ${q.q}</p><div class="opts">${q.o.map((o,j)=>`<button type="button" class="opt" data-j="${j}">${L(j)}. ${o}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`}).join('')+
+ box.innerHTML=(idx.length?'':'<p>Aucune question ratée : bravo.</p>')+idx.map(i=>{const q=Q[i];q.p=melanger(q.o);return `<div class="q" data-i="${i}"><p class="qq">${i+1}. ${q.q}</p><div class="opts">${q.p.map((j,n)=>`<button type="button" class="opt" data-j="${j}">${L(n)}. ${q.o[j]}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`}).join('')+
  `<div class="qbar"><span class="sc" data-score="${ch}"></span><button type="button" class="btn" data-qa="wrong">Refaire les ratées</button><button type="button" class="btn" data-qa="reset">Recommencer tout</button>${only?'<button type="button" class="btn" data-qa="all">Tout afficher</button>':''}</div>`;
  idx.forEach(i=>{if(st[i]!==undefined)mark(box,ch,i,st[i])});
  score(ch);
@@ -1249,14 +1253,14 @@ prescr:{t:"Prescription acquisitive d'un immeuble (chapitre 5)",n:"Art. 3.27 : 1
  c:v=>{if(!v.d0)return'Indique une date.';const y=v.f?30:10,e=addM(addY(v.d0,y),v.s||0);return big(fd(e))+`<p>${y} ans à partir du ${fd(v.d0)}${v.s?` + ${nf(v.s)} mois de suspension (le temps déjà écoulé reste acquis)`:''}.</p><p>Une <b>interruption</b> (citation en justice, reconnaissance du droit du propriétaire) effacerait au contraire le temps écoulé : un nouveau délai complet recommence.</p>`}},
 meuble:{t:"Meuble perdu ou volé : peut-on encore le récupérer ? (chapitre 5)",f:[["dp","Comment le propriétaire a-t-il perdu la possession ?","s",1,["Il l'a confié à un intermédiaire (prêt, location…) qui l'a vendu","Perte ou vol"]],["dv","Date de la perte ou du vol","d","2024-04-10"],["de","Date de la revendication","d","2027-02-01"],["u","Le possesseur actuel (de bonne foi) l'a acheté","s",0,["Dans des conditions habituelles (marché, vente publique…)","Autrement (à un particulier…)"]]],
  c:v=>{if(v.dp===0)return big('Non')+'<p>Dépossession volontaire : le possesseur de bonne foi devient propriétaire immédiatement. Le propriétaire garde une action contractuelle contre l\'intermédiaire (et une plainte pour abus de confiance).</p>';
-  if(!v.dv||!v.de)return'Indique les dates.';const lim=addY(v.dv,3),ok=v.de<=lim;
+  if(!v.dv||!v.de)return'Indique les dates.';if(v.de<v.dv)return'La revendication ne peut pas précéder la perte ou le vol.';const lim=addY(v.dv,3),ok=v.de<=lim;
   return big(ok?'Oui':'Non')+`<p>Délai de 3 ans depuis la perte ou le vol : jusqu'au <b>${fd(lim)}</b>.</p>`+(ok?(v.u===0?'<p>Mais le propriétaire doit <b>rembourser le prix payé</b> par le possesseur, qui a acheté dans des conditions habituelles.</p>':'<p>Le possesseur restitue sans remboursement par le propriétaire ; il se retourne contre son vendeur (garantie d\'éviction).</p>'):'<p>Le possesseur de bonne foi est devenu propriétaire.</p>')}},
 med:{t:"Interruption par mise en demeure d'avocat ou d'huissier (chapitre 5)",n:"Nouveau délai d'un an (ou égal au délai légal s'il est plus court), sans jamais finir avant le délai initial.",f:[["d0","Point de départ du délai initial","d","2021-03-01"],["y","Délai légal (mois)","n",60],["m","Date de la mise en demeure conforme","d","2025-12-15"]],
  c:v=>{if(!v.d0||!v.m)return'Indique les dates.';const ini=addM(v.d0,v.y);if(v.m>ini)return big('Trop tard')+`<p>Le délai initial expirait le ${fd(ini)} : une mise en demeure postérieure n'interrompt plus rien.</p>`;
   const ext=Math.min(12,v.y),nw=addM(v.m,ext),fin=nw>ini?nw:ini;
   return big(fd(fin))+`<p>Fin du délai initial : ${fd(ini)}. Nouveau délai : ${nf(ext)} mois à partir du ${fd(v.m)} → ${fd(nw)}.</p><p>${nw>ini?'Le nouveau délai finit plus tard : il s\'applique.':'Le nouveau délai finirait avant le délai initial : l\'action reste possible jusqu\'à la fin du délai initial.'}</p>`}},
 usuf:{t:"Quand l'usufruit prend-il fin ? (chapitre 6)",n:"Fin au plus tôt entre le terme, le décès ou la disparition du titulaire et, pour une personne morale, 99 ans.",f:[["t","Usufruitier","s",0,["Personne physique","Personne morale"]],["c","Date de constitution","d","2020-01-01"],["tm","Terme prévu (années ; 0 = viager)","n",10],["dd","Date du décès ou de la dissolution (vide si en vie)","d","2026-06-15"]],
- c:v=>{if(!v.c)return'Indique la date de constitution.';const C=[];if(v.tm>0)C.push([addY(v.c,v.tm),`terme de ${nf(v.tm)} ans`]);if(v.dd)C.push([v.dd,v.t?'dissolution ou faillite de la personne morale':'décès de l\'usufruitier']);if(v.t)C.push([addY(v.c,99),'durée maximale de 99 ans (personne morale)']);
+ c:v=>{if(!v.c)return'Indique la date de constitution.';if(v.dd&&v.dd<v.c)return'Le décès ou la dissolution ne peut pas précéder la constitution.';const C=[];if(v.tm>0)C.push([addY(v.c,v.tm),`terme de ${nf(v.tm)} ans`]);if(v.dd)C.push([v.dd,v.t?'dissolution ou faillite de la personne morale':'décès de l\'usufruitier']);if(v.t)C.push([addY(v.c,99),'durée maximale de 99 ans (personne morale)']);
   if(!C.length)return big('Au décès')+'<p>Usufruit viager d\'une personne physique : il prendra fin au plus tard à son décès.</p>';C.sort((a,b)=>a[0]-b[0]);
   return big(fd(C[0][0]))+`<p>Cause : <b>${C[0][1]}</b>.</p><ul>${C.map(x=>`<li>${x[1]} : ${fd(x[0])}</li>`).join('')}</ul><p class="note">Usufruit conjoint ou successif : le décès d'un usufruitier profite d'abord aux autres, pas au nu-propriétaire.</p>`}},
 repar:{t:"Qui paie les réparations ? (chapitre 6)",n:"Règle du syllabus (nouveau Code civil) : l'usufruitier contribue aussi aux grosses réparations, au prorata de la valeur de son usufruit.",f:[["k","Type de réparation","s",0,["Grosse réparation (structure, toiture, stabilité…)","Réparation d'entretien"]],["c","Coût (€)","n",30000],["u","Valeur de l'usufruit (% de la pleine propriété)","n",40],["g","Rendue nécessaire par le défaut d'entretien de l'usufruitier ?","s",0,["Non","Oui"]]],
@@ -1267,7 +1271,7 @@ duree:{t:"Durée d'une emphytéose ou d'une superficie (chapitre 6)",f:[["t","Dr
   if(v.v===1)return big('Valable, même perpétuelle')+'<p>Exception : superficie pour un ensemble complexe et hétérogène (volumes indépendants et usages divers, p. ex. commerces + logements).</p>';
   if(v.y>99)return big('Ramenée à 99 ans')+'<p>Pas de minimum pour la superficie, mais un maximum de 99 ans hors ensemble complexe.</p>';return big('Valable')+'<p>Aucune durée minimale pour la superficie ; maximum 99 ans.</p>'}},
 nullite:{t:"Jusqu'à quand invoquer la nullité ? (chapitre 7)",f:[["r","Action","s",0,["Nullité (cas général)","Rescision pour lésion énorme d'une vente d'immeuble"]],["c","Date de conclusion du contrat (ou de la vente)","d","2015-02-10"],["k","Date à laquelle tu as connu la cause de nullité","d","2033-09-01"]],
- c:v=>{if(!v.c)return'Indique la date de conclusion.';if(v.r===1)return big(fd(addY(v.c,2)))+'<p>La rescision se prescrit par 2 ans à compter de la vente.</p>';if(!v.k)return'Indique la date de connaissance.';
+ c:v=>{if(!v.c)return'Indique la date de conclusion.';if(v.r===1)return big(fd(addY(v.c,2)))+'<p>La rescision se prescrit par 2 ans à compter de la vente.</p>';if(!v.k)return'Indique la date de connaissance.';if(v.k<v.c)return'La connaissance ne peut pas précéder la conclusion.';
   const a=addY(v.k,5),b=addY(v.c,20),e=a<b?a:b;return big(fd(e))+`<p>5 ans depuis la connaissance : ${fd(a)} · plafond de 20 ans depuis la conclusion : ${fd(b)}. On retient la date la plus proche.</p><p>Rappels : l'exception de nullité ne se prescrit pas ; une nullité relative ne peut plus être invoquée si l'acte a été confirmé.</p>`}},
 hotel:{t:"Responsabilité de l'hôtelier (chapitre 7)",n:"Responsabilité aggravée, plafonnée par sinistre à 100 fois le prix du logement par jour.",f:[["p","Prix du logement par nuit (€)","n",140],["dmg","Dommage subi (€)","n",18000],["k","Circonstance","s",0,["Aucune circonstance particulière","Objets déposés entre les mains de l'hôtelier","L'hôtelier a refusé des objets qu'il devait accepter","Dommage imputable à l'hôtelier ou à son personnel","Dommage imputable au voyageur ou à ses gens","Force majeure","Vice de la chose"]]],
  c:v=>{const cap=100*v.p;if(v.k>=4)return big(eur(0))+'<p>Cause d\'exonération de l\'hôtelier.</p>';if(v.k>=1)return big(eur(v.dmg))+`<p>Le plafond de ${eur(cap)} disparaît : réparation intégrale.</p>`;return big(eur(Math.min(v.dmg,cap)))+`<p>Plafond : 100 × ${eur(v.p)} = ${eur(cap)} par sinistre.${v.dmg>cap?` Le voyageur supporte ${eur(v.dmg-cap)}.`:''} Toute clause limitant davantage cette responsabilité est nulle.</p>`}},
@@ -1317,6 +1321,6 @@ show(location.hash.slice(1));
 }
 </script>
 
-<script src="/assets/site.js?v=2d1819c6" defer></script>
+<script src="/assets/site.js?v=6e051232" defer></script>
 </body>
 </html>
