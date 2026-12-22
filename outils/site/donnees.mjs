@@ -7,7 +7,8 @@ export const MATIERES=[
     {s:'mathematiques',nom:'Mathématiques',i:'4 chapitres',t:'Synthèse de mathématiques',d:'Théorie complète avec exemples et cas particuliers. Exercices du cours, des TP, du syllabus de remédiation et de l’interro corrigés, calculateurs et formulaires.',f:'4 chapitres, 109 exercices officiels corrigés'},
     {s:'mathematiques-exercices',nom:'Exercices de mathématiques',i:'242 exercices',t:'Syllabus d’exercices progressif',d:'Pour apprendre pas à pas : pourcentages, logarithmes, systèmes, matrices, fonctions et dérivées. Solutions masquées, version imprimable.',f:'36 étapes, 242 exercices corrigés'}]},
   {id:'microeconomie',nom:'Microéconomie',R:[
-    {s:'microeconomie',nom:'Microéconomie',i:'7 chapitres',t:'Synthèse de microéconomie',d:'Offre, demande, intervention publique, coûts, concurrence, théorie des jeux et choix du consommateur, avec des graphiques à manipuler et des QCM.',f:'7 chapitres, un formulaire'}]},
+    {s:'microeconomie',nom:'Microéconomie',i:'7 chapitres',t:'Synthèse de microéconomie',d:'Offre, demande, intervention publique, coûts, concurrence, théorie des jeux et choix du consommateur, avec des graphiques à manipuler et des QCM.',f:'7 chapitres, un formulaire'},
+    {s:'microeconomie-exercices',nom:'Exercices de microéconomie',i:'70 exercices',t:'Syllabus d’exercices pratiques',d:'Des petits calculs, une compétence à la fois, puis des exercices complets avec graphiques. Solutions masquées, version imprimable.',f:'7 chapitres, 70 exercices, 208 questions corrigées'}]},
   {id:'statistique',nom:'Statistique',R:[
     {s:'statistique',nom:'Statistique',i:'8 chapitres',t:'Statistique descriptive',d:'Séries statistiques, tableaux, tendance centrale, dispersion, régression et corrélation, avec des calculateurs pas à pas.',f:'8 chapitres, 47 exercices, 4 calculateurs'}]},
   {id:'droit',nom:'Droit civil',R:[
