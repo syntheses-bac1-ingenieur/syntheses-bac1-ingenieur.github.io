@@ -15,13 +15,13 @@ addEventListener('pointerdown', () => { delete H.dataset.clavier; }, true);
 $('.evite')?.addEventListener('click', e => { e.preventDefault(); const m = $('main'); m.tabIndex = -1; m.focus(); m.scrollIntoView(); });
 
 /* ---------- Thème ---------- */
-const bt = $('.barre-theme');
-const majTheme = () => { const n = H.dataset.theme === 'nuit'; bt?.setAttribute('aria-pressed', n); bt?.setAttribute('aria-label', n ? 'Revenir à la lecture de jour' : 'Passer en lecture de nuit'); };
-bt?.addEventListener('click', () => {
+const bt = $('.barre-theme'), bts = $$('.barre-theme,[data-theme-bascule]');
+const majTheme = () => { const n = H.dataset.theme === 'nuit'; bt?.setAttribute('aria-pressed', n); bt?.setAttribute('aria-label', n ? 'Revenir à la lecture de jour' : 'Passer en lecture de nuit'); $$('[data-theme-bascule]').forEach(b => { b.textContent = n ? 'Lecture de jour' : 'Lecture de nuit'; }); };
+bts.forEach(b => b.addEventListener('click', () => {
   const n = H.dataset.theme !== 'nuit'; if (n) H.dataset.theme = 'nuit'; else delete H.dataset.theme;
   try { localStorage.setItem('s-theme', n ? 'nuit' : 'jour'); } catch {}
   majTheme(); dispatchEvent(new Event('resize'));
-});
+}));
 majTheme();
 
 /* ---------- Plan des chapitres ---------- */
@@ -150,7 +150,7 @@ if (btr) {
     B.append(dlg); champ = $('input', dlg); liste = $('ul', dlg);
     champ.addEventListener('input', chercher); $('button', dlg).addEventListener('click', () => dlg.close());
     dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); if (e.target.closest('a')) dlg.close(); });
-    dlg.addEventListener('keydown', e => { const L = $$('li', liste); if (!L.length) return; if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + L.length) % L.length; L.forEach((l, k) => l.classList.toggle('sel', k === sel)); L[sel].scrollIntoView({ block: 'nearest' }); } if (e.key === 'Enter' && e.target === champ) { e.preventDefault(); $('a', L[Math.max(sel, 0)])?.click(); } });
+    dlg.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); dlg.close(); return; } const L = $$('li[role=option]', liste); if (!L.length) return; if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + L.length) % L.length; L.forEach((l, k) => l.classList.toggle('sel', k === sel)); L[sel].scrollIntoView({ block: 'nearest' }); } if (e.key === 'Enter' && e.target === champ) { e.preventDefault(); $('a', L[Math.max(sel, 0)])?.click(); } });
     try { const r = await fetch('/assets/index.json'); if (!r.ok) throw 0; index = (await r.json()).map(x => ({ t: x[0], o: x[1], u: x[2], n: sansAccent(x[0]), c: sansAccent(x[0] + ' ' + x[1]) })); chercher(); }
     catch { liste.innerHTML = '<li class="palette-vide">La recherche n’a pas pu se charger. Vérifie ta connexion, puis rouvre-la.</li>'; }
   };
@@ -158,7 +158,7 @@ if (btr) {
   const chercher = () => {
     if (!index) return; sel = -1; const q = sansAccent(champ.value.trim()), mots = q.split(/\s+/).filter(Boolean);
     if (!mots.length) { liste.innerHTML = '<li class="palette-vide">Tape un mot du cours : médiane, TVA, hypothèque, élasticité…</li>'; return; }
-    const R = []; for (const x of index) { if (!mots.every(w => x.c.includes(w))) continue; let p = 0; if (x.n.startsWith(q)) p += 6; if (x.n.includes(q)) p += 4; p += mots.filter(w => x.n.includes(w)).length * 2; p -= x.n.length / 200; R.push([p, x]); }
+    const tous = index.filter(x => mots.every(w => x.c.includes(w))), R = []; for (const x of tous.length ? tous : index.filter(x => mots.some(w => w.length > 3 && x.c.includes(w)))) { let p = 0; if (x.n.startsWith(q)) p += 6; if (x.n.includes(q)) p += 4; p += mots.filter(w => x.n.includes(w)).length * 2; p -= x.n.length / 200; R.push([p, x]); }
     R.sort((a, b) => b[0] - a[0]);
     liste.innerHTML = R.length ? R.slice(0, 40).map(([, x]) => `<li role="option"><a href="${x.u}">${surligne(x.t, mots)}<span>${ech(x.o)}</span></a></li>`).join('') : `<li class="palette-vide">Aucun résultat pour « ${ech(champ.value.trim())} ». Essaie un mot plus court.</li>`;
   };
@@ -174,7 +174,9 @@ const actives = new Map(); let boucle = 0, avant = 0;
 const cible = async (el, on, tours = 0) => {
   if (CALME) return; let s = actives.get(el);
   if (!s) { if (!on) return; s = { el, a: 0, v: 0, t: 0, dx: 0, dy: 0, X: 0, Y: 0, tours: 0 }; actives.set(el, s); const m = await charger(); if (!m || !actives.has(el)) { actives.delete(el); return; }
-    if (!s.c) { s.c = document.createElement('canvas'); s.x = s.c.getContext('2d'); s.m = m; } s.duree = m.duree(el.dataset.objet); el.append(s.c); }
+    if (!s.c) { s.c = document.createElement('canvas'); s.x = s.c.getContext('2d'); s.m = m; } el.append(s.c); }
+  // l'objet d'une même scène peut changer (plateau de l'accueil)
+  if (s.m && s.nom !== el.dataset.objet) { s.nom = el.dataset.objet; s.duree = s.m.duree(s.nom); s.t = 0; } else if (tours && !s.v) s.t = 0;
   s.v = on ? 1 : 0; s.tours = tours; if (!on) { s.X = s.Y = 0; } if (!boucle) { avant = performance.now(); boucle = requestAnimationFrame(image); }
 };
 const image = t => {

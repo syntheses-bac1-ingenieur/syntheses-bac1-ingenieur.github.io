@@ -21,6 +21,7 @@ export const sansDouble=h=>h.replace(/(<span[^>]*class="k-n"[^>]*>\s*(\d+)\s*<\/
 export const sortirTetes=(h,o)=>h.replace(/<div class="(k-wrap|wrap)">\s*<(header|div) class="(k-chead|k-intro|chead)">([\s\S]*?)<\/\2>/g,(m,w,t,c,x)=>{const d=[];x=x.replace(/<details class="k-more">[\s\S]*?<\/details>/g,y=>(d.push(y),''));return `<${t} class="${c} tete${c==='k-intro'?' accueil':''}">${scene(o)}<div class="k-wrap">${x}</div></${t}><div class="${w}">${d.join('')}`});
 const theme=`<script>try{localStorage.getItem('s-theme')==='nuit'&&(document.documentElement.dataset.theme='nuit')}catch(e){}</script>`;
 const V=()=>process.env.V||'1';
+export const jsonld=o=>`\n<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org',...o})}</script>`;
 export const tete=({titre,desc,url,css=[],image='/assets/partage.png',extra='',attrs='lang="fr"'})=>`<!DOCTYPE html>
 <html ${attrs}>
 <head>
@@ -31,7 +32,8 @@ export const tete=({titre,desc,url,css=[],image='/assets/partage.png',extra='',a
 <link rel="canonical" href="${BASE}${url}">
 <meta name="theme-color" content="#0b0d0c">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Synthèses de Bac 1 · Ingénieur de gestion"><meta property="og:title" content="${titre.replaceAll('"','&quot;')}"><meta property="og:description" content="${desc.replaceAll('"','&quot;')}"><meta property="og:url" content="${BASE}${url}"><meta property="og:image" content="${BASE}${image}"><meta property="og:locale" content="fr_BE">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icone-180.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/icone-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="/assets/icone-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Synthèses">
 <link rel="preload" href="/assets/polices/synthese-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=${V()}">${css.map(c=>`<link rel="stylesheet" href="${c}?v=${V()}">`).join('')}
 ${theme}${extra}
@@ -60,14 +62,14 @@ export async function synthese(slug){
   // titre long : corps réduit
   r.main=r.main.replace(/(<(?:header|div) class="[^"]*tete accueil)(")([\s\S]*?<h1[^>]*>)([\s\S]*?)(<\/h1>)/g,(m,a,b,c,t,e)=>t.replace(/<[^>]+>/g,'').length>26?a+' long'+b+c+t+e:m);
   const url=`/cours/${slug}/`,pl=plan(p);
-  const doc=`${tete({titre:`${p.onglet} · Synthèses Bac 1 IG`,desc:p.desc,url,css:[`${url}page.css`],attrs})}
+  const doc=`${tete({titre:`${p.onglet} · Synthèses Bac 1 IG`,desc:p.desc,url,css:[`${url}page.css`],attrs,extra:jsonld({'@type':'BreadcrumbList',itemListElement:[['Synthèses','/'],[p.onglet,url]].map(([n,u],i)=>({'@type':'ListItem',position:i+1,name:n,item:BASE+u}))})})}
 <body class="page-synthese" data-synthese="${slug}">
 ${avert(p.quoi)}
 ${barre('cours',p.court)}
 ${r.avant||''}<div class="page">
 <aside class="rail" id="plan" aria-label="Chapitres"><div class="rail-in"><button class="rail-ferme" type="button" aria-label="Fermer"><i class="ic" style="--i:var(--ic-croix)"></i></button><p class="rail-titre"><a href="${p.debut||'#'}">${p.court}</a></p><div class="avance"><i></i></div><p class="avance-t" data-vide="${p.vide||''}"></p>${r.railTete||''}${pl}<div class="rail-pied">${(p.liens||[]).map(([u,i,t])=>`<a href="${u}"><i class="ic" style="--i:var(--ic-${i})"></i>${t}</a>`).join('')}<a href="/commentaires/?page=${slug}"><i class="ic" style="--i:var(--ic-signaler)"></i>Signaler une erreur</a></div>${r.rail||''}</div></aside>
 ${insecables(fleches(r.main))}
-<footer class="pied"><div class="col">${r.pied||''}<p>Projet imaginé et tenu à jour par <b>Erkan</b>, étudiant en bachelier ingénieur de gestion à l’UMONS.</p><nav aria-label="Pied de page"><a href="/">Toutes les synthèses</a><a href="/videos/">Vidéos</a><a href="/commentaires/?page=${slug}">Commentaires</a></nav></div></footer>
+<footer class="pied"><div class="col">${r.pied||''}<p>Projet imaginé et tenu à jour par <b>Erkan</b>, étudiant en bachelier ingénieur de gestion à l’UMONS.</p><nav aria-label="Pied de page"><a href="/">Toutes les synthèses</a><a href="/videos/">Vidéos</a><a href="/commentaires/?page=${slug}">Commentaires</a><button type="button" data-theme-bascule>Lecture de nuit</button></nav></div></footer>
 </div>
 ${r.scripts}
 <script src="/assets/site.js?v=${V()}" defer></script>
@@ -79,5 +81,21 @@ ${r.scripts}
   ecrire(OUT+`cours/${slug}/index.html`,doc);ecrire(OUT+`cours/${slug}/page.css`,feuillePage(p));
   for(const x of p.fichiers||[]){const de=RAC+`sources/${p.source||slug}/${x}`,vers=OUT+`cours/${slug}/${x}`;if(p.retouche&&x.endsWith('.js'))ecrire(vers,p.retouche(x,lire(de)));else fs.cpSync(de,vers,{recursive:true})}
   return p}
+// ---------- pages du site (accueil, vidéos, commentaires, 404) ----------
+export async function pageSite(nom){const f=ICI+`site/${nom}.mjs`,p=(await import(pathToFileURL(f)+'?'+fs.statSync(f).mtimeMs)).default,v=`?v=${V()}`;
+  const main=insecables(p.html({scene,avert,IG,SIGMA}));
+  const doc=`${tete({titre:p.titre,desc:p.desc,url:p.url,css:[`/assets/${p.fichier}.css`],extra:(p.extra||'')+(p.url==='/'?jsonld({'@type':'WebSite',name:'Synthèses de Bac 1 · Ingénieur de gestion',alternateName:'Synthèses Bac 1 IG',url:BASE+'/',inLanguage:'fr'}):'')})}
+<body class="page-site ${p.classe||''}">
+${p.sansAvert?'':avert(p.quoi)}
+${barre(p.actif)}
+<div class="page page-l">
+${main}
+<footer class="pied"><div class="col"><p>Projet imaginé et tenu à jour par <b>Erkan</b>, étudiant en bachelier ingénieur de gestion à l’UMONS.</p><nav aria-label="Pied de page"><a href="/">Synthèses</a><a href="/videos/">Vidéos</a><a href="/commentaires/">Commentaires</a><a href="https://www.instagram.com/krtl.erkan/" target="_blank" rel="noopener">Instagram</a><button type="button" data-theme-bascule>Lecture de nuit</button></nav></div></footer>
+</div>
+<script src="/assets/site.js${v}" defer></script>${p.js?`<script src="/assets/${p.fichier}.js${v}" defer></script>`:''}
+</body>
+</html>
+`;ecrire(OUT+(p.sortie||p.url.slice(1)+'index.html'),doc);ecrire(OUT+`assets/${p.fichier}.css`,comp(p.css||''));if(p.js)ecrire(OUT+`assets/${p.fichier}.js`,p.js);return p}
+export const SITE=['accueil','videos','commentaires','introuvable'];
 export function commun(){feuilleCommune();ecrire(OUT+'assets/site.js',lire(ICI+'script/site.js'))}
-if(process.argv[1]&&process.argv[1].endsWith('build.mjs')){commun();const D=(PRIVE||ICI)+'pages';const L=process.argv.slice(2).length?process.argv.slice(2):fs.readdirSync(D).filter(f=>f.endsWith('.mjs')).map(f=>f.slice(0,-4));for(const s of L){await synthese(s);console.log('✓',s,(fs.statSync(OUT+`cours/${s}/index.html`).size/1024|0)+' Ko, css',(fs.statSync(OUT+`cours/${s}/page.css`).size/1024).toFixed(1)+' Ko')}}
+if(process.argv[1]&&process.argv[1].endsWith('build.mjs')){commun();const D=(PRIVE||ICI)+'pages';const L=process.argv.slice(2).length?process.argv.slice(2):[...(PRIVE?[]:SITE.filter(s=>fs.existsSync(ICI+`site/${s}.mjs`))),...fs.readdirSync(D).filter(f=>f.endsWith('.mjs')).map(f=>f.slice(0,-4))];for(const s of L){if(SITE.includes(s)){await pageSite(s);console.log('✓',s);continue}await synthese(s);console.log('✓',s,(fs.statSync(OUT+`cours/${s}/index.html`).size/1024|0)+' Ko, css',(fs.statSync(OUT+`cours/${s}/page.css`).size/1024).toFixed(1)+' Ko')}}
