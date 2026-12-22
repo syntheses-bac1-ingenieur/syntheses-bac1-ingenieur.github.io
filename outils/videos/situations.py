@@ -10,7 +10,7 @@ Une seule exécution à la fois : deux en même temps écraseraient les durées 
 
 800 images = 26,667 s = 3 boucles exactes de la musique : image et son restent calés après l'insertion.
 """
-import json, os, subprocess, sys, tempfile
+import json, os, shutil, subprocess, sys, tempfile
 from concurrent.futures import ProcessPoolExecutor, as_completed
 import pc
 import numpy as np
@@ -267,7 +267,7 @@ def monter(nom, titre_video, donnees, modele, travail):
     assert lire.wait() == 0 and len(instants) == total, nom
     for p in (vertical, maitre): p.stdin.close(); assert p.wait() == 0, nom
     pc.convertir(t + '-maitre.mp4', titre_video, t + '-pc.mp4', f'{VID}affiches/{nom}-pc.webp', instants.__getitem__)
-    for s in ('', '-pc'): os.replace(f'{t}{s}.mp4', f'{VID}droit/{nom}{s}.mp4')
+    for s in ('', '-pc'): shutil.move(f'{t}{s}.mp4', f'{VID}droit/{nom}{s}.mp4')
     for s in ('-origine.mp4', '-maitre.mp4', '.m4a'): os.remove(t + s)
     return nom, len(instants), f'débit {debit:.2f}'
 
