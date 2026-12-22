@@ -16,7 +16,7 @@ import pc
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-ORIGINE = '061b8a6'                      # dernier état du dépôt avec les vidéos sans mise en situation
+ORIGINE = {'51': '8bfdc7d'}               # état du dépôt où la vidéo est encore sans mise en situation ; 061b8a6 pour toutes les autres
 ICI, VID, CREME, ROSE, ENCRE = pc.ICI, pc.VID, pc.FOND, pc.ROSE, pc.ENCRE
 N, SR, PAR = 800, 44100, 1470            # images ajoutées, son, échantillons par image
 L, H, Y0, Y1 = 720, 1280, 185, 925       # vidéo, et bande redessinée (entre l'en-tête et le personnage)
@@ -240,7 +240,7 @@ def ecrire(cible, son, format, *reglages):
 
 def monter(nom, titre_video, donnees, modele, travail):
     coupe, texte, *cas = donnees; t = f'{travail}/{nom}'; source = t + '-origine.mp4'
-    with open(source, 'wb') as s: subprocess.run(['git', '-C', ICI, 'show', f'{ORIGINE}:videos/droit/{nom}.mp4'], stdout=s, check=True)
+    with open(source, 'wb') as s: subprocess.run(['git', '-C', ICI, 'show', f'{ORIGINE.get(nom[:2], "061b8a6")}:videos/droit/{nom}.mp4'], stdout=s, check=True)
     from piper_tts import PiperVoice
     x, T, debit = parole(PiperVoice.load(modele), cas)
     a, boucle = (np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', s, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout, np.float32) for s in (source, ICI + 'musique.flac'))

@@ -4,17 +4,13 @@ Site : <https://syntheses-bac1-ingenieur.github.io/>
 
 Onze synthèses interactives (comptabilité, mathématiques, microéconomie, statistique, droit civil, anglais, néerlandais), une page de vidéos et une page de commentaires. Site statique, servi par GitHub Pages : chaque envoi sur `main` le met à jour en une à trois minutes.
 
-## Ajouter une vidéo
+## Remplacer une vidéo
 
-Ouvrir le dossier `videos/`, puis **Add file → Upload files**, déposer le fichier `.mp4` (25 Mo au plus par cette voie) et valider avec **Commit changes**. Le sous-dossier est libre, seul le nom compte. Fichiers attendus :
+Ouvrir le sous-dossier voulu de `videos/`, puis **Add file → Upload files**, déposer un fichier `.mp4` du même nom (25 Mo au plus par cette voie) et valider avec **Commit changes**. Si un fichier manque, la page Vidéos renvoie vers la page d'origine de la vidéo.
 
-- microéconomie : les 24 fichiers `01-rarete-et-cout-d-opportunite.mp4` à `24-biens-complementaires-et-substituts.mp4` (le préfixe `micro-` est accepté) ;
-- anglais : `passe.mp4`, `futur.mp4`, `vocabulaire.mp4` ;
-- droit civil : `51-registre-des-hypotheques.mp4`.
+Le droit civil et l'anglais existent en deux formats : `<nom>.mp4`, vertical, pour un téléphone tenu droit, et `<nom>-pc.mp4`, 16:9, pour les autres écrans. Le second se fabrique à partir du premier et se refait après chaque remplacement, en nommant la vidéo : `python3 outils/videos/pc.py 51` (droit) ou `python3 outils/videos/anglais.py futur` (anglais), puis `node outils/build.mjs`.
 
-Tant qu'un fichier manque, la page Vidéos renvoie vers la page d'origine de la vidéo.
-
-Le droit civil existe en deux formats : `<nom>.mp4`, vertical, pour un téléphone tenu droit, et `<nom>-pc.mp4`, 16:9, pour les autres écrans. Le second se fabrique à partir du premier avec `python3 outils/videos/pc.py`.
+GitHub limite le site publié à 1 Go. Les vidéos en occupent presque tout : vérifier la taille de `videos/` avant d'en ajouter.
 
 ## Corriger une synthèse
 
