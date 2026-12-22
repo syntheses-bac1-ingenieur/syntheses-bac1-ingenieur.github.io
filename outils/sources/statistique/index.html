@@ -1328,7 +1328,7 @@ a.btn{text-decoration:none}
 <label class="ctl"><span>La deuxième colonne contient</span><select id="t1-kind"><option value="f">des effectifs fᵢ</option><option value="r">des fréquences relatives fᵢ/n (n inconnu)</option></select></label>
 <label class="chk"><input id="t1-round" type="checkbox"/><span>Arrondir les fᵢ/n à 2 décimales (méthode des TP)</span></label>
 <label class="chk"><input id="t1-pop" type="checkbox"/><span>Population : diviser par N (σ²) au lieu de n − 1</span></label>
-<div class="grid2"><label class="ctl"><span>F(x) pour x =</span><input id="t1-x" step="any" type="number"/></label><div class="ctl"><span>P(a ≤ X ≤ b) : a et b</span><span class="row" style="flex-wrap:nowrap"><input aria-label="a" id="t1-a" step="any" style="width:50%" type="number"/><input aria-label="b" id="t1-b" step="any" style="width:50%" type="number"/></span></div></div>
+<div class="grid2"><label class="ctl"><span>F(x) pour x =</span><input id="t1-x" type="text" autocomplete="off"/></label><div class="ctl"><span>P(a ≤ X ≤ b) : a et b</span><span class="row" style="flex-wrap:nowrap"><input aria-label="a" id="t1-a" style="width:50%" type="text" autocomplete="off"/><input aria-label="b" id="t1-b" style="width:50%" type="text" autocomplete="off"/></span></div></div>
 </div>
 <div style="display:grid;gap:10px">
 <div class="kv" id="t1-kv"></div>
@@ -1369,14 +1369,14 @@ a.btn{text-decoration:none}
 <div aria-label="Données" class="seg" id="t3-mode" role="group"><button aria-pressed="true" data-v="p">Couples x y</button><button aria-pressed="false" data-v="s">Sommes seulement</button></div>
 <div id="t3-pairs-box" style="display:grid;gap:6px"><label class="ctl" for="t3-data">Une observation par ligne : x y</label><textarea id="t3-data" spellcheck="false"></textarea></div>
 <div class="grid2" id="t3-sums-box" style="display:none;gap:8px">
-<label class="ctl">n<input id="t3-n" step="any" type="number"/></label>
-<label class="ctl">Σx<input id="t3-sx" step="any" type="number"/></label>
-<label class="ctl">Σy<input id="t3-sy" step="any" type="number"/></label>
-<label class="ctl">Σx²<input id="t3-sxx" step="any" type="number"/></label>
-<label class="ctl">Σy²<input id="t3-syy" step="any" type="number"/></label>
-<label class="ctl"><select aria-label="Type de la dernière donnée" id="t3-kxy"><option value="sxy">Σxy</option><option value="cov">cov(X, Y)</option></select><input id="t3-sxy" step="any" type="number"/></label>
+<label class="ctl">n<input id="t3-n" type="text" autocomplete="off" inputmode="decimal"/></label>
+<label class="ctl">Σx<input id="t3-sx" type="text" autocomplete="off"/></label>
+<label class="ctl">Σy<input id="t3-sy" type="text" autocomplete="off"/></label>
+<label class="ctl">Σx²<input id="t3-sxx" type="text" autocomplete="off" inputmode="decimal"/></label>
+<label class="ctl">Σy²<input id="t3-syy" type="text" autocomplete="off" inputmode="decimal"/></label>
+<label class="ctl"><select aria-label="Type de la dernière donnée" id="t3-kxy"><option value="sxy">Σxy</option><option value="cov">cov(X, Y)</option></select><input id="t3-sxy" type="text" autocomplete="off"/></label>
 </div>
-<div class="grid2"><label class="ctl">Prévoir ŷ pour x =<input id="t3-x0" step="any" type="number"/></label><label class="ctl">x tel que ŷ =<input id="t3-y0" step="any" type="number"/></label></div>
+<div class="grid2"><label class="ctl">Prévoir ŷ pour x =<input id="t3-x0" type="text" autocomplete="off"/></label><label class="ctl">x tel que ŷ =<input id="t3-y0" type="text" autocomplete="off"/></label></div>
 <label class="chk"><input id="t3-xhat" type="checkbox"/><span>Tracer aussi la droite de X en Y</span></label>
 </div>
 <div style="display:grid;gap:10px">
@@ -1395,7 +1395,7 @@ a.btn{text-decoration:none}
 <label class="ctl" for="t4-data">Une observation par ligne : x y</label>
 <textarea id="t4-data" spellcheck="false"></textarea>
 <div aria-label="Modèle" class="seg" id="t4-model" role="group"><button aria-pressed="false" data-v="lin">a + bx</button><button aria-pressed="true" data-v="exp">Ae<sup>bx</sup></button><button aria-pressed="false" data-v="log">a + b ln x</button><button aria-pressed="false" data-v="pow">Ax<sup>b</sup></button><button aria-pressed="false" data-v="inv">a + b/x</button></div>
-<div class="grid2"><label class="ctl">Prévoir ŷ pour x =<input id="t4-x0" step="any" type="number"/></label><label class="ctl">x tel que ŷ =<input id="t4-y0" step="any" type="number"/></label></div>
+<div class="grid2"><label class="ctl">Prévoir ŷ pour x =<input id="t4-x0" type="text" autocomplete="off"/></label><label class="ctl">x tel que ŷ =<input id="t4-y0" type="text" autocomplete="off"/></label></div>
 <div aria-label="Échelle du graphique" class="seg" id="t4-view" role="group"><button aria-pressed="true" data-v="o">Échelle d'origine</button><button aria-pressed="false" data-v="t">Données transformées</button></div>
 </div>
 <div style="display:grid;gap:10px">
@@ -1592,8 +1592,21 @@ function fr(v, d = 4, trim = true) {
   return (neg ? '−' : '') + ip + (dp ? ',' + dp : '');
 }
 const fx = (v, d) => fr(v, d, false);
-function num(s) { if (s === null || s === undefined) return NaN; s = String(s).trim().replace(/\s/g, '').replace('−', '-').replace(',', '.'); return s === '' ? NaN : Number(s); }
-function nums(line) { return line.replace(/[;\t|]/g, ' ').trim().split(/\s+/).filter(Boolean).map(t => Number(t.replace('−', '-').replace(',', '.'))); }
+// saisies (nombre.js) : une valeur illisible ou une ligne incomplète est signalée, jamais sautée
+const num = s => lireChamp($(s)) ?? NaN;
+const nums = ligne => ligne.split(/[\s;|]+/).filter(Boolean).map(x => { const v = lireNombre(x); if (v === null) throw Error(`« ${x} » n’est pas un nombre.`); return v; });
+function lignes(s, n) {
+  const c = $(s), T = c.value.split('\n'), L = [];
+  T.forEach((l, i) => {
+    try {
+      const r = nums(l); if (!r.length) return;
+      if (n && r.length !== n) { if (r.length < n && c === document.activeElement && !T.slice(i + 1).some(x => x.trim())) return; // dernière ligne en cours de frappe
+        throw Error(`${r.length} valeur${r.length > 1 ? 's' : ''} au lieu de ${n}${r.length > n ? ' (l’espace sépare les valeurs)' : ''}.`); }
+      L.push(r);
+    } catch (e) { refuser(c, (T.length > 1 ? `Ligne ${i + 1}\u00a0: ` : '') + e.message); }
+  });
+  c.removeAttribute('aria-invalid'); return L;
+}
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -2109,9 +2122,9 @@ function t1Run() {
   $$('#t1-type button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === t1type));
   $('#t1-help').textContent = t1type === 'd' ? 'Une valeur par ligne : xᵢ puis son effectif (ou sa fréquence relative)' : 'Une classe par ligne : borne inférieure, borne supérieure, effectif (ou fréquence relative)';
   const rel = $('#t1-kind').value === 'r', round = $('#t1-round').checked, pop = $('#t1-pop').checked;
-  const rows = $('#t1-data').value.split('\n').map(nums).filter(r => r.length >= (t1type === 'd' ? 2 : 3) && r.every(isFinite));
   const kv = $('#t1-kv'), tb = $('#t1-table'), wk = $('#t1-work'), pr = $('#t1-prob');
   const fail = m => { kv.innerHTML = `<div><small>Erreur</small><b class="warn">${m}</b></div>`; tb.innerHTML = ''; wk.innerHTML = ''; pr.innerHTML = ''; t1state = null; t1fig.draw(); };
+  let rows, xv, av, bv; try { rows = lignes('#t1-data', t1type === 'd' ? 2 : 3); xv = num('#t1-x'); av = num('#t1-a'); bv = num('#t1-b'); } catch (e) { return fail(esc(e.message)); }
   if (rows.length < 1) return fail('aucune ligne valide');
   let D;
   if (t1type === 'd') {
@@ -2185,7 +2198,6 @@ function t1Run() {
   wk.innerHTML = w;
   // probabilités
   const Fx = x => { if (D.type === 'c') return Fat(D, x); let s = 0; D.xs.forEach((v, i) => { if (v <= x + 1e-12) s = D.F[i]; }); return s; };
-  const xv = num($('#t1-x').value), av = num($('#t1-a').value), bv = num($('#t1-b').value);
   let ph = '';
   if (isFinite(xv)) ph += `<span class="big">F(${fr(xv)}) = <b>${fr(Fx(xv), 4)}</b> ; part au-delà : ${fr(1 - Fx(xv), 4)}</span>`;
   if (isFinite(av) && isFinite(bv)) { const P = D.type === 'c' ? Fat(D, bv) - Fat(D, av) : sum(D.rel.filter((_, i) => D.xs[i] >= av - 1e-12 && D.xs[i] <= bv + 1e-12)); ph += `<span>P(${fr(av)} ≤ X ≤ ${fr(bv)}) = <b>${fr(P, 4)}</b> (${fr(100 * P, 2)} %)</span>`; }
@@ -2231,10 +2243,10 @@ function t2Load(id) {
   $('#t2-cond').value = p.cond || 'xy'; $('#t2-op').value = p.op || 'eq'; t2Run(p.cv ?? 0);
 }
 function t2Run(cvSel) {
-  const xs = nums($('#t2-x').value), ys = nums($('#t2-y').value), G = $('#t2-grid').value.split('\n').map(nums).filter(r => r.length);
+  const out = $('#t2-out'), kv = $('#t2-kv'), tb = $('#t2-table'), echec = (m, d = '') => { kv.innerHTML = `<div><small>Erreur</small><b class="warn">${m}</b></div>`; out.innerHTML = d; tb.innerHTML = ''; };
+  let xs, ys, G; try { xs = lignes('#t2-x').flat(); ys = lignes('#t2-y').flat(); G = lignes('#t2-grid'); } catch (e) { return echec(esc(e.message)); }
   const xl = $('#t2-xl').value.trim() ? $('#t2-xl').value.split('|').map(s => s.trim()) : xs.map(v => fr(v)), yl = $('#t2-yl').value.trim() ? $('#t2-yl').value.split('|').map(s => s.trim()) : ys.map(v => fr(v));
-  const out = $('#t2-out'), kv = $('#t2-kv'), tb = $('#t2-table');
-  if (!xs.length || !ys.length || G.length !== xs.length || G.some(r => r.length !== ys.length) || G.flat().some(v => !isFinite(v) || v < 0)) { kv.innerHTML = '<div><small>Erreur</small><b class="warn">tableau incohérent</b></div>'; out.innerHTML = `Il faut ${xs.length} lignes de ${ys.length} effectifs.`; tb.innerHTML = ''; return; }
+  if (!xs.length || !ys.length || G.length !== xs.length || G.some(r => r.length !== ys.length) || G.flat().some(v => v < 0)) return echec('tableau incohérent', `Il faut ${xs.length} lignes de ${ys.length} effectifs.`);
   const rt = G.map(r => sum(r)), ct = ys.map((_, j) => sum(G.map(r => r[j]))), n = sum(rt);
   const ox = $('#t2-openx').checked, oy = $('#t2-openy').checked;
   const st = (v, f) => { const m = sum(f.map((c, i) => c * v[i])) / sum(f); const s2 = (sum(f.map((c, i) => c * v[i] * v[i])) - sum(f) * m * m) / (sum(f) - 1); return { m, s: Math.sqrt(s2), sf: sum(f.map((c, i) => c * v[i])), sf2: sum(f.map((c, i) => c * v[i] * v[i])) }; };
@@ -2293,20 +2305,20 @@ function t3Run() {
   $$('#t3-mode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === t3mode));
   $('#t3-pairs-box').style.display = t3mode === 'p' ? 'grid' : 'none'; $('#t3-sums-box').style.display = t3mode === 's' ? 'grid' : 'none';
   const kv = $('#t3-kv'), wk = $('#t3-work'), tb = $('#t3-table');
-  let f, x = null, y = null;
+  const echec = m => { kv.innerHTML = `<div><small>Erreur</small><b class="warn">${m}</b></div>`; wk.innerHTML = tb.innerHTML = ''; t3state = null; t3fig.draw(); };
+  let f, x = null, y = null, rows, S, x0, y0; try { if (t3mode === 'p') rows = lignes('#t3-data', 2); else S = ['n', 'sx', 'sy', 'sxx', 'syy', 'sxy'].map(k => num('#t3-' + k)); x0 = num('#t3-x0'); y0 = num('#t3-y0'); } catch (e) { return echec(esc(e.message)); }
   if (t3mode === 'p') {
-    const rows = $('#t3-data').value.split('\n').map(nums).filter(r => r.length >= 2 && isFinite(r[0]) && isFinite(r[1]));
-    if (rows.length < 3) { kv.innerHTML = '<div><small>Erreur</small><b class="warn">au moins 3 couples</b></div>'; wk.innerHTML = tb.innerHTML = ''; t3state = null; t3fig.draw(); return; }
+    if (rows.length < 3) return echec('au moins 3 couples');
     x = rows.map(r => r[0]); y = rows.map(r => r[1]); f = linfit(x, y);
   } else {
-    const n = num($('#t3-n').value), sx = num($('#t3-sx').value), sy = num($('#t3-sy').value), sxx = num($('#t3-sxx').value), syy = num($('#t3-syy').value), v = num($('#t3-sxy').value);
-    if (![n, sx, sy, sxx, syy, v].every(isFinite) || n < 3) { kv.innerHTML = '<div><small>Erreur</small><b class="warn">sommes incomplètes</b></div>'; wk.innerHTML = tb.innerHTML = ''; t3state = null; t3fig.draw(); return; }
+    const [n, sx, sy, sxx, syy, v] = S;
+    if (!S.every(isFinite) || n < 3) return echec('sommes incomplètes');
     const sxy = $('#t3-kxy').value === 'cov' ? v * (n - 1) + sx * sy / n : v;
     f = fitSums(n, sx, sy, sxx, syy, sxy);
   }
-  if (!(f.Sxx > 0)) { kv.innerHTML = '<div><small>Erreur</small><b class="warn">tous les x sont égaux : b non défini</b></div>'; wk.innerHTML = tb.innerHTML = ''; t3state = null; t3fig.draw(); return; }
-  t3state = { f, x, y };
-  const x0 = num($('#t3-x0').value), y0 = num($('#t3-y0').value), sg = v => v < 0 ? '−' : '+';
+  if (!(f.Sxx > 0)) return echec('tous les x sont égaux : b non défini');
+  t3state = { f, x, y, x0 };
+  const sg = v => v < 0 ? '−' : '+';
   kv.innerHTML = [['b (pente)', fr(f.b, 6), 1], ['a', fr(f.a, 4), 1], ['r_XY', fr(f.r, 4), 1], ['r²', fr(f.r2, 4)], ['cov(X, Y)', fr(f.cov, 4)], ['s_X', fr(f.sX, 4)], ['s_Y', fr(f.sY, 4)], ['x̂ = c + dy', `${fr(f.c, 4)} ${sg(f.d)} ${fr(Math.abs(f.d), 4)} y`]]
     .concat(isFinite(x0) ? [[`ŷ pour x = ${fr(x0)}`, fr(f.a + f.b * x0, 4), 1]] : []).concat(isFinite(y0) && f.b ? [[`x pour ŷ = ${fr(y0)}`, fr((y0 - f.a) / f.b, 4)]] : [])
     .map(([k, v, h]) => `<div class="${h ? 'hi' : ''}"><small>${k.replace('_XY', '<sub>XY</sub>').replace('_X', '<sub>X</sub>').replace('_Y', '<sub>Y</sub>')}</small><b>${v}</b></div>`).join('');
@@ -2332,7 +2344,7 @@ function t3Run() {
 }
 function t3Draw(W, H) {
   if (!t3state || !t3state.x) return t3state ? T(W / 2, H / 2, 'Mode « sommes » : pas de nuage à tracer', `fill:${C.i3}`, 'middle') : '';
-  const { f, x, y } = t3state, x0 = num($('#t3-x0').value);
+  const { f, x, y, x0 } = t3state;
   let xr = [Math.min(...x), Math.max(...x)]; if (isFinite(x0) && Math.abs(x0 - f.mx) < 6 * (xr[1] - xr[0])) xr = [Math.min(xr[0], x0), Math.max(xr[1], x0)];
   const dx = (xr[1] - xr[0]) || 1; xr = [xr[0] - dx * 0.08, xr[1] + dx * 0.08];
   const yv = [...y, f.a + f.b * xr[0], f.a + f.b * xr[1]], ylo = Math.min(...yv), yhi = Math.max(...yv), dy = (yhi - ylo) || 1;
@@ -2370,15 +2382,15 @@ function t4Load(id) { const p = P4[id]; if (!p) return; $('#t4-preset').value = 
 function t4Run() {
   $$('#t4-model button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === t4m));
   $$('#t4-view button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === t4view));
-  const rows = $('#t4-data').value.split('\n').map(nums).filter(r => r.length >= 2 && isFinite(r[0]) && isFinite(r[1]));
-  const kv = $('#t4-kv'), wk = $('#t4-work'), cmp = $('#t4-cmp'), Md = MODELS[t4m];
+  const kv = $('#t4-kv'), wk = $('#t4-work'), cmp = $('#t4-cmp'), Md = MODELS[t4m], echec = m => { kv.innerHTML = `<div><small>Erreur</small><b class="warn">${m}</b></div>`; wk.innerHTML = ''; t4state = null; t4fig.draw(); };
+  let rows, x0, y0; try { rows = lignes('#t4-data', 2); x0 = num('#t4-x0'); y0 = num('#t4-y0'); } catch (e) { cmp.innerHTML = ''; return echec(esc(e.message)); }
   const x = rows.map(r => r[0]), y = rows.map(r => r[1]);
   const bad = rows.some(r => !Md.ok(r[0], r[1]));
-  if (rows.length < 3 || bad) { kv.innerHTML = `<div><small>Erreur</small><b class="warn">${rows.length < 3 ? 'au moins 3 couples' : 'modèle impossible : ln ou 1/x non définis pour certaines valeurs'}</b></div>`; wk.innerHTML = ''; t4state = null; t4fig.draw(); }
+  if (rows.length < 3 || bad) echec(rows.length < 3 ? 'au moins 3 couples' : 'modèle impossible : ln ou 1/x non définis pour certaines valeurs');
   else {
     const tx = x.map(Md.tx), ty = y.map(Md.ty), f = linfit(tx, ty), A = Math.exp(f.a);
-    t4state = { x, y, tx, ty, f, m: t4m };
-    const x0 = num($('#t4-x0').value), y0 = num($('#t4-y0').value), back = t4m === 'exp' || t4m === 'pow';
+    t4state = { x, y, tx, ty, f, m: t4m, x0 };
+    const back = t4m === 'exp' || t4m === 'pow';
     const eq = { lin: `ŷ = ${fr(f.a, 4)} ${f.b < 0 ? '−' : '+'} ${fr(Math.abs(f.b), 6)} x`, exp: `ŷ = ${fr(A, 6)} · e^(${fr(f.b, 6)} x)`, log: `ŷ = ${fr(f.a, 4)} ${f.b < 0 ? '−' : '+'} ${fr(Math.abs(f.b), 4)} ln x`, pow: `ŷ = ${fr(A, 4)} · x^${fr(f.b, 4)}`, inv: `ŷ = ${fr(f.a, 4)} ${f.b < 0 ? '−' : '+'} ${fr(Math.abs(f.b), 4)} / x` }[t4m];
     const sci = v => { if (v >= 1e-3) return M.n(fr(v, 6)); const [m, e] = v.toExponential(4).split('e'); return M.r(M.n(fr(+m, 4)), M.o('×'), M.sup(M.n(10), M.n(String(+e).replace('-', '−')))); };
     const Aexp = M.m(sci(A));
@@ -2407,7 +2419,7 @@ function t4Run() {
 }
 function t4Draw(W, H) {
   if (!t4state) return '';
-  const { x, y, tx, ty, f, m } = t4state;
+  const { x, y, tx, ty, f, m, x0 } = t4state;
   if (t4view === 't') {
     const xr = [Math.min(...tx), Math.max(...tx)], yr = [Math.min(...ty), Math.max(...ty)], dx = (xr[1] - xr[0]) || 1, dy = (yr[1] - yr[0]) || 1;
     const A = frame({ W, H, x: [xr[0] - dx * 0.08, xr[1] + dx * 0.08], y: [yr[0] - dy * 0.1, yr[1] + dy * 0.1], m: { l: 58, b: 32 }, xl: MODELS[m].xl, yl: MODELS[m].yl, thin: true });
@@ -2415,7 +2427,6 @@ function t4Draw(W, H) {
     tx.forEach((v, i) => s += Ci(A.X(v), A.Y(ty[i]), 4.5, `fill:${C.b}`));
     return s;
   }
-  const x0 = num($('#t4-x0').value);
   let xr = [Math.min(...x), Math.max(...x)]; if (isFinite(x0) && MODELS[m].ok(x0, 1)) xr = [Math.min(xr[0], x0), Math.max(xr[1], x0)];
   const dx = (xr[1] - xr[0]) || 1; let lo = xr[0] - dx * 0.05, hi = xr[1] + dx * 0.05; if (m !== 'lin' && m !== 'exp') lo = Math.max(lo, xr[0] * 0.9);
   const pts = []; for (let k = 0; k <= 120; k++) { const xv = lo + (hi - lo) * k / 120; if (MODELS[m].ok(xv, 1)) pts.push([xv, predict(m, f, xv)]); }
@@ -2705,7 +2716,7 @@ function init() {
   $('#t1-preset').addEventListener('change', e => t1Load(e.target.value));
   $('#t1-type').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { t1type = b.dataset.v; t1Run(); } });
   ['#t1-data', '#t1-x', '#t1-a', '#t1-b'].forEach(s => $(s).addEventListener('input', t1Run));
-  ['#t1-kind', '#t1-round', '#t1-pop'].forEach(s => $(s).addEventListener('change', t1Run));
+  ['#t1-data', '#t1-kind', '#t1-round', '#t1-pop'].forEach(s => $(s).addEventListener('change', t1Run));
   $('#t2-preset').addEventListener('change', e => t2Load(e.target.value));
   ['#t2-x', '#t2-xl', '#t2-y', '#t2-yl', '#t2-grid'].forEach(s => $(s).addEventListener('input', () => t2Run()));
   ['#t2-openy', '#t2-openx', '#t2-op', '#t2-cv'].forEach(s => $(s).addEventListener('change', () => t2Run()));
@@ -2713,11 +2724,11 @@ function init() {
   $('#t3-preset').addEventListener('change', e => t3Load(e.target.value));
   $('#t3-mode').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { t3mode = b.dataset.v; t3Run(); } });
   ['#t3-data', '#t3-n', '#t3-sx', '#t3-sy', '#t3-sxx', '#t3-syy', '#t3-sxy', '#t3-x0', '#t3-y0'].forEach(s => $(s).addEventListener('input', t3Run));
-  ['#t3-kxy', '#t3-xhat'].forEach(s => $(s).addEventListener('change', t3Run));
+  ['#t3-data', '#t3-kxy', '#t3-xhat'].forEach(s => $(s).addEventListener('change', t3Run));
   $('#t4-preset').addEventListener('change', e => t4Load(e.target.value));
   $('#t4-model').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { t4m = b.dataset.v; t4Run(); } });
   $('#t4-view').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { t4view = b.dataset.v; t4Run(); } });
-  ['#t4-data', '#t4-x0', '#t4-y0'].forEach(s => $(s).addEventListener('input', t4Run));
+  ['#t4-data', '#t4-x0', '#t4-y0'].forEach(s => $(s).addEventListener('input', t4Run)); $('#t4-data').addEventListener('change', t4Run);
   safe(() => t1Load('d:libraire')); safe(() => t2Load('j:menages')); safe(() => t3Load('r:bruit')); safe(() => t4Load('n:usa'));
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-load]'); if (!b) return;

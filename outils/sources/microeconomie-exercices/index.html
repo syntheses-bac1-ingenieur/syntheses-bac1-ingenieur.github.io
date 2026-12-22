@@ -83,7 +83,7 @@ footer{margin-top:30px;font-size:.85rem;color:var(--mut)}
 <p class="sub">Chapitres 1 à 7 · calculs et graphiques · corrigés cachés · projet imaginé par Erkan</p>
 <div class="warn"><b>Attention :</b> ce syllabus peut contenir des erreurs malgré la relecture. Reste attentif et, si tu en repères une, contacte Erkan sur Instagram <b>@krtl.erkan</b>.</div>
 <div class="how"><p><b>Comment l’utiliser :</b> commence par les <b>gammes</b> (petits calculs, une compétence à la fois), puis passe aux <b>exercices complets</b>. Les énoncés sont nouveaux : ils ne reprennent pas ceux des TP ni du syllabus, mais n’utilisent que les notions du cours.</p>
-<p>Écris ta réponse (sauvegardée sur cet appareil) ou travaille sur feuille, puis ouvre la solution détaillée. Pour les graphiques : prix (ou €) en ordonnée, quantités en abscisse.</p>
+<p>Écris ta réponse ou travaille sur feuille, puis ouvre la solution détaillée. Tes réponses restent seulement dans ce navigateur, et Safari les efface après sept jours d’utilisation sans visite du site : copie ailleurs celles que tu veux garder. Pour les graphiques : prix (ou €) en ordonnée, quantités en abscisse.</p>
 <p class="noprint" id="paper"><b>Version papier :</b> le bouton « Imprimer » donne les énoncés avec de l’espace pour écrire, et tous les corrigés regroupés à la fin.</p></div>
 <nav class="chips"><a href="#ch1">Ch. 1</a><a href="#ch2">Ch. 2</a><a href="#ch3">Ch. 3</a><a href="#ch4">Ch. 4</a><a href="#ch5">Ch. 5</a><a href="#ch6">Ch. 6</a><a href="#ch7">Ch. 7</a><button id="hideall" type="button">Tout masquer</button><button id="print" type="button">Imprimer</button></nav>
 <section class="ch" id="ch1">
@@ -1823,14 +1823,14 @@ footer{margin-top:30px;font-size:.85rem;color:var(--mut)}
 <footer>Syllabus construit uniquement à partir des supports du cours d’Introduction à la microéconomie (slides des chapitres 1 à 7, TP et syllabus d’exercices). Origine de tous les exercices : Entraînement.</footer>
 </div><script>
 (function(){
- var S={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+ var S={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}}};
  var P='micro-syl-';
  document.querySelectorAll('button.show').forEach(function(b){
   b.addEventListener('click',function(){var s=b.nextElementSibling;var o=s.hidden;s.hidden=!o;b.setAttribute('aria-expanded',o);b.textContent=o?'Masquer la solution':'Voir la solution';});
  });
  document.querySelectorAll('textarea').forEach(function(t){
   var v=S.get(P+t.id); if(v) t.value=v;
-  t.addEventListener('input',function(){S.set(P+t.id,t.value)});
+  t.addEventListener('input',function(){sauver(P+t.id,t.value,t)});
  });
  function score(){
   document.querySelectorAll('.sc').forEach(function(sc){
@@ -1842,7 +1842,7 @@ footer{margin-top:30px;font-size:.85rem;color:var(--mut)}
  document.querySelectorAll('.ok,.mast').forEach(function(c){
   var k=P+(c.classList.contains('ok')?'ok-'+c.dataset.ex:'m-'+c.dataset.ch);
   c.checked=S.get(k)==='1';
-  c.addEventListener('change',function(){S.set(k,c.checked?'1':'0');score()});
+  c.addEventListener('change',function(){sauver(k,c.checked?'1':'0',c);score()});
  });
  score();
  var hide=document.getElementById('hideall');

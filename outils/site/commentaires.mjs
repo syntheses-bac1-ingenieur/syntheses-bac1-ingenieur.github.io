@@ -33,7 +33,7 @@ export default {
 .ch{display:grid;gap:.45rem;margin:0;padding:0;border:0;min-width:0}.ch>label,.ch>legend,.tri label{padding:0;font-size:.9375rem;font-weight:620}
 .type{display:flex;flex-wrap:wrap;gap:.45rem}.type legend{margin-bottom:.45rem}.type label{position:relative;cursor:pointer}.type input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.type span{display:grid;place-items:center;min-height:2.75rem;padding:.35rem 1rem;border:1px solid var(--filet-2);border-radius:var(--r-s);font-size:.9688rem;font-weight:560;transition:background-color .14s ease,border-color .14s ease,color .14s ease,transform .14s var(--sortie)}.type label:active span{transform:scale(.97)}.type input:checked+span{background:var(--encre);border-color:var(--encre);color:var(--papier)}.type input:focus-visible+span{outline:2px solid var(--vert);outline-offset:3px}
 @media(hover:hover) and (pointer:fine){.type label:hover input:not(:checked)+span{border-color:var(--encre)}}
-.ecrire textarea{min-height:10rem;resize:vertical;line-height:1.5}.ecrire textarea[aria-invalid=true]{border-color:var(--rouge)}
+.ecrire textarea{min-height:10rem;resize:vertical;line-height:1.5}
 .aide{font-size:.9062rem;line-height:1.5;color:var(--encre-2);max-width:34rem}.faute{font-size:.9375rem;font-weight:600;color:var(--rouge)}
 .ecrire .btn{justify-self:start}.ecrire .btn+.aide{margin-top:-.85rem}.etat-f{font-weight:600;color:var(--ok)}.etat-f:empty{display:none}
 .fil{min-width:0}

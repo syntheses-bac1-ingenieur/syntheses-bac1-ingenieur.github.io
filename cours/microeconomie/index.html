@@ -9,9 +9,9 @@
 <meta name="theme-color" content="#0b0d0c">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Synthèses de Bac 1 · Ingénieur de gestion"><meta property="og:title" content="Introduction à la microéconomie · Synthèses Bac 1 IG"><meta property="og:description" content="Synthèse interactive d’introduction à la microéconomie, bac 1 ingénieur de gestion : offre et demande, élasticités, coûts, profit, monopole, théorie des jeux, consommateur. Graphiques à manipuler, exercices et QCM corrigés."><meta property="og:url" content="https://syntheses-bac1-ingenieur.github.io/cours/microeconomie/"><meta property="og:image" content="https://syntheses-bac1-ingenieur.github.io/assets/partage.png"><meta property="og:locale" content="fr_BE">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/icone-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="/assets/icone-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Synthèses">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/icone-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/icone-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="/assets/icone-1024.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Synthèses">
 <link rel="preload" href="/assets/polices/synthese-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=b4de5e93"><link rel="stylesheet" href="/cours/microeconomie/page.css?v=b4de5e93">
+<link rel="stylesheet" href="/assets/site.css?v=fb126a0d"><link rel="stylesheet" href="/cours/microeconomie/page.css?v=fb126a0d">
 <script>try{localStorage.getItem('s-theme')==='nuit'&&(document.documentElement.dataset.theme='nuit')}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Synthèses","item":"https://syntheses-bac1-ingenieur.github.io/"},{"@type":"ListItem","position":2,"name":"Introduction à la microéconomie","item":"https://syntheses-bac1-ingenieur.github.io/cours/microeconomie/"}]}</script>
 </head>
@@ -1124,6 +1124,34 @@
 </main>
 <footer class="pied"><div class="col"><p>Synthèse basée uniquement sur les supports du cours (slides, TP, notes de cours), sans recherche en ligne. Les erreurs repérées dans les supports sont signalées.</p><p>Sources : diapos du cours « Introduction à la microéconomie » (chapitres 1 à 7, dont tes photos annotées du chapitre 7), rappels de TP (V. Fays et T. Staron), remédiation du chapitre 2 (C. Demoustier) et syllabus de TP 2026-2027. Les exercices du chapitre 7 sont des exercices d'entraînement : aucun exercice de TP pour ce chapitre ne faisait partie des fichiers fournis.</p><p>Projet imaginé et tenu à jour par <b>Erkan</b>.</p><nav aria-label="Pied de page"><a href="/">Toutes les synthèses</a><a href="/videos/">Vidéos</a><a href="/commentaires/?page=microeconomie">Commentaires</a><button type="button" data-theme-bascule>Lecture de nuit</button></nav></div></footer>
 </div>
+<script>
+/* Lecture des nombres tapés à la main, commune à toutes les pages qui calculent. Essai : node outils/essais/nombre.mjs
+   Acceptés : espaces des milliers, virgule ou point décimal, « % », « € », vrai signe moins (−).
+   « 12.000 » vaut douze mille dans les cours qui écrivent ainsi leurs milliers (milliers = true : comptabilité, droit).
+   Ailleurs il peut se lire 12000 ou 12 : la page le dit au lieu de deviner. */
+function lireNombre(texte, milliers) {
+  const brut = String(texte ?? '').trim();
+  let t = brut.replace(/^€\s*|\s*[€%]$/g, '').replace(/[−–]/g, '-').replace(/^([-+])\s+/, '$1').replace(/(\d)\s(?=\d{3}(?!\d))/g, '$1');
+  if (!t) return null;
+  if (/^[-+]?[1-9]\d{0,2}(\.\d{3})+(,\d*)?$/.test(t)) {
+    if (!milliers && /^[^.]+\.\d+$/.test(t)) throw Error(`«\u00a0${brut}\u00a0» peut se lire ${t.replace('.', '')} ou ${t.replace('.', ',')}\u00a0: écrire l’un des deux.`);
+    t = t.replace(/\./g, '');
+  }
+  t = t.replace(',', '.');
+  if (!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t) || !isFinite(t)) throw Error(`«\u00a0${brut.slice(0, 40)}\u00a0» n’est pas un nombre.`);
+  return Number(t);
+}
+// un champ refusé est marqué, et l'erreur sait de quel champ elle vient
+function refuser(champ, message) { champ.setAttribute('aria-invalid', 'true'); throw Object.assign(Error(message), { champ }); }
+// pendant la frappe, « 12 00 » ou un signe seul sont des nombres en cours d'écriture, pas des erreurs
+function lireChamp(champ, milliers) {
+  let v; try { v = lireNombre(champ.value.replace(/\s/g, '').replace(/^[-+−–]$/, ''), milliers); } catch (e) { refuser(champ, e.message); }
+  champ.removeAttribute('aria-invalid'); return v;
+}
+function direErreur(sortie, message) { if (sortie.textContent === message) return; const p = document.createElement('p'); p.className = 'illisible'; if (!sortie.closest('[aria-live]')) p.setAttribute('role', 'alert'); p.textContent = message; sortie.replaceChildren(p); }
+// une saisie illisible prend la place du résultat : jamais un résultat faux, jamais l'ancien
+const garder = (calcul, sortie) => () => { try { calcul(); } catch (e) { if (!e.champ) throw e; direErreur(sortie, e.message); } };
+</script>
 <script>(function () {
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var navh = function () { var n = document.querySelector('.topbar'); return n ? n.offsetHeight : 0; };
@@ -1422,9 +1450,9 @@ function cbC(host, text, val, on) {
 function numC(host, label, val, on) {
   const id = 'n' + (++uid); const w = el('label', 'num'); w.htmlFor = id; w.append(document.createTextNode(label));
   const i = el('input'); i.type = 'text'; i.id = id; i.inputMode = 'decimal'; i.autocomplete = 'off'; i.value = String(val).replace('.', ',');
-  i.addEventListener('input', () => on(parseFloat(String(i.value).replace(/\s/g, '').replace(',', '.'))));
+  i.addEventListener('input', () => { let v = NaN, er = ''; try { v = lireChamp(i) ?? NaN; } catch (e) { er = e.message; } on(v); if (er) direErreur($('.out', host.closest('[data-w]')), er); });
   w.append(i); host.append(w);
-  return { set(v) { i.value = String(v).replace('.', ','); }, el: i };
+  return { set(v) { i.value = String(v).replace('.', ','); i.removeAttribute('aria-invalid'); }, el: i };
 }
 function parts(fig) { return { plot: $('.plot', fig), plot2: $('.p2', fig), ctrls: $('.ctrls', fig), out: $('.out', fig) }; }
 function hlRow(key, q) { const t = document.querySelector(`table[data-hl="${key}"]`); if (!t) return; $$('tr[data-q]', t).forEach(r => r.classList.toggle('hl', r.dataset.q === String(q))); }
@@ -2898,6 +2926,6 @@ show(location.hash);
 })();
 </script>
 <script>(()=>{const maj=()=>document.querySelectorAll('#accueil [data-ch]').forEach(l=>{const c=document.querySelector('[data-k-done="'+l.dataset.ch+'"]');l.querySelector('.etat').textContent=c&&c.checked?'maîtrisé':''});addEventListener('hashchange',maj);maj()})()</script>
-<script src="/assets/site.js?v=b4de5e93" defer></script>
+<script src="/assets/site.js?v=fb126a0d" defer></script>
 </body>
 </html>

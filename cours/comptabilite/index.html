@@ -9,9 +9,9 @@
 <meta name="theme-color" content="#0b0d0c">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Synthèses de Bac 1 · Ingénieur de gestion"><meta property="og:title" content="Comptabilité générale 1 · Synthèses Bac 1 IG"><meta property="og:description" content="Synthèse interactive de comptabilité générale 1, bac 1 ingénieur de gestion : bilan, journal, TVA, stocks, salaires, immobilisés, fin d’exercice. Écritures types, exercices corrigés, quiz et calculateurs."><meta property="og:url" content="https://syntheses-bac1-ingenieur.github.io/cours/comptabilite/"><meta property="og:image" content="https://syntheses-bac1-ingenieur.github.io/assets/partage.png"><meta property="og:locale" content="fr_BE">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/icone-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="/assets/icone-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Synthèses">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/icone-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/icone-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="/assets/icone-1024.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Synthèses">
 <link rel="preload" href="/assets/polices/synthese-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=b4de5e93"><link rel="stylesheet" href="/cours/comptabilite/page.css?v=b4de5e93">
+<link rel="stylesheet" href="/assets/site.css?v=fb126a0d"><link rel="stylesheet" href="/cours/comptabilite/page.css?v=fb126a0d">
 <script>try{localStorage.getItem('s-theme')==='nuit'&&(document.documentElement.dataset.theme='nuit')}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Synthèses","item":"https://syntheses-bac1-ingenieur.github.io/"},{"@type":"ListItem","position":2,"name":"Comptabilité générale 1","item":"https://syntheses-bac1-ingenieur.github.io/cours/comptabilite/"}]}</script>
 </head>
@@ -725,10 +725,10 @@
 </div></details>
 </article></div><div class="k-panel" hidden="" id="ch4-calc" role="tabpanel"><p class="k-small k-mute" style="margin:4px 0 4px">1 outil · utilise-les aussi pour vérifier tes réponses aux exercices</p><h3 class="k-psub" id="ch4-tl">Calculateur de facture et d'écritures TVA</h3><div class="tool">
 <div class="fields">
-<label for="tv-brut">Prix brut HTVA<input id="tv-brut" inputmode="decimal" min="0" step="0.01" type="number" value="2500"/></label>
-<label for="tv-rem">Remise immédiate %<input id="tv-rem" inputmode="decimal" max="100" min="0" step="0.01" type="number" value="0"/></label>
-<label for="tv-frais">Frais accessoires HTVA<input id="tv-frais" inputmode="decimal" min="0" step="0.01" type="number" value="0"/></label>
-<label for="tv-esc">Escompte %<input id="tv-esc" inputmode="decimal" max="100" min="0" step="0.01" type="number" value="2"/></label>
+<label for="tv-brut">Prix brut HTVA<input id="tv-brut" type="text" autocomplete="off" inputmode="decimal" value="2500"/></label>
+<label for="tv-rem">Remise immédiate %<input id="tv-rem" type="text" autocomplete="off" inputmode="decimal" value="0"/></label>
+<label for="tv-frais">Frais accessoires HTVA<input id="tv-frais" type="text" autocomplete="off" inputmode="decimal" value="0"/></label>
+<label for="tv-esc">Escompte %<input id="tv-esc" type="text" autocomplete="off" inputmode="decimal" value="2"/></label>
 <label for="tv-taux">Taux de TVA<select id="tv-taux"><option selected="" value="21">21 %</option><option value="12">12 %</option><option value="6">6 %</option><option value="0">0 %</option></select></label>
 <label for="tv-cpt">Compte de l'achat<select id="tv-cpt"><option selected="" value="604|Achats de marchandises">604 marchandises</option><option value="600|Achats de matières premières">600 matières premières</option><option value="612|Fournitures faites à l'entreprise">612 fournitures</option><option value="613|Rétributions de tiers">613 rétributions de tiers</option></select></label>
 </div>
@@ -897,8 +897,8 @@
 </div></details>
 </article></div><div class="k-panel" hidden="" id="ch5-calc" role="tabpanel"><p class="k-small k-mute" style="margin:4px 0 4px">2 outils · utilise-les aussi pour vérifier tes réponses aux exercices</p><h3 class="k-psub" id="ch5-sim">Simulateur de stock : fiche, variation et écriture</h3><div class="tool" id="stk">
 <div class="fields">
-<label for="stk-siq">Stock initial (quantité)<input id="stk-siq" inputmode="decimal" min="0" step="1" type="number" value="200"/></label>
-<label for="stk-sip">Stock initial (PU)<input id="stk-sip" inputmode="decimal" min="0" step="0.01" type="number" value="100"/></label>
+<label for="stk-siq">Stock initial (quantité)<input id="stk-siq" type="text" autocomplete="off" inputmode="decimal" value="200"/></label>
+<label for="stk-sip">Stock initial (PU)<input id="stk-sip" type="text" autocomplete="off" inputmode="decimal" value="100"/></label>
 <label for="stk-m">Fiche détaillée<select id="stk-m"><option value="LIFO">LIFO</option><option selected="" value="FIFO">FIFO</option><option value="PMP">PMP</option></select></label>
 </div>
 <div class="tw"><table id="stk-tab"><thead><tr><th>Mouvement</th><th class="n">Quantité</th><th class="n">Prix unitaire (achat ou vente)</th><th></th></tr></thead><tbody id="stk-rows"></tbody></table></div>
@@ -907,10 +907,10 @@
 </div><h3 class="k-psub" id="ch5-sal">Calculateur de salaires et d'écriture</h3><div class="tool" id="sal">
 <div class="fields">
 <label for="sal-t">Taille de l'entreprise<select id="sal-t"><option value="0">1 à 9 travailleurs</option><option selected="" value="1">10 travailleurs et plus</option></select></label>
-<label for="sal-o">Brut total des ouvriers<input id="sal-o" inputmode="decimal" min="0" step="0.01" type="number" value="0"/></label>
-<label for="sal-e">Brut total des employés<input id="sal-e" inputmode="decimal" min="0" step="0.01" type="number" value="4000"/></label>
-<label for="sal-pp">Précompte professionnel %<input id="sal-pp" inputmode="decimal" max="60" min="0" step="0.01" type="number" value="35"/></label>
-<label for="sal-a">Assurances et divers (total)<input id="sal-a" inputmode="decimal" min="0" step="0.01" type="number" value="40"/></label>
+<label for="sal-o">Brut total des ouvriers<input id="sal-o" type="text" autocomplete="off" inputmode="decimal" value="0"/></label>
+<label for="sal-e">Brut total des employés<input id="sal-e" type="text" autocomplete="off" inputmode="decimal" value="4000"/></label>
+<label for="sal-pp">Précompte professionnel %<input id="sal-pp" type="text" autocomplete="off" inputmode="decimal" value="35"/></label>
+<label for="sal-a">Assurances et divers (total)<input id="sal-a" type="text" autocomplete="off" inputmode="decimal" value="40"/></label>
 </div>
 <div class="row" style="margin-top:10px"><button data-sal="cours" type="button">Exemple du cours</button><button data-sal="mei" type="button">MEI (TP 23)</button><button data-sal="sod" type="button">SODECO (TP 24)</button><button data-sal="duf" type="button">Dufour (5.5)</button></div>
 <div class="out" id="sal-out"></div>
@@ -1086,12 +1086,12 @@
 </div></details>
 </article></div><div class="k-panel" hidden="" id="ch6-calc" role="tabpanel"><p class="k-small k-mute" style="margin:4px 0 4px">1 outil · utilise-les aussi pour vérifier tes réponses aux exercices</p><h3 class="k-psub" id="ch6-tl">Calculateur : tableau d'amortissement et revente</h3><div class="tool" id="am">
 <div class="fields">
-<label for="am-va">Valeur d'acquisition<input id="am-va" inputmode="decimal" min="0" step="0.01" type="number" value="50000"/></label>
-<label for="am-n">Durée (années)<input id="am-n" inputmode="numeric" max="50" min="1" step="1" type="number" value="5"/></label>
+<label for="am-va">Valeur d'acquisition<input id="am-va" type="text" autocomplete="off" inputmode="decimal" value="50000"/></label>
+<label for="am-n">Durée (années)<input id="am-n" type="text" autocomplete="off" inputmode="decimal" value="5"/></label>
 <label for="am-m">Méthode<select id="am-m"><option value="L">Linéaire</option><option value="S">SOFTY</option><option value="D">Dégressif (double declining)</option></select></label>
 <label for="am-b">Type de bien<select id="am-b"><option value="2210|2219|Constructions">Constructions (2210 / 2219)</option><option value="2300|2309|Installations">Installations (2300 / 2309)</option><option value="2310|2319|Machines">Machines (2310 / 2319)</option><option value="2400|2409|Mobilier">Mobilier (2400 / 2409)</option><option value="2410|2419|Matériel roulant">Matériel roulant (2410 / 2419)</option><option selected="" value="2420|2429|Matériel informatique">Matériel informatique (2420 / 2429)</option></select></label>
-<label for="am-k">Revente au début de l'année N +<input id="am-k" inputmode="numeric" min="0" step="1" type="number" value="3"/></label>
-<label for="am-p">Prix de revente HTVA<input id="am-p" inputmode="decimal" min="0" step="0.01" type="number" value="15000"/></label>
+<label for="am-k">Revente au début de l'année N +<input id="am-k" type="text" autocomplete="off" inputmode="decimal" value="3"/></label>
+<label for="am-p">Prix de revente HTVA<input id="am-p" type="text" autocomplete="off" inputmode="decimal" value="15000"/></label>
 <label for="am-t">TVA sur la revente<select id="am-t"><option selected="" value="21">21 %</option><option value="0">0 % (immeuble existant)</option></select></label>
 </div>
 <div class="out" id="am-out"></div>
@@ -1360,23 +1360,23 @@
 </div></details>
 </article></div><div class="k-panel" hidden="" id="ch7-calc" role="tabpanel"><p class="k-small k-mute" style="margin:4px 0 4px">2 outils · utilise-les aussi pour vérifier tes réponses aux exercices</p><h3 class="k-psub" id="ch7-tl">Calculateur de régularisation au prorata</h3><div class="tool" id="rg">
 <div class="fields">
-<label for="rg-mt">Montant pour toute la période<input id="rg-mt" inputmode="decimal" min="0" step="0.01" type="number" value="3000"/></label>
+<label for="rg-mt">Montant pour toute la période<input id="rg-mt" type="text" autocomplete="off" inputmode="decimal" value="3000"/></label>
 <label for="rg-deb">La période commence en<select id="rg-deb"></select></label>
-<label for="rg-dur">Durée de la période (mois)<input id="rg-dur" inputmode="numeric" max="60" min="1" step="1" type="number" value="12"/></label>
+<label for="rg-dur">Durée de la période (mois)<input id="rg-dur" type="text" autocomplete="off" inputmode="decimal" value="12"/></label>
 <label for="rg-sit">Situation au 31/12/N<select id="rg-sit"><option selected="" value="490">Charge déjà payée ou enregistrée</option><option value="493">Produit déjà perçu ou enregistré</option><option value="492">Charge à payer plus tard (terme échu)</option><option value="491">Produit à percevoir plus tard (terme échu)</option></select></label>
 <label for="rg-cpt">Compte de charge ou de produit<input id="rg-cpt" type="text" value="617 Assurances"/></label>
 </div>
 <div class="out" id="rg-out"></div>
 </div><h3 class="k-psub" id="ch7-ta">Calculateur d'affectation</h3><div class="tool" id="af">
 <div class="fields">
-<label for="af-res">Résultat de l'exercice après impôts<input id="af-res" inputmode="decimal" step="0.01" type="number" value="5000"/></label>
-<label for="af-rep">Report de l'exercice précédent (perte en négatif)<input id="af-rep" inputmode="decimal" step="0.01" type="number" value="-3000"/></label>
-<label for="af-cap">Capital (SA)<input id="af-cap" inputmode="decimal" min="0" step="0.01" type="number" value="100000"/></label>
-<label for="af-rlx">Réserve légale déjà constituée<input id="af-rlx" inputmode="decimal" min="0" step="0.01" type="number" value="0"/></label>
-<label for="af-rl">Dotation à la réserve légale<input id="af-rl" inputmode="decimal" min="0" step="0.01" type="number" value="100"/></label>
-<label for="af-ar">Autres réserves<input id="af-ar" inputmode="decimal" min="0" step="0.01" type="number" value="0"/></label>
-<label for="af-div">Dividendes bruts<input id="af-div" inputmode="decimal" min="0" step="0.01" type="number" value="400"/></label>
-<label for="af-pm">Précompte mobilier %<input id="af-pm" inputmode="decimal" max="100" min="0" step="0.01" type="number" value="30"/></label>
+<label for="af-res">Résultat de l'exercice après impôts<input id="af-res" type="text" autocomplete="off" value="5000"/></label>
+<label for="af-rep">Report de l'exercice précédent (perte en négatif)<input id="af-rep" type="text" autocomplete="off" value="-3000"/></label>
+<label for="af-cap">Capital (SA)<input id="af-cap" type="text" autocomplete="off" inputmode="decimal" value="100000"/></label>
+<label for="af-rlx">Réserve légale déjà constituée<input id="af-rlx" type="text" autocomplete="off" inputmode="decimal" value="0"/></label>
+<label for="af-rl">Dotation à la réserve légale<input id="af-rl" type="text" autocomplete="off" inputmode="decimal" value="100"/></label>
+<label for="af-ar">Autres réserves<input id="af-ar" type="text" autocomplete="off" inputmode="decimal" value="0"/></label>
+<label for="af-div">Dividendes bruts<input id="af-div" type="text" autocomplete="off" inputmode="decimal" value="400"/></label>
+<label for="af-pm">Précompte mobilier %<input id="af-pm" type="text" autocomplete="off" inputmode="decimal" value="30"/></label>
 </div>
 <div class="row" style="margin-top:10px"><button id="af-min" type="button">Appliquer le minimum légal</button><button data-af="ver" type="button">Vermeulen (TP 39)</button><button data-af="dev" type="button">Devlaque (TP 40)</button><button data-af="hor" type="button">Horizon (7.8)</button></div>
 <div class="out" id="af-out"></div>
@@ -1409,6 +1409,34 @@
 </main>
 <footer class="pied"><div class="col"><p>Synthèse basée uniquement sur les supports du cours (slides, syllabus, TP et correctifs), sans recherche en ligne. Les erreurs repérées dans les supports sont signalées.</p><p>Projet imaginé et tenu à jour par <b>Erkan</b>.</p><nav aria-label="Pied de page"><a href="/">Toutes les synthèses</a><a href="/videos/">Vidéos</a><a href="/commentaires/?page=comptabilite">Commentaires</a><button type="button" data-theme-bascule>Lecture de nuit</button></nav></div></footer>
 </div>
+<script>
+/* Lecture des nombres tapés à la main, commune à toutes les pages qui calculent. Essai : node outils/essais/nombre.mjs
+   Acceptés : espaces des milliers, virgule ou point décimal, « % », « € », vrai signe moins (−).
+   « 12.000 » vaut douze mille dans les cours qui écrivent ainsi leurs milliers (milliers = true : comptabilité, droit).
+   Ailleurs il peut se lire 12000 ou 12 : la page le dit au lieu de deviner. */
+function lireNombre(texte, milliers) {
+  const brut = String(texte ?? '').trim();
+  let t = brut.replace(/^€\s*|\s*[€%]$/g, '').replace(/[−–]/g, '-').replace(/^([-+])\s+/, '$1').replace(/(\d)\s(?=\d{3}(?!\d))/g, '$1');
+  if (!t) return null;
+  if (/^[-+]?[1-9]\d{0,2}(\.\d{3})+(,\d*)?$/.test(t)) {
+    if (!milliers && /^[^.]+\.\d+$/.test(t)) throw Error(`«\u00a0${brut}\u00a0» peut se lire ${t.replace('.', '')} ou ${t.replace('.', ',')}\u00a0: écrire l’un des deux.`);
+    t = t.replace(/\./g, '');
+  }
+  t = t.replace(',', '.');
+  if (!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t) || !isFinite(t)) throw Error(`«\u00a0${brut.slice(0, 40)}\u00a0» n’est pas un nombre.`);
+  return Number(t);
+}
+// un champ refusé est marqué, et l'erreur sait de quel champ elle vient
+function refuser(champ, message) { champ.setAttribute('aria-invalid', 'true'); throw Object.assign(Error(message), { champ }); }
+// pendant la frappe, « 12 00 » ou un signe seul sont des nombres en cours d'écriture, pas des erreurs
+function lireChamp(champ, milliers) {
+  let v; try { v = lireNombre(champ.value.replace(/\s/g, '').replace(/^[-+−–]$/, ''), milliers); } catch (e) { refuser(champ, e.message); }
+  champ.removeAttribute('aria-invalid'); return v;
+}
+function direErreur(sortie, message) { if (sortie.textContent === message) return; const p = document.createElement('p'); p.className = 'illisible'; if (!sortie.closest('[aria-live]')) p.setAttribute('role', 'alert'); p.textContent = message; sortie.replaceChildren(p); }
+// une saisie illisible prend la place du résultat : jamais un résultat faux, jamais l'ancien
+const garder = (calcul, sortie) => () => { try { calcul(); } catch (e) { if (!e.champ) throw e; direErreur(sortie, e.message); } };
+</script>
 <script>(function () {
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var navh = function () { var n = document.querySelector('.topbar'); return n ? n.offsetHeight : 0; };
@@ -1498,7 +1526,7 @@ function parseAmt(s) {
   const neg = /^[−-]/.test(s); const v = parseFloat(s.replace(/^[−-]/, '').replace(/\./g, '').replace(',', '.'));
   return neg ? -v : v;
 }
-const num = id => { const el = document.getElementById(id); const v = parseFloat(String(el ? el.value : '').replace(',', '.')); return isNaN(v) ? 0 : v; };
+const num = id => lireChamp(document.getElementById(id), true) ?? 0; // champ vide : 0
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
 /* ---------- journal ---------- */
@@ -1782,12 +1810,13 @@ function stockRun(siq, sip, rows, m) {
   return { steps: steps, sf: Ls.reduce((s, l) => s + l.q * l.p, 0), err: err };
 }
 function stockRowsDraw() {
-  $('#stk-rows').innerHTML = stRows.map((r, i) => '<tr><td><select data-i="' + i + '" data-f="t" aria-label="Type de mouvement ' + (i + 1) + '"><option value="A"' + (r.t === 'A' ? ' selected' : '') + '>Achat</option><option value="V"' + (r.t === 'V' ? ' selected' : '') + '>Vente</option></select></td><td><input type="number" inputmode="decimal" min="0" step="1" data-i="' + i + '" data-f="q" value="' + r.q + '" aria-label="Quantité ' + (i + 1) + '"></td><td><input type="number" inputmode="decimal" min="0" step="0.01" data-i="' + i + '" data-f="p" value="' + r.p + '" aria-label="Prix ' + (i + 1) + '"></td><td><button type="button" data-del="' + i + '" aria-label="Supprimer la ligne ' + (i + 1) + '">×</button></td></tr>').join('');
+  $('#stk-rows').innerHTML = stRows.map((r, i) => '<tr><td><select data-i="' + i + '" data-f="t" aria-label="Type de mouvement ' + (i + 1) + '"><option value="A"' + (r.t === 'A' ? ' selected' : '') + '>Achat</option><option value="V"' + (r.t === 'V' ? ' selected' : '') + '>Vente</option></select></td><td><input type="text" inputmode="decimal" autocomplete="off" id="stk-q' + i + '" data-i="' + i + '" data-f="q" value="' + esc(r.q) + '" aria-label="Quantité ' + (i + 1) + '"></td><td><input type="text" inputmode="decimal" autocomplete="off" id="stk-p' + i + '" data-i="' + i + '" data-f="p" value="' + esc(r.p) + '" aria-label="Prix ' + (i + 1) + '"></td><td><button type="button" data-del="' + i + '" aria-label="Supprimer la ligne ' + (i + 1) + '">×</button></td></tr>').join('');
 }
 function stockCalc() {
   const siq = num('stk-siq'), sip = num('stk-sip'), m = $('#stk-m').value, SI = siq * sip;
-  const ach = stRows.filter(r => r.t === 'A').reduce((s, r) => s + r.q * r.p, 0), ca = stRows.filter(r => r.t === 'V').reduce((s, r) => s + r.q * r.p, 0);
-  const res = {}; for (const mm of ['LIFO', 'FIFO', 'PMP']) res[mm] = stockRun(siq, sip, stRows, mm);
+  const rows = stRows.map((r, i) => ({ t: r.t, q: num('stk-q' + i), p: num('stk-p' + i) }));
+  const ach = rows.filter(r => r.t === 'A').reduce((s, r) => s + r.q * r.p, 0), ca = rows.filter(r => r.t === 'V').reduce((s, r) => s + r.q * r.p, 0);
+  const res = {}; for (const mm of ['LIFO', 'FIFO', 'PMP']) res[mm] = stockRun(siq, sip, rows, mm);
   if (res.FIFO.err) { $('#stk-out').innerHTML = '<p class="fb" style="color:var(--red)"><b>' + res.FIFO.err + '</b></p>'; return; }
   let h = '<p class="small mute">Stock initial ' + fmt(SI, true) + ' · achats ' + fmt(ach, true) + ' · chiffre d\'affaires ' + fmt(ca, true) + '</p><div class="tw"><table><thead><tr><th>Méthode</th><th class="n">Stock final</th><th class="n">Variation SI − SF</th><th class="n">CA − achats − variation</th></tr></thead><tbody>';
   for (const mm of ['LIFO', 'FIFO', 'PMP']) { const v = SI - res[mm].sf; h += '<tr' + (mm === m ? ' class="sub"' : '') + '><td>' + mm + '</td><td class="n">' + fmt(res[mm].sf, true) + '</td><td class="n">' + fmt(v, true) + '</td><td class="n">' + fmt(ca - ach - v, true) + '</td></tr>'; }
@@ -1805,7 +1834,7 @@ function stockCalc() {
 }
 function stockInit() {
   stockRowsDraw(); stockCalc();
-  $('#stk').addEventListener('input', e => { const t = e.target; if (t.dataset.i !== undefined) { const r = stRows[+t.dataset.i]; r[t.dataset.f] = t.dataset.f === 't' ? t.value : (parseFloat(t.value) || 0); } stockCalc(); });
+  $('#stk').addEventListener('input', e => { const t = e.target; if (t.dataset.i !== undefined) stRows[+t.dataset.i][t.dataset.f] = t.value; stockCalc(); });
   $('#stk').addEventListener('change', e => { const t = e.target; if (t.dataset.f === 't') { stRows[+t.dataset.i].t = t.value; stockCalc(); } });
   $('#stk').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
@@ -1847,6 +1876,7 @@ function amortTable(va, n, m) {
 }
 function amCalc() {
   const va = num('am-va'), n = Math.max(1, Math.round(num('am-n'))), m = $('#am-m').value, k = Math.max(0, Math.round(num('am-k'))), p = num('am-p'), t = parseFloat($('#am-t').value) || 0;
+  if (n > 50) refuser($('#am-n'), 'Durée : 50 ans au maximum.');
   const [a0, a9, nm] = $('#am-b').value.split('|');
   const rows = amortTable(va, n, m), lab = y => y === 1 ? 'N' : 'N+' + (y - 1);
   const cumK = k === 0 ? 0 : rows[Math.min(k, n) - 1][2], vnc = r2(va - cumK), res = r2(p - vnc), tv = r2(p * t / 100);
@@ -1991,6 +2021,8 @@ function pcmnDraw() {
 }
 
 /* ---------- démarrage ---------- */
+// une saisie illisible s'affiche à la place du résultat (nombre.js)
+tvaCalc = garder(tvaCalc, $('#tv-out')); stockCalc = garder(stockCalc, $('#stk-out')); salCalc = garder(salCalc, $('#sal-out')); amCalc = garder(amCalc, $('#am-out')); rgCalc = garder(rgCalc, $('#rg-out')); afCalc = garder(afCalc, $('#af-out'));
 safe(renderJE);
 safe(() => { for (const t of $$('table.stack')) { const hd = Array.from(t.rows[0].cells).map(c => c.textContent); for (const tr of Array.from(t.tBodies[0].rows)) Array.from(tr.cells).forEach((td, i) => td.setAttribute('data-l', hd[i] || '')); } });
 safe(() => $$('.quiz').forEach(renderQuiz));
@@ -2003,7 +2035,7 @@ safe(() => { $('#stk-siq').addEventListener('input', stockCalc); $('#stk-sip').a
 safe(() => { salCalc(); $('#sal').addEventListener('input', salCalc); $('#sal').addEventListener('change', salCalc); $('#sal').addEventListener('click', e => { const b = e.target.closest('button[data-sal]'); if (!b) return; const P = SAL[b.dataset.sal]; $('#sal-t').value = String(P[0]); $('#sal-o').value = P[1]; $('#sal-e').value = P[2]; $('#sal-pp').value = P[3]; $('#sal-a').value = P[4]; salCalc(); }); });
 safe(() => { amCalc(); $('#am').addEventListener('input', amCalc); $('#am').addEventListener('change', amCalc); });
 safe(() => { $('#rg-deb').innerHTML = MOIS.map((m, i) => '<option value="' + (i + 1) + '"' + (i === 8 ? ' selected' : '') + '>' + m + ' N</option>').join(''); rgCalc(); $('#rg').addEventListener('input', rgCalc); $('#rg').addEventListener('change', rgCalc); });
-safe(() => { afCalc(); $('#af').addEventListener('input', afCalc); $('#af').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'af-min') { $('#af-rl').value = legalMin(); afCalc(); return; } const P = AF[b.dataset.af]; if (!P) return; AF_ID.forEach((id, i) => { $('#' + id).value = P[i]; }); afCalc(); }); });
+safe(() => { afCalc(); $('#af').addEventListener('input', afCalc); $('#af').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'af-min') { garder(() => { $('#af-rl').value = String(legalMin()).replace('.', ','); }, $('#af-out'))(); afCalc(); return; } const P = AF[b.dataset.af]; if (!P) return; AF_ID.forEach((id, i) => { $('#' + id).value = P[i]; }); afCalc(); }); });
 safe(cards);
 safe(() => { pcmnDraw(); $('#pc-q').addEventListener('input', pcmnDraw); $('#pc-c').addEventListener('change', pcmnDraw); });
 safe(() => { for (const cb of $$('input[data-done]')) cb.addEventListener('change', () => { done[cb.dataset.done] = cb.checked; try { localStorage.setItem(LS, JSON.stringify(done)); } catch (e) {} paintDone(); }); paintDone(); });
@@ -2012,6 +2044,6 @@ route();
 }
 </script>
 
-<script src="/assets/site.js?v=b4de5e93" defer></script>
+<script src="/assets/site.js?v=fb126a0d" defer></script>
 </body>
 </html>

@@ -10,5 +10,8 @@ Ce dossier fabrique le site ; il n'est pas publié (voir `.github/workflows/page
 - `videos/situations.py` : ajoute aux vidéos de droit la scène « Mise en situation » (trois cas concrets, juste avant le quiz), dans les deux formats. Les textes sont dans `videos/situations.json` : corriger un cas, puis relancer avec le numéro de la vidéo. Le script repart toujours de la vidéo d'origine, relue dans l'historique git.
 - `recherche.mjs` : index de recherche. `partage.mjs` : image de partage, icônes, plan du site. Les deux demandent Playwright et le site servi sur le port 8765.
 - `style/` : feuille commune, recettes de composants, icônes. `script/site.js` : script commun.
+- `script/nombre.js` : lecture des nombres tapés dans les calculateurs (« 12.000 », « 12,5 »). Une saisie illisible ou ambiguë donne un message, jamais un résultat faux. Après une modification : `node outils/essais/nombre.mjs`.
+- `script/sauver.js` : garde les réponses écrites dans le navigateur, et avertit sous le champ quand l'enregistrement échoue.
+- `script/sw.js` et `site/horsligne.py` : lecture des cours sans connexion, dans l'application installée seulement. La liste des fichiers se refait à chaque publication. Pour essayer en local : copier le site ailleurs et lancer `python3 outils/site/horsligne.py <copie>`.
 - `objets/` : objets 3D (`npm i && bash bundle.sh`), affiches fixes (`affiches.js`). La 3D ne démarre que si l'appareil a une carte graphique utilisable ; sinon les affiches restent et s'animent en CSS (`couper` dans `script/site.js`).
 - `polices/construire.py` : sous-ensembles de polices (licences dans `/assets/polices/`).

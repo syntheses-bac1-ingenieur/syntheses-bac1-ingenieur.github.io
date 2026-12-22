@@ -94,19 +94,20 @@ if(t.id=='qre'){render();document.querySelector('[data-tab=qcm]').click();return
 if(t.dataset.run){try{TOOLS[t.dataset.run]()}catch(e){const o=t.closest('.tool').querySelector('.out');o.textContent='Entrée invalide : '+e.message}}});
 document.addEventListener('change',ev=>{if(ev.target.id=='mst'){S.set('ok'+CH[cur].id,ev.target.checked);chips()}});
 // ---- outils
-const num=s=>{s=String(s).trim().replace(',','.');if(s.includes('/')){const[a,b]=s.split('/');return +a/ +b}return +s};
+const parts=s=>{const P=String(s).split('/').map(x=>lireNombre(x));if(P.length>2||P.length==2&&(P[0]==null||!P[1]))throw Error('« '+s.trim()+' » n’est pas un nombre.');return P};
+const num=s=>{const[a,b]=parts(s);return b?a/b:a??0};
 const fmt=x=>Number.isFinite(x)?(Math.abs(x-Math.round(x))<1e-10?String(Math.round(x)):(+x.toPrecision(8)).toString().replace('.',',')):String(x);
 function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1}
 function Fr(n,d=1){if(d<0){n=-n;d=-d}const g=gcd(n,d);return{n:n/g,d:d/g}}
 const fa=(a,b)=>Fr(a.n*b.d+b.n*a.d,a.d*b.d),fs=(a,b)=>Fr(a.n*b.d-b.n*a.d,a.d*b.d),fm=(a,b)=>Fr(a.n*b.n,a.d*b.d),fdv=(a,b)=>Fr(a.n*b.d,a.d*b.n);
 const fstr=f=>f.d==1?String(f.n):f.n+'/'+f.d;
-function pf(s){s=s.trim().replace(',','.');if(s.includes('/')){const[a,b]=s.split('/');return Fr(+a,+b)}if(s.includes('.')){const k=s.split('.')[1].length,p=10**k;return Fr(Math.round(+s*p),p)}if(isNaN(+s))throw Error(s);return Fr(+s,1)}
+function pf(s){const[a,b]=parts(s).map(v=>{v??=0;const p=10**(v.toFixed(12).replace(/0+$/,'').split('.')[1]||'').length;return Fr(Math.round(v*p),p)});return b?fdv(a,b):a}
 function fdet(M){const n=M.length;if(n==1)return M[0][0];let s=Fr(0);for(let j=0;j<n;j++){if(M[0][j].n==0)continue;const sub=M.slice(1).map(r=>r.filter((_,k)=>k!=j));const t=fm(M[0][j],fdet(sub));s=j%2?fs(s,t):fa(s,t)}return s}
 function readA(){const rows=$('#m_a').value.trim().split('\n').filter(r=>r.trim()).map(r=>r.trim().split(/\s+/).map(pf));const n=rows.length;if(rows.some(r=>r.length!=n))throw Error('la matrice doit être carrée');return rows}
 function showM(M){return '<span class="mx" style="--c:'+M[0].length+'">'+M.flat().map(x=>'<span>'+fstr(x)+'</span>').join('')+'</span>'}
 const TOOLS={
 quad(){const a=num($('#q_a').value),b=num($('#q_b').value),c=num($('#q_c').value);let o;if(a==0){o=b==0?(c==0?'Tout réel est solution.':'Aucune solution.'):'a = 0 : équation du 1<sup>er</sup> degré, x = '+fmt(-c/b)}else{const D=b*b-4*a*c;o='Δ = '+fmt(D)+' → ';o+=D>0?'deux solutions : x₁ = '+fmt((-b-Math.sqrt(D))/(2*a))+' ; x₂ = '+fmt((-b+Math.sqrt(D))/(2*a)):D==0?'une solution : x = '+fmt(-b/(2*a)):'aucune solution réelle'}$('#q_out').innerHTML=o},
-pct(){const L=$('#p_list').value.split(';').map(num).filter(x=>!isNaN(x));let c=1;L.forEach(t=>c*=1+t/100);$('#p_out').innerHTML='Coefficient global = '+fmt(c)+' → variation globale = <b>'+fmt((c-1)*100)+' %</b><br>Taux moyen par période = <b>'+fmt((Math.pow(c,1/L.length)-1)*100)+' %</b>'},
+pct(){const L=$('#p_list').value.split(';').filter(x=>x.trim()).map(num);if(!L.length)throw Error('aucun taux.');let c=1;L.forEach(t=>c*=1+t/100);$('#p_out').innerHTML='Coefficient global = '+fmt(c)+' → variation globale = <b>'+fmt((c-1)*100)+' %</b><br>Taux moyen par période = <b>'+fmt((Math.pow(c,1/L.length)-1)*100)+' %</b>'},
 logb(){const b=num($('#l_b').value),x=num($('#l_x').value);if(!(b>0&&b!=1))throw Error('base > 0 et ≠ 1');if(!(x>0))throw Error('x doit être > 0');$('#l_out').innerHTML='log<sub>'+fmt(b)+'</sub>('+fmt(x)+') = ln x / ln b = <b>'+fmt(Math.log(x)/Math.log(b))+'</b>'},
 mdet(){const A=readA();$('#m_out').innerHTML='det(A) = <b>'+fstr(fdet(A))+'</b>'},
 minv(){const A=readA(),n=A.length,d=fdet(A);if(d.n==0){$('#m_out').innerHTML='det(A) = 0 : A n’est pas inversible.';return}
@@ -120,14 +121,14 @@ const y0=f(x0),y1=f(x0+dx),dy=y1-y0;$('#v_out').innerHTML=`x* = ${fmt(x0)} ; Δx
 deri(){const f=compile($('#d_f').value),x=num($('#d_x').value),h=1e-5*Math.max(1,Math.abs(x));const y=f(x),d1=(f(x+h)-f(x-h))/(2*h),H=1e-3*Math.max(1,Math.abs(x)),d2=(f(x+H)-2*y+f(x-H))/(H*H);
 const r=v=>+v.toFixed(6);$('#d_out').innerHTML=`f(x*) = ${fmt(r(y))}<br>f′(x*) ≈ <b>${fmt(r(d1))}</b> ; f″(x*) ≈ ${fmt(+d2.toFixed(3))}<br>Tangente / approximation linéaire : y = <b>${fmt(r(d1))}x ${r(y-d1*x)<0?'−':'+'} ${fmt(Math.abs(r(y-d1*x)))}</b><br>Élasticité-point ≈ <b>${fmt(r(d1*x/y))}</b>`}
 };
-function compile(src){let s=src.replace(/\s+/g,'').replace(/,/g,'.').replace(/·/g,'*');const T=s.match(/\d*\.?\d+(?:e[+-]?\d+)?|[a-z]+|[()+\-*/^]/gi);if(!T||T.join('')!==s)throw Error('expression');
-const tk=[];T.forEach((t,i)=>{const p=tk[tk.length-1];if(p&&(/^[\d.]/.test(p)||p==')'||p=='x'||p=='e'||p=='pi')&&(/^[\d.a-z]/i.test(t)||t=='(')&&!(['ln','log','exp','sqrt','abs'].includes(p)))tk.push('*');tk.push(t.toLowerCase())});
+function compile(src){let s=src.replace(/\s+/g,'').replace(/[·×]/g,'*').replace(/[−–]/g,'-');const T=s.match(/\d*[.,]?\d+(?:e[+-]?\d+)?|[a-z]+|[()+\-*/^]/gi);if(!T||T.join('')!==s)throw Error('expression');
+const tk=[];T.forEach((t,i)=>{const p=tk[tk.length-1];if(p&&(/^[\d.,]/.test(p)||p==')'||p=='x'||p=='e'||p=='pi')&&(/^[\d.,a-z]/i.test(t)||t=='(')&&!(['ln','log','exp','sqrt','abs'].includes(p)))tk.push('*');tk.push(t.toLowerCase())});
 let i=0;const peek=()=>tk[i],eat=t=>{if(tk[i]!==t)throw Error('« '+t+' » attendu');i++};
 function E(){let a=Tm();while(peek()=='+'||peek()=='-'){const o=tk[i++],b=Tm(),A=a;a=o=='+'?x=>A(x)+b(x):x=>A(x)-b(x)}return a}
 function Tm(){let a=U();while(peek()=='*'||peek()=='/'){const o=tk[i++],b=U(),A=a;a=o=='*'?x=>A(x)*b(x):x=>A(x)/b(x)}return a}
 function U(){if(peek()=='-'){i++;const a=U();return x=>-a(x)}if(peek()=='+'){i++;return U()}return Pw()}
 function Pw(){const a=At();if(peek()=='^'){i++;const b=U();return x=>Math.pow(a(x),b(x))}return a}
-function At(){const t=tk[i++];if(t=='('){const a=E();eat(')');return a}if(/^[\d.]/.test(t)){const v=+t;return()=>v}if(t=='x')return x=>x;if(t=='e')return()=>Math.E;if(t=='pi')return()=>Math.PI;
+function At(){const t=tk[i++];if(t=='('){const a=E();eat(')');return a}if(/^[\d.,]/.test(t)){const v=lireNombre(t);return()=>v}if(t=='x')return x=>x;if(t=='e')return()=>Math.E;if(t=='pi')return()=>Math.PI;
 const F={ln:Math.log,log:Math.log10,exp:Math.exp,sqrt:Math.sqrt,abs:Math.abs}[t];if(F){eat('(');const a=E();eat(')');return x=>F(a(x))}throw Error('symbole inconnu : '+t)}
 const f=E();if(i<tk.length)throw Error('fin inattendue');return f}
 render();

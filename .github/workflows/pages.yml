@@ -19,16 +19,26 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.second.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - name: Copie publiée, sans l'atelier ni les notes
         run: rsync -a --exclude=/_site --exclude=/.git --exclude=/.github --exclude=/outils --exclude='*.md' ./ _site/
       - name: Recenser les vidéos présentes
         run: python3 outils/site/manifeste.py _site
+      - name: Préparer la lecture sans connexion de l'application
+        run: python3 outils/site/horsligne.py _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
       - id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      # une erreur passagère de GitHub laissait l'ancien site en ligne : un second essai, une minute plus tard
+      - name: Attendre avant le second essai
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+      - id: second
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4

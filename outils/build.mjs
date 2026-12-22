@@ -35,12 +35,14 @@ export const tete=({titre,desc,url,css=[],image='/assets/partage.png',extra='',a
 <meta name="theme-color" content="#0b0d0c">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Synthèses de Bac 1 · Ingénieur de gestion"><meta property="og:title" content="${titre.replaceAll('"','&quot;')}"><meta property="og:description" content="${desc.replaceAll('"','&quot;')}"><meta property="og:url" content="${BASE}${url}"><meta property="og:image" content="${BASE}${image}"><meta property="og:locale" content="fr_BE">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/icone-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="/assets/icone-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Synthèses">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/icone-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/icone-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="/assets/icone-1024.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Synthèses">
 <link rel="preload" href="/assets/polices/synthese-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=${V()}">${css.map(c=>`<link rel="stylesheet" href="${c}?v=${V()}">`).join('')}
 ${theme}${extra}
 </head>`;
 export const SIGMA=`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h16v5.4h-2.5V5.6H8.6l6.3 6.4-6.3 6.4h8.9v-2.8H20V21H4v-1.9l7-7.1-7-7.1z"/></svg>`;
+// fonctions partagées par plusieurs synthèses, placées avant les scripts des pages qui s'en servent
+const PARTAGE=[[/\blire(Nombre|Champ)\(/,'nombre'],[/\bsauver\(/,'sauver']].map(([re,f])=>[re,`<script>\n${lire(ICI+`script/${f}.js`)}</script>\n`]);
 const EVITE='<a class="evite" href="#main">Aller au contenu</a>';
 export const barre=(actif,plan='')=>`<header class="barre topbar"><a class="barre-marque" href="/" aria-label="Synthèses, accueil">${SIGMA}<span>Synthèses</span></a>${plan?`<button class="barre-plan" type="button" aria-expanded="false" aria-controls="plan"><b class="sr">Chapitres, ouvert : </b><span>${plan}</span></button>`:''}<nav class="barre-nav" aria-label="Site">${[['/','Cours','cours'],['/videos/','Vidéos','videos'],['/commentaires/','Commentaires','commentaires']].map(([u,t,k])=>`<a href="${u}"${k===actif?' aria-current="'+(plan?'true':'page')+'"':''}>${t}</a>`).join('')}</nav><button class="barre-cherche" type="button" aria-keyshortcuts="Control+K Meta+K"><i class="ic" style="--i:var(--ic-loupe)"></i><span>Rechercher</span><kbd aria-hidden="true">Ctrl K</kbd></button><button class="barre-theme" type="button" aria-pressed="false" aria-label="Passer en lecture de nuit"><i class="ic"></i></button></header>`;
 export const IG='<a href="https://www.instagram.com/krtl.erkan/" target="_blank" rel="noopener">@krtl.erkan</a>';
@@ -82,7 +84,7 @@ ${r.avant||''}<div class="page">
 ${insecables(fleches(r.main))}
 <footer class="pied"><div class="col">${r.pied||''}<p>Projet imaginé et tenu à jour par <b>Erkan</b>.</p><nav aria-label="Pied de page"><a href="/">Toutes les synthèses</a><a href="/videos/">Vidéos</a><a href="/commentaires/?page=${slug}">Commentaires</a><button type="button" data-theme-bascule>Lecture de nuit</button></nav></div></footer>
 </div>
-${r.scripts}
+${PARTAGE.map(([re,s])=>re.test(r.scripts)?s:'').join('')}${r.scripts}
 <script src="/assets/site.js?v=${V()}" defer></script>
 </body>
 </html>

@@ -14,6 +14,9 @@ addEventListener('pointerdown', () => { delete H.dataset.clavier; }, true);
 
 $('.evite')?.addEventListener('click', e => { e.preventDefault(); const m = $('main'); m.tabIndex = -1; m.focus(); m.scrollIntoView(); });
 
+/* ---------- Application installée (Dock du Mac, écran d'accueil) : les cours se lisent aussi sans connexion ---------- */
+if (navigator.standalone || matchMedia('(display-mode:standalone)').matches) { navigator.serviceWorker?.register('/sw.js').catch(() => {}); navigator.storage?.persist?.().catch(() => {}); }
+
 /* ---------- Thème ---------- */
 const bt = $('.barre-theme'), bts = $$('.barre-theme,[data-theme-bascule]');
 const majTheme = () => { const n = H.dataset.theme === 'nuit'; bt?.setAttribute('aria-pressed', n); bt?.setAttribute('aria-label', n ? 'Revenir à la lecture de jour' : 'Passer en lecture de nuit'); $$('[data-theme-bascule]').forEach(b => { b.textContent = n ? 'Lecture de jour' : 'Lecture de nuit'; }); };
@@ -134,8 +137,9 @@ document.addEventListener('click', e => { const t = e.target.closest?.('.k-tabs 
 /* ---------- Zones à défilement horizontal : fondu tant qu'il reste du contenu à droite ---------- */
 // tableaux empilés : intitulé de colonne repris dans chaque cellule, y compris celles que la page crée ensuite
 const etiqueter = () => { for (const c of $$('.stack :is(td,tbody th):not([data-l])')) { let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan; const t = c.closest('table').tHead?.rows[0]?.cells[i]; c.dataset.l = t && c.colSpan === 1 ? t.textContent.trim() : ''; if (!c.textContent.trim() && !$('input,select,button,img,svg', c)) c.classList.add('vide'); } };
-// un champ sans étiquette prend pour nom la question qui l'entoure
-const nommerChamps = () => { for (const c of $$('main :is(input,select,textarea):not([type=hidden],[aria-label],[aria-labelledby],[title])')) { if (c.labels?.length) continue; const z = c.closest('.it,.q,li,tr,.ex,p') || c.parentElement, t = z.textContent.replace(/\s+/g, ' ').trim(); c.setAttribute('aria-label', t ? 'Réponse : ' + t.slice(0, 160) : 'Réponse'); } };
+// un champ sans étiquette prend pour nom la question qui l'entoure, sans la solution ni ce qui est caché
+const CACHE = '[hidden],.sol,button,details>:not(summary)';
+const nommerChamps = () => { for (const c of $$('main :is(input,select,textarea):not([type=hidden],[aria-label],[aria-labelledby],[title])')) { if (c.labels?.length) continue; const z = c.closest('.it,.q,li,tr,.ex,p') || c.parentElement, k = z.cloneNode(true), K = $$(CACHE, k); $$(CACHE, z).forEach((x, i) => { if (!x.contains(c)) K[i].remove(); }); const t = k.textContent.replace(/\s+/g, ' ').trim(); c.setAttribute('aria-label', t ? 'Réponse : ' + t.slice(0, 160) : 'Réponse'); } };
 if ($('main')) { const m = () => { etiqueter(); nommerChamps(); }; m(); new MutationObserver(m).observe($('main'), { childList: true, subtree: true }); }
 const LARGES = '.tw,.scroll,.tbl,.tbl-d,.mxwrap,.k-defile,.k-tabs,.fx';
 const fondu = e => { const d = e.scrollWidth - e.clientWidth; e.classList.toggle('suite', d - e.scrollLeft > 6);
@@ -190,7 +194,7 @@ const charger = () => {
   if (moteur) return moteur; const c = document.createElement('canvas'); let gl = null;
   try { gl = c.getContext('webgl2', { alpha: true, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true }); } catch {}
   if (!gl || logiciel(gl)) { couper(); return moteur; } c.addEventListener('webglcontextlost', couper);
-  return moteur = import('/assets/objets.js?v=b4de5e93').then(m => { m.brancher(c, gl); return m; }).catch(() => null);
+  return moteur = import('/assets/objets.js?v=fb126a0d').then(m => { m.brancher(c, gl); return m; }).catch(() => null);
 };
 const cible = async (el, on, tours = 0) => {
   if (CALME) return; let s = actives.get(el);

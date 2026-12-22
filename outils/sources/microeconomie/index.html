@@ -1852,9 +1852,9 @@ function cbC(host, text, val, on) {
 function numC(host, label, val, on) {
   const id = 'n' + (++uid); const w = el('label', 'num'); w.htmlFor = id; w.append(document.createTextNode(label));
   const i = el('input'); i.type = 'text'; i.id = id; i.inputMode = 'decimal'; i.autocomplete = 'off'; i.value = String(val).replace('.', ',');
-  i.addEventListener('input', () => on(parseFloat(String(i.value).replace(/\s/g, '').replace(',', '.'))));
+  i.addEventListener('input', () => { let v = NaN, er = ''; try { v = lireChamp(i) ?? NaN; } catch (e) { er = e.message; } on(v); if (er) direErreur($('.out', host.closest('[data-w]')), er); });
   w.append(i); host.append(w);
-  return { set(v) { i.value = String(v).replace('.', ','); }, el: i };
+  return { set(v) { i.value = String(v).replace('.', ','); i.removeAttribute('aria-invalid'); }, el: i };
 }
 function parts(fig) { return { plot: $('.plot', fig), plot2: $('.p2', fig), ctrls: $('.ctrls', fig), out: $('.out', fig) }; }
 function hlRow(key, q) { const t = document.querySelector(`table[data-hl="${key}"]`); if (!t) return; $$('tr[data-q]', t).forEach(r => r.classList.toggle('hl', r.dataset.q === String(q))); }

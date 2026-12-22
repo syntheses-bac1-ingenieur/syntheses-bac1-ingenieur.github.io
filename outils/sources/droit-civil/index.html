@@ -1505,31 +1505,33 @@ nominal:{t:"Nominalisme monétaire ou clause de revalorisation (chapitre 7)",f:[
 reduc:{t:"Réduction du prix (chapitre 7)",n:"Inexécution pas assez grave pour la résolution : réduction proportionnelle à la valeur de la prestation inexécutée.",f:[["p","Prix total (€)","n",12000],["n","Prestations prévues (unités)","n",12],["x","Prestations non exécutées (unités)","n",3]],
  c:v=>big(eur(v.p*v.x/v.n))+`<p>${eur(v.p)} × ${nf(v.x)}/${nf(v.n)}. Prix dû : ${eur(v.p-v.p*v.x/v.n)}. Demande en justice ou notification écrite au débiteur.</p>`}
 };
+/* nombre tapé à la main (nombre.js) : champ vide = 0, « 12.000 » = douze mille, saisie illisible = message à la place du résultat */
+const nombre=c=>lireChamp(c,true)??0;
 /* outil sur mesure : rang des créanciers */
 T.rang={custom:el=>{
  el.innerHTML=`<b>Répartition du prix entre créanciers (chapitre 3)</b><p class="note">Ordre du syllabus : privilèges, puis sûretés réelles par date d'inscription ou d'enregistrement (prior tempore potior iure), puis chirographaires au marc le franc. La partie impayée d'une créance garantie rejoint les chirographaires. Simplification : un seul bien grevé.</p>
- <div class="fields"><label>Prix de réalisation du bien grevé (€)<input data-g="prix" type="number" step="any" inputmode="decimal" value="300000"></label><label>Autres actifs libres du débiteur (€)<input data-g="libre" type="number" step="any" inputmode="decimal" value="25000"></label></div>
+ <div class="fields"><label>Prix de réalisation du bien grevé (€)<input data-g="prix" type="text" autocomplete="off" inputmode="decimal" value="300000"></label><label>Autres actifs libres du débiteur (€)<input data-g="libre" type="text" autocomplete="off" inputmode="decimal" value="25000"></label></div>
  <div class="rows" id="rg-rows"></div><button type="button" class="btn" id="rg-add">Ajouter un créancier</button><div class="out" aria-live="polite"></div>`;
  const R=$('#rg-rows',el);
- const row=(n,t,d,m)=>`<div class="r"><input aria-label="Créancier" value="${esc(n)}"><select aria-label="Type">${['Privilège','Sûreté réelle (hypothèque, gage)','Chirographaire'].map((o,i)=>`<option value="${i}"${i===t?' selected':''}>${o}</option>`).join('')}</select><input aria-label="Date d'inscription" type="date" value="${d}"><input aria-label="Montant (€)" type="number" step="any" inputmode="decimal" value="${m}"><button type="button" aria-label="Supprimer">✕</button></div>`;
+ const row=(n,t,d,m)=>`<div class="r"><input aria-label="Créancier" value="${esc(n)}"><select aria-label="Type">${['Privilège','Sûreté réelle (hypothèque, gage)','Chirographaire'].map((o,i)=>`<option value="${i}"${i===t?' selected':''}>${o}</option>`).join('')}</select><input aria-label="Date d'inscription" type="date" value="${d}"><input aria-label="Montant (€)" type="text" autocomplete="off" inputmode="decimal" value="${m}"><button type="button" aria-label="Supprimer">✕</button></div>`;
  R.innerHTML=[["Frais de justice",0,"",10000],["Banque A",1,"2019-03-12",180000],["Banque B",1,"2021-09-05",150000],["Fournisseur C",2,"",40000],["Fournisseur D",2,"",20000]].map(x=>row(...x)).join('');
- const run=()=>{
-  const prix=parseFloat($('[data-g=prix]',el).value)||0,libre=parseFloat($('[data-g=libre]',el).value)||0;
-  const C=$$('.r',R).map(r=>{const f=$$('input,select',r);return{n:f[0].value||'?',t:+f[1].value,d:f[2].value,m:parseFloat(f[3].value)||0,b:0,c:0}});
+ const run=garder(()=>{
+  const prix=nombre($('[data-g=prix]',el)),libre=nombre($('[data-g=libre]',el));
+  const C=$$('.r',R).map(r=>{const f=$$('input,select',r);return{n:f[0].value||'?',t:+f[1].value,d:f[2].value,m:nombre(f[3]),b:0,c:0}});
   let reste=prix;const pay=g=>{const tot=g.reduce((s,x)=>s+x.m,0),k=tot>0?Math.min(1,reste/tot):0;g.forEach(x=>{x.b=x.m*k});reste-=g.reduce((s,x)=>s+x.b,0)};
   C.filter(x=>x.t===0).forEach(x=>pay([x]));
   const sr=C.filter(x=>x.t===1).sort((a,b)=>(a.d||'9999').localeCompare(b.d||'9999'));const dates=[...new Set(sr.map(x=>x.d))];dates.forEach(d=>pay(sr.filter(x=>x.d===d)));
   const dispo=reste+libre,pool=C.reduce((s,x)=>s+(x.m-x.b),0),k=pool>0?Math.min(1,dispo/pool):0;C.forEach(x=>{x.c=(x.m-x.b)*k});
   $('.out',el).innerHTML=`<p>Reste du prix après privilèges et sûretés : <b>${eur(reste)}</b> ; avec les actifs libres : ${eur(dispo)} pour ${eur(pool)} de créances non couvertes → coefficient <b>${nf(100*k,2)} %</b>.</p><div class="scroll"><table class="tb stack"><thead><tr><th>Créancier</th><th>Sur le bien</th><th>Au marc le franc</th><th>Total reçu</th><th>Perte</th></tr></thead><tbody>${C.map(x=>`<tr><td>${esc(x.n)}</td><td>${eur(x.b)}</td><td>${eur(x.c)}</td><td><b>${eur(x.b+x.c)}</b></td><td>${eur(x.m-x.b-x.c)}</td></tr>`).join('')}</tbody></table></div>${k>=1&&dispo>pool?`<p>Solde restant au débiteur : ${eur(dispo-pool)}.</p>`:''}`;
- };
+ },$('.out',el));
  el.addEventListener('input',run);el.addEventListener('change',run);
  el.addEventListener('click',e=>{if(e.target.id==='rg-add'){R.insertAdjacentHTML('beforeend',row('Nouveau créancier',2,'',1000));run()}else if(e.target.closest('.r button')){e.target.closest('.r').remove();run()}});
  run();
 }};
 $$('.tool[data-tool]').forEach(el=>{
  const t=T[el.dataset.tool];if(!t)return;if(t.custom){t.custom(el);return}
- el.innerHTML=`<b>${t.t}</b>${t.n?`<p class="note">${t.n}</p>`:''}<div class="fields">${t.f.map(([k,l,ty,df,op])=>`<label>${l}${ty==='s'?`<select data-k="${k}">${op.map((o,i)=>`<option value="${i}"${i===df?' selected':''}>${o}</option>`).join('')}</select>`:`<input data-k="${k}" type="${ty==='d'?'date':'number'}"${ty==='n'?' step="any" inputmode="decimal"':''} value="${df}">`}</label>`).join('')}</div><div class="out" aria-live="polite"></div>`;
- const run=()=>{const v={};$$('[data-k]',el).forEach(i=>{const k=i.dataset.k,ty=t.f.find(f=>f[0]===k)[2];v[k]=ty==='n'?(parseFloat(i.value)||0):ty==='d'?D(i.value):+i.value});let h;try{h=t.c(v)}catch(err){h='Vérifie les données saisies.';console.error(err)}$('.out',el).innerHTML=h};
+ el.innerHTML=`<b>${t.t}</b>${t.n?`<p class="note">${t.n}</p>`:''}<div class="fields">${t.f.map(([k,l,ty,df,op])=>`<label>${l}${ty==='s'?`<select data-k="${k}">${op.map((o,i)=>`<option value="${i}"${i===df?' selected':''}>${o}</option>`).join('')}</select>`:`<input data-k="${k}" type="${ty==='d'?'date':'text'}"${ty==='n'?' inputmode="decimal" autocomplete="off"':''} value="${df}">`}</label>`).join('')}</div><div class="out" aria-live="polite"></div>`;
+ const run=garder(()=>{const v={};$$('[data-k]',el).forEach(i=>{const k=i.dataset.k,ty=t.f.find(f=>f[0]===k)[2];v[k]=ty==='n'?nombre(i):ty==='d'?D(i.value):+i.value});let h;try{h=t.c(v)}catch(err){h='Vérifie les données saisies.';console.error(err)}$('.out',el).innerHTML=h},$('.out',el));
  el.addEventListener('input',run);el.addEventListener('change',run);run();
 });
 

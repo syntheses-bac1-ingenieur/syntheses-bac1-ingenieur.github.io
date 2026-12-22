@@ -9,9 +9,9 @@
 <meta name="theme-color" content="#0b0d0c">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Synthèses de Bac 1 · Ingénieur de gestion"><meta property="og:title" content="Droit civil : schémas et examens blancs · Synthèses Bac 1 IG"><meta property="og:description" content="Droit civil en schémas, exercices corrigés et examens blancs : 7 parties, un examen de 15 questions par partie et trois examens généraux de 30 questions, chaque réponse expliquée."><meta property="og:url" content="https://syntheses-bac1-ingenieur.github.io/cours/droit-civil-examens/"><meta property="og:image" content="https://syntheses-bac1-ingenieur.github.io/assets/partage.png"><meta property="og:locale" content="fr_BE">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/icone-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="/assets/icone-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Synthèses">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/icone-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/icone-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="/assets/icone-1024.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Synthèses">
 <link rel="preload" href="/assets/polices/synthese-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=b4de5e93"><link rel="stylesheet" href="/cours/droit-civil-examens/page.css?v=b4de5e93">
+<link rel="stylesheet" href="/assets/site.css?v=fb126a0d"><link rel="stylesheet" href="/cours/droit-civil-examens/page.css?v=fb126a0d">
 <script>try{localStorage.getItem('s-theme')==='nuit'&&(document.documentElement.dataset.theme='nuit')}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Synthèses","item":"https://syntheses-bac1-ingenieur.github.io/"},{"@type":"ListItem","position":2,"name":"Droit civil : schémas et examens blancs","item":"https://syntheses-bac1-ingenieur.github.io/cours/droit-civil-examens/"}]}</script>
 </head>
@@ -336,7 +336,7 @@
 <div class="fg"><label>Qui prouve ?<select name="qui"><option value="e">Une entreprise</option><option value="p">Un non-entreprise</option></select></label>
 <label>Contre qui ?<select name="contre"><option value="e">Une entreprise</option><option value="p">Un non-entreprise</option></select></label>
 <label>Acte manifestement étranger à l'entreprise de celui contre qui on prouve ?<select name="etr"><option value="0">Non</option><option value="1">Oui (personne physique)</option></select></label>
-<label>Montant de l'acte (€)<input name="m" type="number" min="0" step="100" value="5000"></label></div>
+<label>Montant de l'acte (€)<input name="m" type="text" autocomplete="off" inputmode="decimal" value="5000"></label></div>
 <div class="out"></div></div>
 </div></details>
 
@@ -481,8 +481,8 @@
 <div><div class="nd a">Bénéfice de division</div><div class="nd">S'il y a plusieurs cautions, la dette se divise entre elles : chacune n'est tenue que de sa part.</div></div></div>
 <div class="err"><b class="lb">Contradiction entre les parties 3 et 7</b><p>Partie 3 : la division se fait par <b>parts viriles</b> (fractions identiques). Partie 7 : chaque caution peut exiger la division « à proportion de son engagement ». Les deux coïncident quand les cautions se sont engagées pour le même montant ; si leurs engagements diffèrent, retiens la formule de la partie 7, plus précise.</p></div>
 <div class="tool" data-calc="caution"><h4>Combien le créancier peut-il réclamer à une caution ?</h4><p class="note">Hypothèse : le débiteur principal ne paie pas, toutes les cautions se sont engagées pour la totalité de la dette.</p>
-<div class="fg"><label>Dette impayée (€)<input name="d" type="number" min="0" step="100" value="30000"></label>
-<label>Nombre de cautions<input name="n" type="number" min="1" max="10" value="3"></label>
+<div class="fg"><label>Dette impayée (€)<input name="d" type="text" autocomplete="off" inputmode="decimal" value="30000"></label>
+<label>Nombre de cautions<input name="n" type="text" autocomplete="off" inputmode="decimal" value="3"></label>
 <label>Forme<select name="f"><option value="s">Simple</option><option value="c">Solidaire entre cautions</option><option value="p">Solidaire avec le débiteur principal</option></select></label></div>
 <div class="out"></div></div>
 <div class="cp"><b class="lb">Renvoi partie 7</b><p>La caution qui a payé est <b>subrogée</b> dans les droits du créancier contre le débiteur. La caution à titre gratuit est protégée : un cautionnement manifestement disproportionné à ses facultés de remboursement (biens et revenus) est nul (art. 2043sexies §2).</p></div>
@@ -701,9 +701,9 @@
 <li><b>À l'unanimité</b> : les autres actes d'administration (baux, travaux) et les actes de disposition du <b>bien entier</b> (vente, hypothèque).</li>
 <li>Blocage ? Les autres demandent au juge de contraindre le récalcitrant pour les actes d'administration nécessaires.</li></ol></div>
 <div class="tool" data-calc="copro"><h4>Charges et indemnité d'occupation</h4><p class="note">Deux copropriétaires ordinaires. L'un occupe seul le bien : il doit à l'autre une indemnité égale à la valeur locative multipliée par la part de l'autre.</p>
-<div class="fg"><label>Part de l'occupant (%)<input name="a" type="number" min="0" max="100" value="50"></label>
-<label>Coût des travaux d'entretien (€)<input name="t" type="number" min="0" step="100" value="12000"></label>
-<label>Valeur locative mensuelle (€)<input name="v" type="number" min="0" step="10" value="1000"></label></div>
+<div class="fg"><label>Part de l'occupant (%)<input name="a" type="text" autocomplete="off" inputmode="decimal" value="50"></label>
+<label>Coût des travaux d'entretien (€)<input name="t" type="text" autocomplete="off" inputmode="decimal" value="12000"></label>
+<label>Valeur locative mensuelle (€)<input name="v" type="text" autocomplete="off" inputmode="decimal" value="1000"></label></div>
 <div class="out"></div></div>
 <div class="eg"><b class="lb">Exemple du cours</b><p>Pendant la procédure de divorce, l'épouse habite seule la maison achetée 50/50 : elle doit à son mari une indemnité égale à la moitié du loyer que la maison pourrait rapporter.</p></div>
 <div class="err"><b class="lb">Ambiguïté du support</b><p>« Chaque copropriétaire peut disposer de sa part indivise et, par exemple, la grever de droits réels, sous réserve de l'accord du ou des autres copropriétaires. » L'exemple qui suit (vendre sa part à un tiers) montre qu'un copropriétaire dispose seul de sa part ; la réserve de l'accord des autres se lit comme visant la constitution de droits réels sur la part. À l'examen, cite la phrase telle quelle si on te la demande.</p></div>
@@ -894,7 +894,7 @@
 <div class="tool" data-calc="presc"><h4>Date d'acquisition par prescription</h4><p class="note">Pour un immeuble ou un meuble perdu ou volé. Ajoute les éventuelles périodes de suspension (une interruption fait repartir la date de début).</p>
 <div class="fg"><label>Situation<select name="t"><option value="ib">Immeuble, bonne foi à l'entrée</option><option value="im">Immeuble, mauvaise foi à l'entrée</option><option value="mv">Meuble perdu ou volé, acquis de bonne foi</option><option value="mc">Meuble confié volontairement, acquis de bonne foi</option></select></label>
 <label>Début de la possession (ou dernière interruption)<input name="d" type="date" value="2016-03-15"></label>
-<label>Durée totale des suspensions (mois)<input name="s" type="number" min="0" value="0"></label></div>
+<label>Durée totale des suspensions (mois)<input name="s" type="text" autocomplete="off" inputmode="decimal" value="0"></label></div>
 <div class="out"></div></div>
 <h4>Ne pas confondre : la prescription extinctive</h4>
 <p>Elle éteint une action (et parfois le droit lui-même) par le non-usage prolongé. Droits réels d'usage : <b>30 ans</b> de non-usage (art. 3.16, 2°) ; l'exercice par un seul indivisaire l'empêche.</p>
@@ -929,8 +929,8 @@
  </div></div></figure>
 <div class="tool" data-calc="acces"><h4>Indemnité d'accession</h4><p class="note">Construction d'un tiers sur le terrain d'autrui.</p>
 <div class="fg"><label>Le tiers était<select name="f"><option value="b">Possesseur de bonne foi</option><option value="m">De mauvaise foi</option></select></label>
-<label>Plus-value apportée au terrain (€)<input name="pv" type="number" min="0" step="1000" value="60000"></label>
-<label>Coût matériaux + main-d'œuvre (€)<input name="c" type="number" min="0" step="1000" value="45000"></label></div>
+<label>Plus-value apportée au terrain (€)<input name="pv" type="text" autocomplete="off" inputmode="decimal" value="60000"></label>
+<label>Coût matériaux + main-d'œuvre (€)<input name="c" type="text" autocomplete="off" inputmode="decimal" value="45000"></label></div>
 <div class="out"></div></div>
 <div class="err"><b class="lb">Erreurs du support</b><p>(1) Dans les conditions, « dépense faite sur la chose d'autrui (impure) » : lire <b>impense</b>. (2) « Régime plus favorable pour les tiers <b>propriétaires</b> de bonne foi du terrain » : lire les tiers <b>possesseurs</b> de bonne foi. Ces règles ne s'appliquent pas à l'emphytéose et au droit de superficie (partie 6).</p></div>
 <h4>Les fruits acquis par un autre que le propriétaire</h4>
@@ -1139,11 +1139,11 @@
 <div class="flow"><div class="nd k">1. Créanciers privilégiés<small>dans l'ordre fixé par la loi, à hauteur de la créance garantie</small></div><span class="ar"></span><div class="nd a">2. Créanciers hypothécaires et gagistes<small>par rang : le premier dans le temps l'emporte (prior tempore potior iure)</small></div><span class="ar"></span><div class="nd">3. Créanciers chirographaires<small>au prorata, avec le solde impayé des créanciers garantis</small></div></div></figure>
 <p><b>Sûretés spéciales</b> : en général conventionnelles (rarement légales), sur un ou plusieurs biens (sûretés réelles) ou une personne (sûretés personnelles), au profit de créanciers déterminés ; elles font échapper à la loi du concours. <b>Privilège</b> : droit de priorité que <b>seule la loi</b> accorde, en raison de la qualité de la créance (« pas de privilège sans texte ») ; <b>général</b> (frais de justice, sur tous les biens) ou <b>spécial</b> (vendeur impayé d'un meuble ou d'un immeuble, sur ce bien). Les privilégiés passent même avant les hypothécaires ; au-delà de la créance garantie, ils rejoignent les chirographaires.</p>
 <div class="tool" data-calc="repart"><h4>Répartition du prix d'un bien entre créanciers</h4><p class="note">Un seul bien vendu, sur lequel portent le privilège et les hypothèques. Les dates déterminent le rang hypothécaire.</p>
-<div class="fg"><label>Prix de vente disponible (€)<input name="a" type="number" min="0" step="1000" value="200000"></label>
-<label>Créance privilégiée (€)<input name="p" type="number" min="0" step="1000" value="10000"></label>
-<label>Créances chirographaires (total, €)<input name="c" type="number" min="0" step="1000" value="60000"></label></div>
-<div class="fg" style="margin-top:10px"><label>Hypothèque A · date<input name="d1" type="date" value="2019-05-02"></label><label>Hypothèque A · montant (€)<input name="h1" type="number" min="0" step="1000" value="120000"></label>
-<label>Hypothèque B · date<input name="d2" type="date" value="2022-09-15"></label><label>Hypothèque B · montant (€)<input name="h2" type="number" min="0" step="1000" value="100000"></label></div>
+<div class="fg"><label>Prix de vente disponible (€)<input name="a" type="text" autocomplete="off" inputmode="decimal" value="200000"></label>
+<label>Créance privilégiée (€)<input name="p" type="text" autocomplete="off" inputmode="decimal" value="10000"></label>
+<label>Créances chirographaires (total, €)<input name="c" type="text" autocomplete="off" inputmode="decimal" value="60000"></label></div>
+<div class="fg" style="margin-top:10px"><label>Hypothèque A · date<input name="d1" type="date" value="2019-05-02"></label><label>Hypothèque A · montant (€)<input name="h1" type="text" autocomplete="off" inputmode="decimal" value="120000"></label>
+<label>Hypothèque B · date<input name="d2" type="date" value="2022-09-15"></label><label>Hypothèque B · montant (€)<input name="h2" type="text" autocomplete="off" inputmode="decimal" value="100000"></label></div>
 <div class="out"></div></div>
 <div class="err"><b class="lb">Erreurs de traduction</b><p>« Cautions spéciales » = <b>sûretés spéciales</b> ; « cautionnements de bonne fin » = sûretés <b>personnelles</b> ; « loi de l'accord » = loi du <b>concours</b> ; « principe de la concurrence entre débiteurs » = concours entre <b>créanciers</b> ; « situation de concordance » = situation de <b>concours</b> ; « l'actif de la succession » = l'actif du <b>patrimoine</b>.</p></div>
 </div></details>
@@ -1318,8 +1318,8 @@
 <li><b>Erreur substantielle</b> (cours) : j'achète un tableau au prix d'un original, c'est une reproduction ; j'achète un terrain que je crois à bâtir, il ne l'est pas.</li>
 <li><b>Dol</b> (cours) : compteur kilométrique trafiqué, défauts d'un appartement masqués. Si j'ai vu la fraude et j'achète quand même, le dol n'a aucun effet.</li></ul></div>
 <div class="tool" data-calc="lesion"><h4>Rescision pour lésion d'un immeuble</h4><p class="note">Le vendeur peut demander la rescision si le prix est inférieur aux 5/12 de la valeur (lésion de plus de 7/12). Vente commutative seulement : pas si le prix est une rente viagère.</p>
-<div class="fg"><label>Valeur réelle de l'immeuble (€)<input name="v" type="number" min="0" step="1000" value="300000"></label>
-<label>Prix convenu (€)<input name="p" type="number" min="0" step="1000" value="120000"></label>
+<div class="fg"><label>Valeur réelle de l'immeuble (€)<input name="v" type="text" autocomplete="off" inputmode="decimal" value="300000"></label>
+<label>Prix convenu (€)<input name="p" type="text" autocomplete="off" inputmode="decimal" value="120000"></label>
 <label>Date de la vente<input name="d" type="date" value="2026-06-01"></label></div>
 <div class="out"></div></div>
 <h4>Capacité, objet, cause</h4>
@@ -1440,7 +1440,7 @@
 <li>Le dépôt est-il gratuit, ne profite-t-il pas qu'au dépositaire, et l'initiative ne vient-elle pas de lui ? Si les trois sont vrais (et sans clause contraire) → faute appréciée <b>in concreto</b> : a-t-il soigné la chose comme les siennes ?</li>
 <li>Sinon (rémunéré, proposé par lui, à son seul profit, ou clause) → faute <b>in abstracto</b> : comparé à une personne normalement prudente.</li></ol></div>
 <div class="tool" data-calc="hotel"><h4>Responsabilité de l'hôtelier</h4><p class="note">Plafond par sinistre : 100 fois le prix de la nuitée, sauf si le bien était déposé entre ses mains, s'il a refusé un dépôt obligatoire, ou si la faute vient de lui ou de son personnel. Exonéré si la faute vient du voyageur, d'une force majeure ou d'un vice de la chose.</p>
-<div class="fg"><label>Prix de la chambre par nuit (€)<input name="n" type="number" min="0" step="5" value="120"></label><label>Valeur des biens perdus (€)<input name="v" type="number" min="0" step="100" value="20000"></label>
+<div class="fg"><label>Prix de la chambre par nuit (€)<input name="n" type="text" autocomplete="off" inputmode="decimal" value="120"></label><label>Valeur des biens perdus (€)<input name="v" type="text" autocomplete="off" inputmode="decimal" value="20000"></label>
 <label>Situation<select name="s"><option value="c">Biens laissés dans la chambre</option><option value="d">Biens déposés à la réception ou dépôt refusé</option><option value="p">Vol par un membre du personnel</option><option value="x">Faute du voyageur, force majeure ou vice de la chose</option></select></label></div>
 <div class="out"></div></div>
 <div class="err"><b class="lb">Erreur du support</b><p>Note 7 : la culpa levis in concreto est traduite « légère négligence <b>sans</b> un cas concret » ; lire « <b>dans</b> un cas concret » : la faute légère jugée selon les circonstances et les habitudes de la personne.</p></div>
@@ -1531,6 +1531,34 @@
 </main>
 <footer class="pied"><div class="col"><p>Contenu basé uniquement sur les sept parties du syllabus « Introduction au droit et droit civil » (UMONS 2026–2027) et ses deux schémas, sans recherche en ligne. Les exemples, schémas, exercices d'entraînement et questions d'examen ont été ajoutés pour la révision ; les erreurs des supports sont signalées à l'endroit concerné.</p><p>Projet imaginé et tenu à jour par <b>Erkan</b>.</p><nav aria-label="Pied de page"><a href="/">Toutes les synthèses</a><a href="/videos/">Vidéos</a><a href="/commentaires/?page=droit-civil-examens">Commentaires</a><button type="button" data-theme-bascule>Lecture de nuit</button></nav></div></footer>
 </div>
+<script>
+/* Lecture des nombres tapés à la main, commune à toutes les pages qui calculent. Essai : node outils/essais/nombre.mjs
+   Acceptés : espaces des milliers, virgule ou point décimal, « % », « € », vrai signe moins (−).
+   « 12.000 » vaut douze mille dans les cours qui écrivent ainsi leurs milliers (milliers = true : comptabilité, droit).
+   Ailleurs il peut se lire 12000 ou 12 : la page le dit au lieu de deviner. */
+function lireNombre(texte, milliers) {
+  const brut = String(texte ?? '').trim();
+  let t = brut.replace(/^€\s*|\s*[€%]$/g, '').replace(/[−–]/g, '-').replace(/^([-+])\s+/, '$1').replace(/(\d)\s(?=\d{3}(?!\d))/g, '$1');
+  if (!t) return null;
+  if (/^[-+]?[1-9]\d{0,2}(\.\d{3})+(,\d*)?$/.test(t)) {
+    if (!milliers && /^[^.]+\.\d+$/.test(t)) throw Error(`«\u00a0${brut}\u00a0» peut se lire ${t.replace('.', '')} ou ${t.replace('.', ',')}\u00a0: écrire l’un des deux.`);
+    t = t.replace(/\./g, '');
+  }
+  t = t.replace(',', '.');
+  if (!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t) || !isFinite(t)) throw Error(`«\u00a0${brut.slice(0, 40)}\u00a0» n’est pas un nombre.`);
+  return Number(t);
+}
+// un champ refusé est marqué, et l'erreur sait de quel champ elle vient
+function refuser(champ, message) { champ.setAttribute('aria-invalid', 'true'); throw Object.assign(Error(message), { champ }); }
+// pendant la frappe, « 12 00 » ou un signe seul sont des nombres en cours d'écriture, pas des erreurs
+function lireChamp(champ, milliers) {
+  let v; try { v = lireNombre(champ.value.replace(/\s/g, '').replace(/^[-+−–]$/, ''), milliers); } catch (e) { refuser(champ, e.message); }
+  champ.removeAttribute('aria-invalid'); return v;
+}
+function direErreur(sortie, message) { if (sortie.textContent === message) return; const p = document.createElement('p'); p.className = 'illisible'; if (!sortie.closest('[aria-live]')) p.setAttribute('role', 'alert'); p.textContent = message; sortie.replaceChildren(p); }
+// une saisie illisible prend la place du résultat : jamais un résultat faux, jamais l'ancien
+const garder = (calcul, sortie) => () => { try { calcul(); } catch (e) { if (!e.champ) throw e; direErreur(sortie, e.message); } };
+</script>
 <script>
 const QP={},QX=[];
 QP[1]=[
@@ -1760,7 +1788,7 @@ QX[2]=[
 
 const CALC=(()=>{
 const g=(t,n)=>t.querySelector(`[name="${n}"]`).value;
-const num=(t,n)=>{const v=parseFloat(String(g(t,n)).replace(',','.'));return isFinite(v)?v:0};
+const num=(t,n)=>lireChamp(t.querySelector(`[name="${n}"]`),true)??0; // champ vide : 0
 const eur=x=>new Intl.NumberFormat('fr-BE',{maximumFractionDigits:2}).format(Math.round(x*100)/100)+' €';
 const pd=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null};
 const addM=(d,mo)=>{const r=new Date(d.getFullYear(),d.getMonth()+mo,1);const last=new Date(r.getFullYear(),r.getMonth()+1,0).getDate();r.setDate(Math.min(d.getDate(),last));return r};
@@ -1912,7 +1940,8 @@ function exRun(box,d,chrono){
     if(a.dataset.a==='redo')exRun(box,d,chrono);
     if(a.dataset.a==='err'){const on=a.getAttribute('aria-pressed')!=='true';a.setAttribute('aria-pressed',on);a.textContent=on?'Afficher toutes les questions':'Voir seulement mes erreurs';$$('.qq',box).forEach(q=>q.classList.toggle('hid',on&&q.dataset.ok==='1'))}
   };
-  if(chrono)box._t=setInterval(()=>{st.left--;tm.textContent=mmss(Math.max(st.left,0));tm.classList.toggle('low',st.left<=60);if(st.left<=0){clearInterval(box._t);exEnd(box,d,true)}},1000);
+  // écran verrouillé, le navigateur suspend ce passage : le temps restant se calcule depuis l'heure de départ
+  if(chrono)box._t=setInterval(()=>{st.left=d.min*60-Math.round((Date.now()-st.t0)/1000);tm.textContent=mmss(Math.max(st.left,0));tm.classList.toggle('low',st.left<=60);if(st.left<=0)exEnd(box,d,true)},1000);
 }
 function exEnd(box,d,timeout){
   const st=box._s;if(st.done)return;st.done=true;clearInterval(box._t);
@@ -1935,13 +1964,13 @@ function exEnd(box,d,timeout){
 $$('.xm').forEach(exStart);
 
 /* ---------- Calculateurs ---------- */
-$$('.tool[data-calc]').forEach(t=>{const f=CALC[t.dataset.calc];if(!f)return;const run=()=>{try{f(t)}catch(e){}};t.addEventListener('input',run);t.addEventListener('change',run);t.addEventListener('click',e=>{if(e.target.closest('button'))setTimeout(run,0)});run()});
+$$('.tool[data-calc]').forEach(t=>{const f=CALC[t.dataset.calc];if(!f)return;const run=garder(()=>f(t),t.querySelector('.out'));t.addEventListener('input',run);t.addEventListener('change',run);t.addEventListener('click',e=>{if(e.target.closest('button'))setTimeout(run,0)});run()});
 
 drawChips();route();
 }
 
 </script>
 
-<script src="/assets/site.js?v=b4de5e93" defer></script>
+<script src="/assets/site.js?v=fb126a0d" defer></script>
 </body>
 </html>

@@ -20,6 +20,10 @@ Le droit civil existe en deux formats : `<nom>.mp4`, vertical, pour un télépho
 
 Le contenu est dans `outils/sources/<page>/index.html`. Reconstruire avec `node outils/build.mjs <page>`, puis envoyer. Le détail est dans `outils/LISEZMOI.md`.
 
+## Installer le site comme une application
+
+Sur un Mac (macOS 14 ou plus récent), dans Safari : ouvrir le site, puis **Fichier → Ajouter au Dock**. Les cours se lisent ensuite sans connexion ; les vidéos et les commentaires demandent internet. L'application se met à jour seule après chaque publication.
+
 ## Commentaires
 
 La page Commentaires affiche les *issues* de ce dépôt. Pour modérer : ouvrir l'onglet **Issues**, puis répondre, fermer, verrouiller ou supprimer.

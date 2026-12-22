@@ -133,7 +133,7 @@ sub,sup{line-height:0}
 <span class="k-eyebrow">Mathématiques 1 · UMONS · Une idée d'Erkan</span>
 <h1>Syllabus d'exercices progressif</h1>
 <p class="k-lead">36 étapes, 242 exercices corrigés. Chaque étape ajoute <b>une seule</b> nouvelle compétence à celles des étapes précédentes : fais-les dans l'ordre.</p>
-<div class="how box"><b>Comment l'utiliser</b><ol><li>Lis la « méthode en bref » de l'étape.</li><li>Écris ta résolution dans la zone sous l'exercice (elle reste enregistrée sur ton appareil).</li><li>Ouvre ensuite la résolution : elle s'affiche <b>étape par étape</b>. Essaie de deviner l'étape suivante avant de cliquer.</li><li>Coche « J'ai réussi seul » uniquement si tu l'as fait sans aide.</li><li>Passe à l'étape suivante quand tu réussis au moins les trois quarts des exercices.</li></ol></div>
+<div class="how box"><b>Comment l'utiliser</b><ol><li>Lis la « méthode en bref » de l'étape.</li><li>Écris ta résolution dans la zone sous l'exercice. Elle reste seulement dans ce navigateur, et Safari l'efface après sept jours d'utilisation sans visite du site : copie ailleurs ce que tu veux garder.</li><li>Ouvre ensuite la résolution : elle s'affiche <b>étape par étape</b>. Essaie de deviner l'étape suivante avant de cliquer.</li><li>Coche « J'ai réussi seul » uniquement si tu l'as fait sans aide.</li><li>Passe à l'étape suivante quand tu réussis au moins les trois quarts des exercices.</li></ol></div>
 <div class="prog"><div class="bar"><i id="gbar"></i></div><p id="gtxt" class="k-small k-mute">0 exercice réussi · 0 étape maîtrisée</p></div>
 <div class="row tools"><button type="button" class="btn ghost pbtn" id="pq">Imprimer les énoncés</button><button type="button" class="btn ghost pbtn" id="ps">Imprimer avec solutions</button><button type="button" class="btn ghost" id="all">Afficher toutes les résolutions</button><button type="button" class="k-linkbtn" id="reset">Remettre à zéro</button></div>
 <p class="k-small k-mute pnote" id="pnote" hidden>Pour imprimer sur papier : télécharge le fichier hors ligne, ouvre-le dans ton navigateur et utilise les boutons d'impression.</p>
@@ -2060,7 +2060,7 @@ sub,sup{line-height:0}
 <script>(function(){
 var KEY='math1-syllabus-progressif-v1',st={ex:{},m:{}};
 try{var r=localStorage.getItem(KEY);if(r)st=JSON.parse(r)||st;st.ex=st.ex||{};st.m=st.m||{};}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+function save(c){sauver(KEY,JSON.stringify(st),c);}
 var exBoxes=[].slice.call(document.querySelectorAll('input[data-ex]'));
 var mBoxes=[].slice.call(document.querySelectorAll('input[data-master]'));
 exBoxes.forEach(function(b){b.checked=!!st.ex[b.dataset.ex];});
@@ -2080,13 +2080,13 @@ function refresh(){
   document.getElementById('gtxt').textContent=done+' exercice'+(done>1?'s':'')+' réussi'+(done>1?'s':'')+' sur '+tot+' · '+nm+' étape'+(nm>1?'s':'')+' maîtrisée'+(nm>1?'s':'')+' sur 36';
 }
 document.addEventListener('change',function(e){var b=e.target;
-  if(b.dataset.ex){if(b.checked)st.ex[b.dataset.ex]=1;else delete st.ex[b.dataset.ex];save();refresh();}
-  if(b.dataset.master){if(b.checked)st.m[b.dataset.master]=1;else delete st.m[b.dataset.master];save();refresh();}
+  if(b.dataset.ex){if(b.checked)st.ex[b.dataset.ex]=1;else delete st.ex[b.dataset.ex];save(b);refresh();}
+  if(b.dataset.master){if(b.checked)st.m[b.dataset.master]=1;else delete st.m[b.dataset.master];save(b);refresh();}
 });
 var rs=document.getElementById('reset'),armed=false;
 rs.addEventListener('click',function(){
   if(!armed){armed=true;rs.textContent='Clique encore pour tout effacer';setTimeout(function(){armed=false;rs.textContent='Remettre à zéro';},4000);return;}
-  armed=false;rs.textContent='Remettre à zéro';st={ex:{},m:{}};save();reps={};try{localStorage.removeItem(KEY+'-rep');}catch(e){}document.querySelectorAll('textarea.rep').forEach(function(t){t.value='';t.style.height='';});
+  armed=false;rs.textContent='Remettre à zéro';st={ex:{},m:{}};save(rs);reps={};try{localStorage.removeItem(KEY+'-rep');}catch(e){}document.querySelectorAll('textarea.rep').forEach(function(t){t.value='';t.style.height='';});
   exBoxes.forEach(function(b){b.checked=false;});mBoxes.forEach(function(b){b.checked=false;});refresh();});
 document.querySelectorAll('a.next').forEach(function(a){if(!document.querySelector(a.getAttribute('href')))a.remove();});
 function doPrint(cls){
@@ -2117,7 +2117,7 @@ function grow(t){t.style.height='auto';t.style.height=Math.max(96,t.scrollHeight
 document.querySelectorAll('textarea.rep').forEach(function(t){
   if(reps[t.dataset.rep])t.value=reps[t.dataset.rep];if(t.value)grow(t);
   t.addEventListener('input',function(){grow(t);if(t.value)reps[t.dataset.rep]=t.value;else delete reps[t.dataset.rep];
-    clearTimeout(repT);repT=setTimeout(function(){try{localStorage.setItem(KEY+'-rep',JSON.stringify(reps));}catch(e){}},400);});
+    clearTimeout(repT);repT=setTimeout(function(){sauver(KEY+'-rep',JSON.stringify(reps),t);},400);});
 });
 /* Résolution étape par étape */
 function setup(d){
