@@ -19,8 +19,8 @@ var T = {
    [["went", "used to go", "would go"], "Habitude passée (in those days, every evening) → past simple, used to ou would (action répétée)."],
    [["was writing"], "En cours au moment de ma visite → past continuous."],
    [["had already finished"], "Terminé avant ma visite (moment passé) → past perfect ; already entre had et le participe."],
-   [["is not going to go", "is not going"], "Décision déjà prise → be going to (le present continuous pour un plan organisé est hors contrôle)."],
-   [["is going to stay", "is staying"], "Intention déjà décidée → be going to (present continuous accepté, mais hors contrôle)."],
+   [["is not going to go", "is not going"], "Décision déjà prise → be going to (present continuous accepté : plan organisé)."],
+   [["is going to stay", "is staying"], "Intention déjà décidée → be going to (present continuous accepté : plan organisé)."],
    [["is going to snow"], "Preuve visible (look at those dark clouds) → going to."]
   ]
  },
