@@ -14,7 +14,7 @@ f.addEventListener('submit', e => {
   e.preventDefault(); if (!verifier()) return msg.focus();
   const { type, nom, m } = texte(), une = m.replace(/\s+/g, ' '), titre = '[' + nom + '] ' + type + ' : ' + (une.length > 70 ? une.slice(0, 67).replace(/\s\S*$/, '') + '…' : une);
   open('https://github.com/' + DEPOT + '/issues/new?' + new URLSearchParams({ title: titre, body: m }), '_blank', 'noopener');
-  etat.textContent = 'GitHub est ouvert dans un nouvel onglet. Valide le message là-bas : il apparaîtra ici quelques minutes plus tard.';
+  etat.textContent = 'GitHub est ouvert dans un nouvel onglet. Valide le message là-bas : il apparaîtra ici après quelques minutes, parfois un quart d’heure.';
 });
 $('#insta').addEventListener('click', async () => {
   if (!verifier()) return msg.focus(); const { type, nom, m } = texte(), t = '[' + nom + '] ' + type + ' : ' + m;

@@ -29,6 +29,6 @@ Sur un Mac (macOS 14 ou plus récent), dans Safari : ouvrir le site, puis **Fich
 
 ## Commentaires
 
-La page Commentaires affiche les *issues* de ce dépôt. Pour modérer : ouvrir l'onglet **Issues**, puis répondre, fermer ou supprimer. Chaque message, réponse ou suppression remet le site en ligne tout seul ; la page est à jour trois à cinq minutes plus tard.
+La page Commentaires affiche les *issues* de ce dépôt. Pour modérer : ouvrir l'onglet **Issues**, puis répondre, fermer ou supprimer. Chaque message, réponse ou suppression remet le site en ligne tout seul ; la page est à jour trois minutes plus tard en général, parfois après un quart d'heure (GitHub garde ses copies dix minutes).
 
 Erreur repérée : Instagram [@krtl.erkan](https://www.instagram.com/krtl.erkan/).
