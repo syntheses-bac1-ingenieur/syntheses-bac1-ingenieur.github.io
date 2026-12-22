@@ -268,7 +268,7 @@
      "n": 42,
      "f": "42-le-droit-fiscal",
      "t": "Le droit fiscal",
-     "d": 95,
+     "d": 122,
      "p": [
       1
      ],
@@ -278,7 +278,7 @@
      "n": 43,
      "f": "43-usufruit-en-detail",
      "t": "L’usufruit en détail",
-     "d": 123,
+     "d": 150,
      "p": [
       6
      ],
@@ -288,7 +288,7 @@
      "n": 44,
      "f": "44-formalites-et-article-8-9",
      "t": "Formalités et article 8.9",
-     "d": 127,
+     "d": 154,
      "p": [
       7
      ],
@@ -298,7 +298,7 @@
      "n": 45,
      "f": "45-successifs-et-intuitu-personae",
      "t": "Contrats successifs et intuitu personae",
-     "d": 119,
+     "d": 146,
      "p": [
       7
      ],
@@ -308,7 +308,7 @@
      "n": 46,
      "f": "46-autonomie-et-convention-loi",
      "t": "Autonomie de la volonté et convention-loi",
-     "d": 110,
+     "d": 137,
      "p": [
       7
      ],
@@ -318,7 +318,7 @@
      "n": 47,
      "f": "47-relativite-et-opposabilite",
      "t": "Relativité et opposabilité",
-     "d": 133,
+     "d": 160,
      "p": [
       7
      ],
@@ -328,7 +328,7 @@
      "n": 48,
      "f": "48-objet-et-cause",
      "t": "Objet et cause",
-     "d": 112,
+     "d": 139,
      "p": [
       7
      ],
@@ -338,7 +338,7 @@
      "n": 49,
      "f": "49-duree-du-contrat",
      "t": "La durée du contrat",
-     "d": 116,
+     "d": 142,
      "p": [
       7
      ],
@@ -368,7 +368,7 @@
      "n": 52,
      "f": "52-universalites-et-hors-commerce",
      "t": "Universalités et biens hors commerce",
-     "d": 117,
+     "d": 144,
      "p": [
       4
      ],
@@ -378,7 +378,7 @@
      "n": 57,
      "f": "57-charge-et-degre-de-preuve",
      "t": "Charge et degré de la preuve",
-     "d": 103,
+     "d": 129,
      "p": [
       2
      ],
@@ -388,7 +388,7 @@
      "n": 58,
      "f": "58-corporels-incorporels-consommables",
      "t": "Corporels, incorporels, consommables",
-     "d": 108,
+     "d": 135,
      "p": [
       4
      ],
@@ -398,7 +398,7 @@
      "n": 59,
      "f": "59-meuble-ou-immeuble-ce-que-ca-change",
      "t": "Meuble ou immeuble : ce que ça change",
-     "d": 95,
+     "d": 122,
      "p": [
       4
      ],
@@ -408,7 +408,7 @@
      "n": 60,
      "f": "60-possession-effets-et-presomptions",
      "t": "Possession : effets et présomptions",
-     "d": 124,
+     "d": 151,
      "p": [
       4
      ],
@@ -418,7 +418,7 @@
      "n": 67,
      "f": "67-gage-et-hypotheque-en-detail",
      "t": "Gage et hypothèque en détail",
-     "d": 133,
+     "d": 159,
      "p": [
       6
      ],
@@ -522,7 +522,7 @@
      "f": "54-principes-du-droit-public",
      "t": "Les principes du droit public",
      "nt": "retiens ce que couvrent ces branches ; les principes, à survoler",
-     "d": 114,
+     "d": 141,
      "p": [
       1
      ],
@@ -533,7 +533,7 @@
      "f": "55-securite-sociale-et-travail",
      "t": "Sécurité sociale et droit du travail",
      "nt": "retiens ce que couvrent ces branches ; les détails des régimes, à survoler",
-     "d": 113,
+     "d": 140,
      "p": [
       1
      ],
@@ -544,7 +544,7 @@
      "f": "61-modes-derives-et-originaires",
      "t": "Modes dérivés et originaires",
      "nt": "à comprendre seulement, pas à apprendre",
-     "d": 106,
+     "d": 132,
      "p": [
       5
      ],
@@ -555,7 +555,7 @@
      "f": "63-specification-fruits-extinction",
      "t": "Spécification, fruits, extinction",
      "nt": "l’extinction est à connaître ; spécification et fruits, à comprendre",
-     "d": 107,
+     "d": 134,
      "p": [
       5
      ],
@@ -566,7 +566,7 @@
      "f": "65-usufruit-cas-particuliers",
      "t": "Usufruit : cas particuliers",
      "nt": "saute le quasi-usufruit et les actions",
-     "d": 128,
+     "d": 155,
      "p": [
       6
      ],
@@ -577,7 +577,7 @@
      "f": "66-servitudes-classification-et-regime",
      "t": "Servitudes : classification et régime",
      "nt": "saute les actions",
-     "d": 137,
+     "d": 163,
      "p": [
       6
      ],
@@ -588,7 +588,7 @@
      "f": "69-consentement-capacite-simulation",
      "t": "Consentement, capacité, simulation",
      "nt": "saute l’abus de circonstances",
-     "d": 123,
+     "d": 150,
      "p": [
       7
      ],
@@ -599,7 +599,7 @@
      "f": "70-remedes-et-clauses",
      "t": "Remèdes et clauses",
      "nt": "garde seulement l’exception d’inexécution anticipée",
-     "d": 126,
+     "d": 152,
      "p": [
       7
      ],
@@ -684,7 +684,7 @@
      "n": 53,
      "f": "53-actes-et-faits-juridiques",
      "t": "Actes et faits juridiques",
-     "d": 89,
+     "d": 116,
      "p": [
       1
      ],
@@ -694,7 +694,7 @@
      "n": 56,
      "f": "56-conflits-dans-l-espace",
      "t": "Les conflits de lois dans l’espace",
-     "d": 92,
+     "d": 118,
      "p": [
       1
      ],
@@ -704,7 +704,7 @@
      "n": 62,
      "f": "62-prescription-extinctive",
      "t": "La prescription extinctive",
-     "d": 122,
+     "d": 148,
      "p": [
       5
      ],
@@ -714,7 +714,7 @@
      "n": 64,
      "f": "64-revendication-et-mise-en-demeure",
      "t": "Revendication et mise en demeure",
-     "d": 121,
+     "d": 148,
      "p": [
       5
      ],
@@ -724,7 +724,7 @@
      "n": 68,
      "f": "68-autres-classifications-des-contrats",
      "t": "Autres classifications des contrats",
-     "d": 122,
+     "d": 148,
      "p": [
       7
      ],
@@ -734,7 +734,7 @@
      "n": 71,
      "f": "71-echange-et-services",
      "t": "L’échange et les services",
-     "d": 108,
+     "d": 135,
      "p": [
       7
      ],
@@ -744,7 +744,7 @@
      "n": 72,
      "f": "72-les-depots-speciaux",
      "t": "Les dépôts spéciaux",
-     "d": 112,
+     "d": 139,
      "p": [
       7
      ],
@@ -754,7 +754,7 @@
      "n": 73,
      "f": "73-mandat-et-cautionnement",
      "t": "Mandat et cautionnement",
-     "d": 105,
+     "d": 131,
      "p": [
       7
      ],
@@ -764,7 +764,7 @@
      "n": 74,
      "f": "74-affacturage-franchise-leasing",
      "t": "Affacturage, franchise, leasing",
-     "d": 126,
+     "d": 152,
      "p": [
       7
      ],
