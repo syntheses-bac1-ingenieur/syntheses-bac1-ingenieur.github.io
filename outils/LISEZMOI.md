@@ -6,6 +6,7 @@ Ce dossier fabrique le site ; il n'est pas publié (voir `.github/workflows/page
 - `sources/<page>/index.html` : contenu des synthèses. C'est ici qu'on corrige un texte.
 - `pages/<page>.mjs` : fiche de chaque synthèse (chapitres, styles propres à la page).
 - `site/` : accueil, vidéos, commentaires, page 404. `site/donnees.mjs` : catalogue des synthèses. `site/videos.json` : liste des vidéos. `site/manifeste.py` : recense les fichiers présents dans `videos/`.
+- `videos/pc.py` : fabrique la version 16:9 (`-pc`) des vidéos verticales de droit. La page lit cette version dès que son affiche `videos/affiches/<nom>-pc.webp` existe et que le site est reconstruit.
 - `recherche.mjs` : index de recherche. `partage.mjs` : image de partage, icônes, plan du site. Les deux demandent Playwright et le site servi sur le port 8765.
 - `style/` : feuille commune, recettes de composants, icônes. `script/site.js` : script commun.
 - `objets/` : objets 3D (`npm i && bash bundle.sh`), affiches fixes (`affiches.js`). La 3D ne démarre que si l'appareil a une carte graphique utilisable ; sinon les affiches restent et s'animent en CSS (`couper` dans `script/site.js`).

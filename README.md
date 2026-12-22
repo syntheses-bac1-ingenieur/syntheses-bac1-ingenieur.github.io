@@ -14,6 +14,8 @@ Ouvrir le dossier `videos/`, puis **Add file → Upload files**, déposer le fic
 
 Tant qu'un fichier manque, la page Vidéos renvoie vers la page d'origine de la vidéo.
 
+Le droit civil existe en deux formats : `<nom>.mp4`, vertical, pour un téléphone tenu droit, et `<nom>-pc.mp4`, 16:9, pour les autres écrans. Le second se fabrique à partir du premier avec `python3 outils/videos/pc.py`.
+
 ## Corriger une synthèse
 
 Le contenu est dans `outils/sources/<page>/index.html`. Reconstruire avec `node outils/build.mjs <page>`, puis envoyer. Le détail est dans `outils/LISEZMOI.md`.

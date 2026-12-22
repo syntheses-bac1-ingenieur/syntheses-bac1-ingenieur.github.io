@@ -4,10 +4,13 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const { L, O, M } = JSON.parse($('#liste').textContent), PAR = Object.fromEntries(L.map((v, i) => [v.id, i]));
 const H = document.documentElement, B = document.body, ecran = $('#ecran'), vd = $('#vd'), cadre = $('.cadre'), lire = $('.lire'), abs = $('.manque'), suite = $('#suite');
 const lis = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, ecris = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-const large = matchMedia('(min-width:68rem)'), NB = '\u00a0';
+const large = matchMedia('(min-width:68rem)'), paysage = matchMedia('(min-width:68rem),(orientation:landscape)'), NB = '\u00a0';
 const lien = v => $('[data-v="' + v.id + '"]'), sansAccent = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’']/g, ' ');
 let F = null, cur = -1, ouvert = false, vus = lis('s-vus', {});
-const chemin = v => F ? F[v.f] : v.k + '/' + v.f + '.mp4';
+// droit et anglais existent en deux formats : vertical pour un téléphone tenu droit, paysage (« -pc ») partout ailleurs
+const nom = v => v.f + (v.w && paysage.matches ? '-pc' : '');
+const chemin = v => F ? F[nom(v)] || F[v.f] : v.k + '/' + nom(v) + '.mp4';
+const habiller = () => { const v = L[cur], n = nom(v); ecran.dataset.format = v.k === 'micro' || n !== v.f ? 'h' : 'v'; vd.poster = '/videos/affiches/' + n + '.webp'; };
 const duree = s => s ? Math.floor(s / 60) + NB + 'min' + NB + String(Math.round(s % 60)).padStart(2, '0') : '';
 const peindre = () => { for (const v of L) { const a = lien(v); a.classList.toggle('vue', !!vus[v.id]?.v); const non = F && !F[v.f]; a.classList.toggle('absente', !!non); } };
 
@@ -35,7 +38,7 @@ const choisir = (i, o = {}) => {
   if (!o.muet || !$('#v-' + v.k).hidden) onglet(v.k);
   if (change) {
     vd.pause(); vd.controls = false; vd.removeAttribute('src'); vd.load(); B.classList.remove('joue'); ecran.classList.remove('charge');
-    ecran.dataset.format = v.k === 'micro' ? 'h' : 'v'; vd.poster = '/videos/affiches/' + v.f + '.webp';
+    habiller();
     $('#vt').textContent = v.t; $('.meta').textContent = M[v.k][0] + (v.n ? ', vidéo ' + v.n : '') + (v.d ? ' · ' + duree(v.d) : '');
     const c = v.k === 'droit' ? ['À étudier pour l’examen.', 'À étudier en partie' + NB + ': ' + (v.nt || '') + '.', 'Pas à l’examen.'][v.c] : ''; $('.note').textContent = c;
     const r = $('.ref'); r.textContent = '';
@@ -53,7 +56,7 @@ const jouer = () => {
   if (!vd.getAttribute('src')) { vd.src = '/videos/' + chemin(v); vd.defaultPlaybackRate = vd.playbackRate = +($('[name=vit]:checked').value); const p = vus[v.id]?.p; if (p > 8 && !(v.d && p > v.d - 12)) vd.addEventListener('loadedmetadata', () => { vd.currentTime = p; }, { once: true }); }
   vd.controls = true; lire.hidden = true; ecran.classList.add('charge');
   vd.play().catch(e => { if (e.name === 'NotAllowedError') { ecran.classList.remove('charge'); lire.hidden = false; } });
-  if ('mediaSession' in navigator) { navigator.mediaSession.metadata = new MediaMetadata({ title: v.t, artist: M[v.k][0], album: 'Synthèses de bac 1', artwork: [{ src: '/videos/affiches/' + v.f + '.webp', type: 'image/webp' }] }); for (const [n, d] of [['previoustrack', -1], ['nexttrack', 1]]) navigator.mediaSession.setActionHandler(n, () => pas(d)); }
+  if ('mediaSession' in navigator) { navigator.mediaSession.metadata = new MediaMetadata({ title: v.t, artist: M[v.k][0], album: 'Synthèses de bac 1', artwork: [{ src: vd.poster, type: 'image/webp' }] }); for (const [n, d] of [['previoustrack', -1], ['nexttrack', 1]]) navigator.mediaSession.setActionHandler(n, () => pas(d)); }
 };
 const pas = d => { const i = cur + d; if (!L[i] || L[i].k !== L[cur].k) return; choisir(i); adresse(); jouer(); };
 const adresse = () => history.replaceState(history.state, '', '#' + L[cur].id);
@@ -76,6 +79,7 @@ const fermer = () => { if (!ouvert) return; ouvert = false; vd.pause(); ecran.cl
 $('.ferme').addEventListener('click', () => { if (history.state?.lecteur) history.back(); else fermer(); });
 addEventListener('popstate', () => { if (ouvert && !history.state?.lecteur) fermer(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && ouvert) { e.preventDefault(); $('.ferme').click(); } });
+paysage.addEventListener('change', () => { if (!vd.getAttribute('src')) habiller(); });
 large.addEventListener('change', () => { if (large.matches && ouvert) { ouvert = false; ecran.classList.remove('ouvert'); hors(false); H.style.overflow = ''; } });
 
 $('.programme').addEventListener('click', e => { const a = e.target.closest('a[data-v]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); choisir(PAR[a.dataset.v]); if (large.matches) adresse(); else ouvrir(); jouer(); });

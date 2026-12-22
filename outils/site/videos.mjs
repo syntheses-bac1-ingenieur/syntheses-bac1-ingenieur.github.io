@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 const D=JSON.parse(fs.readFileSync(new URL('./videos.json',import.meta.url),'utf8'));
+const AFFICHES=new Set(fs.readdirSync(new URL('../../videos/affiches/',import.meta.url)));
 const nb=k=>D[k].reduce((a,g)=>a+g.i.length,0),TOUT=nb('droit')+nb('micro')+nb('anglais');
 const duree=s=>s?`${Math.floor(s/60)} min ${String(s%60).padStart(2,'0')}`:'';
 const id=(k,v)=>`${k}-${v.n||v.f}`;
@@ -13,7 +14,7 @@ const MAT={
 };
 const rangee=(k,v)=>`<li><a href="#${id(k,v)}" data-v="${id(k,v)}"><span class="n">${v.n||''}</span><span class="t">${v.t}${v.nt?`<small>${v.nt[0].toUpperCase()+v.nt.slice(1)}</small>`:''}</span><span class="d">${duree(v.d)}</span><span class="etat" aria-hidden="true"><i></i><i></i><i></i></span></a></li>`;
 const serie=(k,g)=>{let t=g.t.replace("l'examen",'l’examen');const m=/^Chapitre (\d) · (.+)$/.exec(t);return `<section${k==='anglais'?' class="sans-n"':''}><h2>${m?`<span class="ch">${m[1]}</span>${m[2]}`:t}<span class="nb">${g.i.length}</span></h2><ol>${g.i.map(v=>rangee(k,v)).join('')}</ol></section>`};
-const LISTE=Object.entries(D).flatMap(([k,G])=>G.flatMap((g,j)=>g.i.map(v=>({id:id(k,v),k,f:v.f,t:v.t,...(v.n?{n:v.n}:{}),...(v.d?{d:v.d}:{}),...(v.nt?{nt:v.nt}:{}),...(v.r?{r:v.r}:{}),...(v.p?{p:v.p}:{}),...(k==='droit'?{c:j}:k==='micro'?{p:[j+1]}:{})}))));
+const LISTE=Object.entries(D).flatMap(([k,G])=>G.flatMap((g,j)=>g.i.map(v=>({id:id(k,v),k,f:v.f,t:v.t,...(v.n?{n:v.n}:{}),...(v.d?{d:v.d}:{}),...(v.nt?{nt:v.nt}:{}),...(v.r?{r:v.r}:{}),...(v.p?{p:v.p}:{}),...(AFFICHES.has(v.f+'-pc.webp')?{w:1}:{}),...(k==='droit'?{c:j}:k==='micro'?{p:[j+1]}:{})}))));
 export default {
   url:'/videos/',fichier:'videos',actif:'videos',classe:'videos-site',quoi:'Ces vidéos peuvent',
   titre:'Vidéos de révision · Synthèses Bac 1 IG',
@@ -25,7 +26,7 @@ export default {
 <div class="k-tabs" role="tablist" aria-label="Matière">${Object.entries(MAT).map(([k,m],i)=>`<button type="button" role="tab" id="o-${k}" aria-controls="v-${k}" aria-selected="${!i}"${i?' tabindex="-1"':''}>${m.t} <span>${nb(k)}</span></button>`).join('')}</div>
 ${Object.entries(MAT).map(([k,m],i)=>`<div class="k-panel serie" id="v-${k}" role="tabpanel" aria-labelledby="o-${k}"${i?' hidden':''}><p class="intro">${m.intro}</p>${nb(k)>10?`<div class="filtre"><i class="ic" style="--i:var(--ic-loupe)"></i><input type="search" aria-label="Filtrer les vidéos de ${ech(m.t.toLowerCase())}" placeholder="Filtrer les titres" autocomplete="off" spellcheck="false"></div>`:''}${D[k].map(g=>serie(k,g)).join('')}<p class="vide" hidden>Aucun titre ne correspond. Essaie un mot plus court.</p></div>`).join('\n')}
 </div>
-<section class="ecran" id="ecran" aria-label="Lecteur vidéo" data-format="v">
+<section class="ecran" id="ecran" aria-label="Lecteur vidéo">
 <button class="ferme" type="button" aria-label="Fermer le lecteur"><i class="ic" style="--i:var(--ic-croix)"></i></button>
 <div class="cadre"><video id="vd" playsinline preload="none" aria-labelledby="vt"></video><button class="lire" type="button"><i class="ic" style="--i:var(--ic-lecture)"></i><span>Lire la vidéo</span></button><div class="manque" hidden><p></p><a class="btn" target="_blank" rel="noopener">Ouvrir la vidéo d’origine</a></div></div>
 <div class="fiche"><h2 id="vt"></h2><p class="meta"></p><p class="note"></p><p class="ref"></p>
@@ -83,19 +84,17 @@ ${Object.entries(MAT).map(([k,m],i)=>`<div class="k-panel serie" id="v-${k}" rol
 @media(min-width:68rem){
   .videos-site .tete.accueil{min-height:17.5rem;padding-bottom:5.5rem}.videos-site .tete.accueil .scene{width:23rem;bottom:-.75rem;right:var(--bord)}
   .salle{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,35rem);gap:clamp(2.5rem,5vw,5rem);align-items:start}
-  .ecran{position:sticky;top:calc(var(--barre) + 1.25rem);display:grid;gap:1.5rem;padding:1.25rem;border-radius:var(--r-l)}
-  .ecran[data-format=v]{grid-template-columns:auto minmax(0,1fr)}.ecran[data-format=v] .cadre{height:min(calc(100dvh - var(--barre) - 5rem),33rem);aspect-ratio:9/16}
-  .ecran[data-format=h] .cadre{aspect-ratio:16/9}
-  .ecran .fiche{align-self:end;min-height:19rem;display:flex;flex-direction:column;align-items:flex-start}.ecran[data-format=h] .fiche{min-height:0}
+  .ecran{position:sticky;top:calc(var(--barre) + 1.25rem);display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;padding:1.25rem;border-radius:var(--r-l)}
+  .cadre{aspect-ratio:16/9}
+  .fiche{display:flex;flex-direction:column;align-items:flex-start}
 }
 /* téléphone : le lecteur s'ouvre par-dessus la liste et la rend intacte à la fermeture */
 @media(max-width:67.99rem){
   .ecran{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;gap:1rem;padding:calc(.5rem + env(safe-area-inset-top)) var(--marge) calc(1rem + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;visibility:hidden;opacity:0;transform:translateY(2.5rem);transition:transform .32s var(--tiroir),opacity .2s ease,visibility 0s .32s}
   .ecran.ouvert{visibility:visible;opacity:1;transform:none;transition-delay:0s}
   .ferme{display:grid;place-items:center;flex:none;align-self:flex-end;width:2.75rem;height:2.75rem;margin:0 -.75rem -.25rem 0;border:0;background:none;color:var(--sur-laque);cursor:pointer}
-  .ecran .cadre{flex:none;margin-inline:auto}
-  .ecran[data-format=v] .cadre{height:min(54dvh,calc((100vw - 2*var(--marge))*16/9));aspect-ratio:9/16}
-  .ecran[data-format=h] .cadre{width:min(100%,44rem);aspect-ratio:16/9}
+  .cadre{flex:none;width:min(100%,44rem,76dvh*16/9);aspect-ratio:16/9;margin-inline:auto}
+  [data-format=v] .cadre{width:min(100%,54dvh*9/16);aspect-ratio:9/16}
   .fiche{width:100%;max-width:44rem;margin-inline:auto}
   .cmd{display:grid;grid-template-columns:1fr 1fr}.ecran .pas{justify-content:center}
 }
@@ -113,10 +112,13 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const { L, O, M } = JSON.parse($('#liste').textContent), PAR = Object.fromEntries(L.map((v, i) => [v.id, i]));
 const H = document.documentElement, B = document.body, ecran = $('#ecran'), vd = $('#vd'), cadre = $('.cadre'), lire = $('.lire'), abs = $('.manque'), suite = $('#suite');
 const lis = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, ecris = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-const large = matchMedia('(min-width:68rem)'), NB = '\\u00a0';
+const large = matchMedia('(min-width:68rem)'), paysage = matchMedia('(min-width:68rem),(orientation:landscape)'), NB = '\\u00a0';
 const lien = v => $('[data-v="' + v.id + '"]'), sansAccent = t => t.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[’']/g, ' ');
 let F = null, cur = -1, ouvert = false, vus = lis('s-vus', {});
-const chemin = v => F ? F[v.f] : v.k + '/' + v.f + '.mp4';
+// droit et anglais existent en deux formats : vertical pour un téléphone tenu droit, paysage (« -pc ») partout ailleurs
+const nom = v => v.f + (v.w && paysage.matches ? '-pc' : '');
+const chemin = v => F ? F[nom(v)] || F[v.f] : v.k + '/' + nom(v) + '.mp4';
+const habiller = () => { const v = L[cur], n = nom(v); ecran.dataset.format = v.k === 'micro' || n !== v.f ? 'h' : 'v'; vd.poster = '/videos/affiches/' + n + '.webp'; };
 const duree = s => s ? Math.floor(s / 60) + NB + 'min' + NB + String(Math.round(s % 60)).padStart(2, '0') : '';
 const peindre = () => { for (const v of L) { const a = lien(v); a.classList.toggle('vue', !!vus[v.id]?.v); const non = F && !F[v.f]; a.classList.toggle('absente', !!non); } };
 
@@ -144,7 +146,7 @@ const choisir = (i, o = {}) => {
   if (!o.muet || !$('#v-' + v.k).hidden) onglet(v.k);
   if (change) {
     vd.pause(); vd.controls = false; vd.removeAttribute('src'); vd.load(); B.classList.remove('joue'); ecran.classList.remove('charge');
-    ecran.dataset.format = v.k === 'micro' ? 'h' : 'v'; vd.poster = '/videos/affiches/' + v.f + '.webp';
+    habiller();
     $('#vt').textContent = v.t; $('.meta').textContent = M[v.k][0] + (v.n ? ', vidéo ' + v.n : '') + (v.d ? ' · ' + duree(v.d) : '');
     const c = v.k === 'droit' ? ['À étudier pour l’examen.', 'À étudier en partie' + NB + ': ' + (v.nt || '') + '.', 'Pas à l’examen.'][v.c] : ''; $('.note').textContent = c;
     const r = $('.ref'); r.textContent = '';
@@ -162,7 +164,7 @@ const jouer = () => {
   if (!vd.getAttribute('src')) { vd.src = '/videos/' + chemin(v); vd.defaultPlaybackRate = vd.playbackRate = +($('[name=vit]:checked').value); const p = vus[v.id]?.p; if (p > 8 && !(v.d && p > v.d - 12)) vd.addEventListener('loadedmetadata', () => { vd.currentTime = p; }, { once: true }); }
   vd.controls = true; lire.hidden = true; ecran.classList.add('charge');
   vd.play().catch(e => { if (e.name === 'NotAllowedError') { ecran.classList.remove('charge'); lire.hidden = false; } });
-  if ('mediaSession' in navigator) { navigator.mediaSession.metadata = new MediaMetadata({ title: v.t, artist: M[v.k][0], album: 'Synthèses de bac 1', artwork: [{ src: '/videos/affiches/' + v.f + '.webp', type: 'image/webp' }] }); for (const [n, d] of [['previoustrack', -1], ['nexttrack', 1]]) navigator.mediaSession.setActionHandler(n, () => pas(d)); }
+  if ('mediaSession' in navigator) { navigator.mediaSession.metadata = new MediaMetadata({ title: v.t, artist: M[v.k][0], album: 'Synthèses de bac 1', artwork: [{ src: vd.poster, type: 'image/webp' }] }); for (const [n, d] of [['previoustrack', -1], ['nexttrack', 1]]) navigator.mediaSession.setActionHandler(n, () => pas(d)); }
 };
 const pas = d => { const i = cur + d; if (!L[i] || L[i].k !== L[cur].k) return; choisir(i); adresse(); jouer(); };
 const adresse = () => history.replaceState(history.state, '', '#' + L[cur].id);
@@ -185,6 +187,7 @@ const fermer = () => { if (!ouvert) return; ouvert = false; vd.pause(); ecran.cl
 $('.ferme').addEventListener('click', () => { if (history.state?.lecteur) history.back(); else fermer(); });
 addEventListener('popstate', () => { if (ouvert && !history.state?.lecteur) fermer(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && ouvert) { e.preventDefault(); $('.ferme').click(); } });
+paysage.addEventListener('change', () => { if (!vd.getAttribute('src')) habiller(); });
 large.addEventListener('change', () => { if (large.matches && ouvert) { ouvert = false; ecran.classList.remove('ouvert'); hors(false); H.style.overflow = ''; } });
 
 $('.programme').addEventListener('click', e => { const a = e.target.closest('a[data-v]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); choisir(PAR[a.dataset.v]); if (large.matches) adresse(); else ouvrir(); jouer(); });
