@@ -6,6 +6,7 @@ La voix se télécharge sur https://huggingface.co/rhasspy/piper-voices (fr/fr_F
 situations.json — numéro : [image de la coupe, titre, cas, cas, cas] ; cas : [icône, situation, verdict, ton, situation dite, réponse dite].
 Part toujours de la vidéo d'origine, relue dans l'historique git : on peut donc relancer après avoir corrigé un texte.
 Écrit videos/droit/<nom>.mp4 et <nom>-pc.mp4, met à jour les durées de site/videos.json ; relancer ensuite outils/build.mjs.
+Une seule exécution à la fois : deux en même temps écraseraient les durées l'une de l'autre.
 
 800 images = 26,667 s = 3 boucles exactes de la musique : image et son restent calés après l'insertion.
 """
