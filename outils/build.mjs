@@ -11,7 +11,7 @@ const comp=c=>c.replace(/\/\*[\s\S]*?\*\//g,'').replace(/\n\s*/g,'\n').replace(/
 export function element(h,re,depuis=0){const m=new RegExp(re.source,re.flags.replace('g','')).exec(h.slice(depuis));if(!m)return null;const a=depuis+m.index,tag=/^<([a-zA-Z][\w-]*)/.exec(h.slice(a))[1];const r=new RegExp(`<(/?)${tag}\\b[^>]*?(/?)>`,'gi');r.lastIndex=a;let d=0,x,o=0;while((x=r.exec(h))){if(x[2]&&!x[1])continue;if(!x[1]){if(!d)o=r.lastIndex;d++}else if(--d===0)return{debut:a,fin:r.lastIndex,tag,ouvrante:h.slice(a,o),dedans:h.slice(o,x.index),tout:h.slice(a,r.lastIndex)}}throw new Error('balise non fermée '+re)}
 export const oter=(h,re)=>{const e=element(h,re);if(!e)throw new Error('introuvable '+re);return h.slice(0,e.debut)+h.slice(e.fin)};
 export const oterTous=(h,re)=>{let e;while((e=element(h,re)))h=h.slice(0,e.debut)+h.slice(e.fin);return h};
-export const remplacer=(h,a,b)=>{const n=typeof a==='string'?h.split(a).length-1:(h.match(new RegExp(a.source,a.flags.includes('g')?a.flags:a.flags+'g'))||[]).length;if(!n)throw new Error('absent : '+String(a).slice(0,90));return h.replace(a,b)};
+export const remplacer=(h,a,b)=>{const n=typeof a==='string'?h.split(a).length-1:(h.match(new RegExp(a.source,a.flags.includes('g')?a.flags:a.flags+'g'))||[]).length;if(!n)throw new Error('absent : '+String(a).slice(0,90));return h.replace(a,typeof a==='string'&&typeof b==='string'?()=>b:b)};
 export const scene=o=>`<div class="scene" data-objet="${o}" aria-hidden="true"><img src="/assets/objets/${o}.webp" srcset="/assets/objets/${o}-s.webp 480w, /assets/objets/${o}.webp 960w" sizes="(min-width:68rem) 34vw, 25rem" width="960" height="720" alt="" decoding="async"></div>`;
 // en-têtes : ajoute la classe et l'objet
 export const tetes=(h,o)=>h.replace(/<(header|div) class="k-chead( [^"]*)?">/g,(m,t,c='')=>`<${t} class="k-chead tete${c}">${scene(o)}`);
@@ -42,7 +42,7 @@ export const barre=(actif,plan='')=>`<a class="evite" href="#main">Aller au cont
 export const IG='<a href="https://www.instagram.com/krtl.erkan/" target="_blank" rel="noopener">@krtl.erkan</a>';
 export const avert=(quoi="Ces synthèses peuvent")=>insecables(`<p class="avert" role="note"><b>${quoi} contenir des erreurs</b> : reste attentif et vérifie avec ton cours. Une erreur repérée ? Contacte-moi sur Instagram : ${IG}</p>`);
 // typographie française : espaces insécables devant : ; ? ! » et après « (texte statique seulement)
-export const insecables=h=>h.split(/(<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<math\b[\s\S]*?<\/math>|<svg\b[\s\S]*?<\/svg>|<textarea\b[\s\S]*?<\/textarea>|<[^>]+>)/).map((x,i)=>i%2?x:x.replace(/ ([:;?!»%€])(?=[\s.,)<]|$)/g,'\u00a0$1').replace(/« /g,'«\u00a0')).join('');
+export const insecables=h=>h.split(/(<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<math\b[\s\S]*?<\/math>|<svg\b[\s\S]*?<\/svg>|<textarea\b[\s\S]*?<\/textarea>|<[^>]+>)/).map((x,i)=>i%2?x:x.replace(/ ([:;?!»%€])(?=[\s.,)<]|$)/g,'\u00a0$1').replace(/« /g,'«\u00a0').replace(/ · (?=\S)/g,'\u00a0· ').replace(/\b(Thema|[Cc]hapitres?|[Ee]xercices?|[Dd]iapos?|art\.|pp?\.|n°) (?=\d)/g,'$1\u00a0')).join('');
 export const fleches=h=>{let i=0,e;h=h.replace(/(<a\b[^>]*class="k-prev"[^>]*>)\s*←\s*/g,'$1');while((e=element(h,/<div class="k-pager"/,i))){const t=e.tout.replace(/\s*→\s*(?=<\/a>)/g,'');h=h.slice(0,e.debut)+t+h.slice(e.fin);i=e.debut+t.length}return h};
 // ---------- feuilles ----------
 export function feuilleCommune(){let c=lire(ICI+'style/site.css');c=c.replace('NUIT',NUIT).replace('/* icônes : ICONES */',`:root{${variables()}}`);ecrire(OUT+'assets/site.css',comp(c))}
@@ -50,7 +50,7 @@ export function feuillePage(p){const al=p.alias?Object.entries(p.alias).map(([k,
   for(const [n,sel,o={}] of p.recettes||[]){c+=appliquer(n,sel,n==='outil'?{JETONS:jetons,...o}:o)+'\n'}
   c+=(p.css||'').replaceAll('LAQUE;',jetons);return comp(c)}
 // ---------- synthèse ----------
-export function plan(p){const L=p.plan;return `<ol class="plan"${p.mode?` data-mode="${p.mode}"`:''}${p.etapes?` data-etapes="${p.etapes}"`:''}>${L.map((c,i)=>`<li data-vue="${c.vue||''}" data-rang="${i}"${c.bouton?` data-bouton="${c.bouton}"`:''}${c.compte===0?' data-compte="0"':''}><a href="${c.h}"><span class="num">${c.n??''}</span><span>${c.t}</span><i class="ic fait"></i></a></li>`).join('')}</ol>`}
+export function plan(p){const L=p.plan;return `<ol class="plan${L.some(c=>c.n)?'':' nu'}"${p.mode?` data-mode="${p.mode}"`:''}${p.etapes?` data-etapes="${p.etapes}"`:''}${p.titres?` data-titres="${p.titres}"`:''}>${L.map((c,i)=>`<li data-vue="${c.vue||''}" data-rang="${i}"${c.bouton?` data-bouton="${c.bouton}"`:''}${c.compte===0?' data-compte="0"':''}><a href="${c.h}"><span class="num">${c.n??''}</span><span>${c.t}</span><i class="ic fait"></i></a></li>`).join('')}</ol>`}
 export async function synthese(slug){
   const RAC=PRIVE&&fs.existsSync(PRIVE+`pages/${slug}.mjs`)?PRIVE:ICI,f=RAC+`pages/${slug}.mjs`,p=(await import(pathToFileURL(f)+'?'+fs.statSync(f).mtimeMs)).default;
   let h=lire(RAC+`sources/${p.source||slug}/index.html`);const attrs=(/<html([^>]*)>/.exec(h)[1].trim()||'lang="fr"');
@@ -77,7 +77,7 @@ ${r.scripts}
   if(/claude\.ai|claudeusercontent/.test(doc.replace(/<script[\s\S]*?<\/script>/g,'')))console.log('  ! lien claude.ai restant dans',slug);
   if(/light-dark\(/.test(doc))console.log('  ! light-dark() restant dans',slug);
   ecrire(OUT+`cours/${slug}/index.html`,doc);ecrire(OUT+`cours/${slug}/page.css`,feuillePage(p));
-  for(const x of p.fichiers||[])fs.cpSync(RAC+`sources/${p.source||slug}/${x}`,OUT+`cours/${slug}/${x}`,{recursive:true});
+  for(const x of p.fichiers||[]){const de=RAC+`sources/${p.source||slug}/${x}`,vers=OUT+`cours/${slug}/${x}`;if(p.retouche&&x.endsWith('.js'))ecrire(vers,p.retouche(x,lire(de)));else fs.cpSync(de,vers,{recursive:true})}
   return p}
 export function commun(){feuilleCommune();ecrire(OUT+'assets/site.js',lire(ICI+'script/site.js'))}
 if(process.argv[1]&&process.argv[1].endsWith('build.mjs')){commun();const D=(PRIVE||ICI)+'pages';const L=process.argv.slice(2).length?process.argv.slice(2):fs.readdirSync(D).filter(f=>f.endsWith('.mjs')).map(f=>f.slice(0,-4));for(const s of L){await synthese(s);console.log('✓',s,(fs.statSync(OUT+`cours/${s}/index.html`).size/1024|0)+' Ko, css',(fs.statSync(OUT+`cours/${s}/page.css`).size/1024).toFixed(1)+' Ko')}}

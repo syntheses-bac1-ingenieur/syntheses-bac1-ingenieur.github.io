@@ -65,9 +65,7 @@ pre.je{margin:0;white-space:pre-wrap;font:400 .9375rem/1.6 var(--police);font-va
 #v-pcmn .fields{margin:0 0 1.5rem!important}
 .cols .jr{font-size:.9062rem}.cols .jr td.acc{width:3.5rem}.cols .jr :is(td,th).n{width:5.35rem;padding-inline:.5rem}.cols .jr :is(td,th).n:last-child{padding-right:0}.cols .jr tr.cr td.lab{padding-left:1.1rem}
 @media(max-width:40rem){.bilan{grid-template-columns:minmax(0,1fr)}.jr{font-size:.875rem}.jr td.acc{width:3.4rem}.jr tr.cr td.lab{padding-left:.9rem}.jr :is(td,th).n{width:4.75rem;padding-inline:.4rem}.jr :is(th,td){padding-block:.5rem}}
-@media(max-width:40rem){
- .stack thead{display:none}.stack tr{display:grid;padding:.75rem 0;border-bottom:1px solid var(--filet)}.stack td{display:flow-root;border:0;padding:.2rem 0 .2rem 8em;text-align:left;white-space:normal}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;font-weight:600;color:var(--encre-3);font-size:.875rem}.stack td:empty{display:none}
-}`,
+`,
   html({h,element,remplacer,tetes,scene}){
     const nav=element(h,/<nav[^>]*class="topbar"/),chips=element(nav.tout,/<div[^>]*id="chips"/).tout,m=element(h,/<main/),pied=element(h,/<footer class="k-foot"/);
     let main=tetes(m.tout,'comptabilite');

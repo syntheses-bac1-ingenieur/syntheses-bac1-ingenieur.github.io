@@ -8,6 +8,10 @@ const CALME = matchMedia('(prefers-reduced-motion:reduce)').matches, SOURIS = ma
 const sansAccent = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’']/g, ' ').replace(/œ/g, 'oe');
 const ech = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+// au clavier, les changements d'état sont immédiats : aucune animation
+addEventListener('keydown', e => { if (!e.ctrlKey && !e.metaKey && !e.altKey) H.dataset.clavier = ''; }, true);
+addEventListener('pointerdown', () => { delete H.dataset.clavier; }, true);
+
 $('.evite')?.addEventListener('click', e => { e.preventDefault(); const m = $('main'); m.tabIndex = -1; m.focus(); m.scrollIntoView(); });
 
 /* ---------- Thème ---------- */
@@ -37,12 +41,16 @@ if (plan && page) {
   };
   const estFait = i => { if (window.S_FAIT) return !!window.S_FAIT(i.li.dataset.vue || i.li.dataset.rang, i.li); const c = i.vue && $(FAIT, i.vue); return !!(c && c.checked); };
   const comptables = items.filter(i => i.li.dataset.compte !== '0');
-  const nomDe = e => { const c = e.cloneNode(true); $$('.k,.k-n,.k-badge,.sn', c).forEach(x => x.remove()); return c.textContent.replace(/\s+/g, ' ').trim(); };
+  const nomDe = e => { const c = e.cloneNode(true); $$('.k,.k-n,.k-badge,.sn,.src,.pill', c).forEach(x => x.remove()); return c.textContent.replace(/\s+/g, ' ').trim().replace(/ ([:;?!»])/g, '\u00a0$1'); };
+  // identifiants stables, pour les liens profonds de la recherche
+  const TITRES = plan.dataset.titres, nommer = (i, racine) => { const v = i.li.dataset.vue || i.li.dataset.rang; $$('details.sec', racine).forEach((d, n) => { if (!d.id) d.id = 's-' + v + '-' + n; }); if (TITRES) $$(TITRES, racine).forEach((d, n) => { if (!d.id) d.id = 't-' + v + '-' + n; }); };
   const sections = i => {
     if (defile) { const e = plan.dataset.etapes; return e && i.vue ? $$(e, i.vue).filter(d => d.id).map(d => ({ d, t: nomDe($('h3,h4', d) || d) })) : []; }
     const racine = i.vue || $('main'); if (!racine) return [];
     const pan = $$('.k-panel,.panel', racine).find(visible) || racine;
-    return $$('details.sec', pan).map((d, n) => { if (!d.id) d.id = 's-' + (i.li.dataset.vue || i.li.dataset.rang) + '-' + $$('details.sec', racine).indexOf(d); return { d, t: nomDe($('h3', d) || $('summary', d)) }; });
+    nommer(i, racine);
+    const L = $$('details.sec', pan).map(d => ({ d, t: nomDe($('h3', d) || $('summary', d)) }));
+    return L.length > 1 || !TITRES ? L : $$(TITRES, pan).map(d => ({ d, t: nomDe(d) }));
   };
   const peindre = () => {
     let n = 0; for (const i of items) { const f = estFait(i); i.li.classList.toggle('ok', f); if (f && comptables.includes(i)) n++; }
@@ -57,6 +65,10 @@ if (plan && page) {
     const ol = document.createElement('ol'); ol.className = 'sections';
     ol.innerHTML = L.map(({ d, t }) => `<li><a href="#${d.id}" data-s="${d.id}">${ech(t)}</a></li>`).join(''); courant.li.append(ol);
   };
+  // le chapitre ouvert et ses sections restent visibles dans le rail
+  const ra = $('.rail-in'), bords = () => { ra.style.setProperty('--h', ra.scrollTop > 4 ? '2.25rem' : '0rem'); ra.style.setProperty('--b', ra.scrollHeight - ra.clientHeight - ra.scrollTop > 4 ? '2.25rem' : '0rem'); };
+  const cadrer = () => { if (ra.scrollHeight > ra.clientHeight) { const h = courant.li.offsetTop, b = h + courant.li.offsetHeight; if (h < ra.scrollTop + 40 || b > ra.scrollTop + ra.clientHeight) ra.scrollTop = Math.max(0, Math.min(h - 60, b - ra.clientHeight + 40)); } bords(); };
+  ra.addEventListener('scroll', bords, { passive: true });
   const maj = () => {
     const c = trouver(); if (!c) return;
     if (c !== courant) {
@@ -64,9 +76,8 @@ if (plan && page) {
       const t = $('.barre-plan span'); if (t) t.textContent = c.titre;
       const s = lire('s-prog', {}); s[PAGE] = { ...s[PAGE], d: Date.now(), c: c.titre, h: c.a.getAttribute('href') }; ecrire('s-prog', s);
       obs.disconnect(); const tt = tete(); if (tt) obs.observe(tt);
-      const ra = $('.rail-in'); if (ra && ra.scrollHeight > ra.clientHeight) { const y = c.li.offsetTop; if (y < ra.scrollTop || y > ra.scrollTop + ra.clientHeight - 80) ra.scrollTop = y - 120; }
     }
-    majSections(); mesurer(); peindre();
+    majSections(); cadrer(); mesurer(); peindre();
   };
   let att = 0; const bientot = () => { cancelAnimationFrame(att); att = requestAnimationFrame(maj); };
   const mo = new MutationObserver(bientot);
@@ -108,13 +119,19 @@ if (plan && page) {
   const depart = () => {
     if (rang !== null && items[+rang]?.bouton) $(items[+rang].bouton)?.click();
     maj();
-    if (sec) setTimeout(() => { maj(); reveler(sec); }, 120);
+    if (sec) setTimeout(() => { maj(); if (courant?.vue) nommer(courant, courant.vue); reveler(sec); }, 120);
     if (sec || rang) history.replaceState(null, '', location.pathname + location.hash);
   };
   depart(); addEventListener('load', bientot); addEventListener('resize', bientot);
 }
 
+/* ---------- Onglets : celui qu'on choisit revient au centre quand la barre déborde ---------- */
+document.addEventListener('click', e => { const t = e.target.closest?.('.k-tabs [role=tab],.k-tabs button'), b = t?.parentElement; if (b && b.scrollWidth > b.clientWidth) b.scrollTo({ left: t.offsetLeft - (b.clientWidth - t.offsetWidth) / 2, behavior: CALME || 'clavier' in H.dataset ? 'auto' : 'smooth' }); });
+
 /* ---------- Zones à défilement horizontal : fondu tant qu'il reste du contenu à droite ---------- */
+// tableaux empilés : intitulé de colonne repris dans chaque cellule, y compris celles que la page crée ensuite
+const etiqueter = () => { for (const c of $$('.stack :is(td,tbody th):not([data-l])')) { let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan; const t = c.closest('table').tHead?.rows[0]?.cells[i]; c.dataset.l = t && c.colSpan === 1 ? t.textContent.trim() : ''; if (!c.textContent.trim() && !$('input,select,button,img,svg', c)) c.classList.add('vide'); } };
+if ($('main')) { etiqueter(); new MutationObserver(etiqueter).observe($('main'), { childList: true, subtree: true }); }
 const LARGES = '.tw,.scroll,.tbl,.tbl-d,.mxwrap,.k-defile,.k-tabs,.fx';
 const fondu = e => e.classList.toggle('suite', e.scrollWidth - e.clientWidth - e.scrollLeft > 6);
 let tf = 0; const fondus = () => { cancelAnimationFrame(tf); tf = requestAnimationFrame(() => $$(LARGES).forEach(e => e.offsetParent && fondu(e))); };
@@ -161,7 +178,8 @@ const cible = async (el, on, tours = 0) => {
   s.v = on ? 1 : 0; s.tours = tours; if (!on) { s.X = s.Y = 0; } if (!boucle) { avant = performance.now(); boucle = requestAnimationFrame(image); }
 };
 const image = t => {
-  const dt = Math.min(.05, (t - avant) / 1000); avant = t; boucle = 0;
+  const dt = Math.max(0, Math.min(.05, (t - avant) / 1000)); // la première image peut porter une date antérieure à l'appel
+  avant = t; boucle = 0;
   for (const [el, s] of actives) {
     if (!el.isConnected) { finir(el, s); continue; }
     if (!s.m) continue; const r = el.getBoundingClientRect(), w = Math.round(r.width), h = Math.round(r.height); if (!w || r.bottom < -80 || r.top > innerHeight + 80) { if (!s.v) finir(el, s); continue; }

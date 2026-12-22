@@ -2,6 +2,9 @@
 export const NUIT=`--papier:#121514;--papier-2:#1b201d;--papier-3:#262c29;--encre:#e8edea;--encre-2:#aab5af;--encre-3:#8d9892;--filet:#2b322e;--filet-2:#4a5650;--filet-3:#e8edea;--vert:#5fc59d;--vert-2:#7dd5b2;--vert-pale:#162a21;--sur-vert:#08130e;--laiton:#d8b36a;--laiton-2:#e0c07f;--laiton-pale:#2d2614;--rouge:#f0918a;--rouge-pale:#341b19;--bleu:#93b5f0;--bleu-pale:#192338;--violet:#c0a2ee;--violet-pale:#271f38;--ok:#6ed0a5;--ok-pale:#15291f;--ko:#f0918a;--ko-pale:#341b19;--ombre:none;`;
 // surface laquée : mêmes jetons, valeurs « instrument »
 export const LAQUE=NUIT.replace('--papier:#121514','--papier:#111413').replace('--papier-2:#1b201d','--papier-2:#1d2320').replace('--papier-3:#262c29','--papier-3:#2a312d');
+// une fiche bristol posée sur la laque garde des jetons clairs
+export const FICHE='color-scheme:light;--papier:#fff;--papier-2:#f4f6f5;--papier-3:#e9edeb;--encre:#101413;--encre-2:#4c5752;--encre-3:#64706a;--filet:#dfe4e2;--filet-2:#b7c1bc;--vert:#0f6b4a;--vert-2:#0a5238;--sur-vert:#fff;--laiton-pale:#f7f0df;--laiton-2:#7a5716;--rouge:#a8322a;--rouge-pale:#f9ebe9;--bleu:#2857a4;--bleu-pale:#eaf0fa;--ok:#14704a;--ok-pale:#e4f2eb;--ko:#a8322a;--ko-pale:#f9ebe9;';
+export const FICHE_NUIT='color-scheme:dark;--papier:#242b28;--papier-2:#2d3531;--papier-3:#37403c;--encre:#e8edea;--encre-2:#b4beb9;--encre-3:#99a49e;--filet:#3a433f;--filet-2:#5a6660;--vert:#5fc59d;--vert-2:#7dd5b2;--sur-vert:#08130e;--laiton-pale:#3a311a;--laiton-2:#e0c07f;--rouge:#f0918a;--rouge-pale:#46241f;--bleu:#93b5f0;--bleu-pale:#24314a;--ok:#6ed0a5;--ok-pale:#1b3529;--ko:#f0918a;--ko-pale:#46241f;';
 const ic=n=>`content:"";display:inline-block;flex:none;width:1.1em;height:1.1em;background:currentColor;-webkit-mask:var(--ic-${n}) center/contain no-repeat;mask:var(--ic-${n}) center/contain no-repeat`;
 export const R={
   // L'essentiel du chapitre : seul grand aplat teinté de la page

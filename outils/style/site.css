@@ -84,6 +84,19 @@ th,td{padding:.6rem .75rem;border-bottom:1px solid var(--filet);text-align:left;
 thead th{border-bottom:1px solid var(--encre);color:var(--encre-2);font-size:.875rem;font-weight:620;vertical-align:bottom}
 tbody th{font-weight:620}
 :is(.tw,.scroll,.tbl-d,.k-defile){overflow-x:auto;max-width:100%;scrollbar-width:thin;overscroll-behavior-x:contain}
+/* petit écran : chaque ligne devient une fiche, chaque cellule porte l'intitulé de sa colonne */
+@media(max-width:40rem){
+  .stack thead{display:none}
+  .stack :is(tbody,tr){display:block}
+  .stack tr{padding:.8rem 0 .9rem;border-bottom:1px solid var(--filet)}
+  .stack :is(td,tbody th){display:flow-root;width:auto!important;padding:.2rem 0 .2rem 7.75rem;border:0;text-align:left;white-space:normal!important}
+  .stack :is(td,tbody th)::before{content:attr(data-l);float:left;width:7.1rem;margin-left:-7.75rem;font-size:.875rem;font-weight:500;line-height:1.55;color:var(--encre-3)}
+  /* la première cellule sert de titre à la fiche : pas d'intitulé */
+  .stack :is(td,tbody th):not([data-l]),.stack [data-l=""],.stack :is(td,tbody th):first-child{padding-left:0}
+  .stack :is(td,tbody th):first-child{font-weight:640}
+  .stack :is(td,tbody th):first-child::before{content:none}
+  .stack .vide{display:none}
+}
 .suite{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 2.75rem),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 2.75rem),transparent)}
 
 /* ---------- 3. Coque ---------- */
@@ -159,6 +172,7 @@ tbody th{font-weight:620}
 .plan .sections{padding:0 0 .75rem 1.95rem}
 .plan .sections a{display:block;padding:.3rem 0;color:var(--encre-3);font-size:.875rem;line-height:1.35;text-decoration:none;transition:color .14s ease}
 .plan .sections a[aria-current]{color:var(--encre);font-weight:600}
+.plan.nu>li>a{grid-template-columns:minmax(0,1fr) auto}.plan.nu .num{display:none}.plan.nu .sections{padding-left:.9rem}
 .rail-pied{display:grid;gap:.15rem;font-size:.9062rem}
 .rail-pied a{display:flex;align-items:center;gap:.55rem;min-height:2.25rem;color:var(--encre-2);text-decoration:none}
 .rail-ferme{display:none}
@@ -173,6 +187,7 @@ tbody th{font-weight:620}
   .rail{position:absolute;left:var(--bord);top:var(--tete,22rem);bottom:3rem;width:var(--rail)}
   .rail-in{position:sticky;top:calc(var(--barre) + 1.25rem);max-height:calc(100dvh - var(--barre) - 2.5rem);overflow-y:auto;scrollbar-width:none;padding:.25rem 0}
   .rail-in::-webkit-scrollbar{display:none}
+  .rail-in{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 var(--h,0rem),#000 calc(100% - var(--b,0rem)),transparent);mask-image:linear-gradient(to bottom,transparent,#000 var(--h,0rem),#000 calc(100% - var(--b,0rem)),transparent)}
   .scene{display:block;width:clamp(19rem,30vw,29rem);bottom:.1rem;right:max(var(--marge),calc(100% - var(--gauche) - var(--colonne) - 9rem))}
   .tete{min-height:clamp(19rem,25vw,24rem)}
   .tete :is(.k-wrap,.wrap,.col){padding-right:max(calc(clamp(19rem,30vw,29rem) + var(--marge) - 1.25rem),calc(100% - var(--gauche) - 40rem))}
@@ -220,6 +235,7 @@ tbody th{font-weight:620}
 .k-small{font-size:.9062rem}
 .k-nw{white-space:nowrap}
 .k-psub{margin:2.75rem 0 1rem}
+.k-panel>.k-ptools:first-child{margin-top:0}.k-panel>.k-psub:first-child{margin-top:.75rem}
 .k-top{margin-bottom:1.25rem}
 details.sec{border-bottom:1px solid var(--filet)}
 .k-ptools+details.sec{border-top:1px solid var(--encre)}
@@ -259,6 +275,7 @@ details.sec>summary h3{font-size:1.1875rem;font-weight:620;font-stretch:106%;let
 .registre b{font-size:1.1875rem;font-stretch:108%;font-weight:640;letter-spacing:-.01em;line-height:1.35;transition:color .14s ease}
 .registre small{grid-column:2/-1;max-width:40rem;color:var(--encre-2);font-size:.9688rem;line-height:1.5}
 .registre .etat{font-size:.9062rem;font-weight:600;color:var(--laiton-2);white-space:nowrap}
+.registre.nu a{grid-template-columns:minmax(0,1fr) auto}.registre.nu small{grid-column:1/-1}
 @media(hover:hover) and (pointer:fine){.registre a:hover b{color:var(--vert)}}
 
 /* ---------- 6. Pied ---------- */
@@ -290,6 +307,7 @@ dialog{color:inherit}
   ::view-transition-new(root){animation:va-e .26s ease both}
   details[open]>:is(.k-sb,.sbody){animation:ouvre .26s var(--sortie)}
   .k-panel:not([hidden]){animation:panneau .2s ease}
+  [data-clavier] :is(.k-panel,details[open]>.k-sb,details[open]>.sbody){animation:none}
 }
 @keyframes va-s{to{opacity:0}}
 @keyframes va-e{from{opacity:0}}
