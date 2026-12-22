@@ -8,5 +8,5 @@ Ce dossier fabrique le site ; il n'est pas publié (voir `.github/workflows/page
 - `site/` : accueil, vidéos, commentaires, page 404. `site/donnees.mjs` : catalogue des synthèses. `site/videos.json` : liste des vidéos. `site/manifeste.py` : recense les fichiers présents dans `videos/`.
 - `recherche.mjs` : index de recherche. `partage.mjs` : image de partage, icônes, plan du site. Les deux demandent Playwright et le site servi sur le port 8765.
 - `style/` : feuille commune, recettes de composants, icônes. `script/site.js` : script commun.
-- `objets/` : objets 3D (`npm i && bash bundle.sh`), affiches fixes (`affiches.js`).
+- `objets/` : objets 3D (`npm i && bash bundle.sh`), affiches fixes (`affiches.js`). La 3D ne démarre que si l'appareil a une carte graphique utilisable ; sinon les affiches restent et s'animent en CSS (`couper` dans `script/site.js`).
 - `polices/construire.py` : sous-ensembles de polices (licences dans `/assets/polices/`).

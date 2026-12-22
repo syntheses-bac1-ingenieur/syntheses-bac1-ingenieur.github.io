@@ -1,7 +1,9 @@
 import {T,ombre,studio,studioEtapes,eclairer} from './atelier.js';
 import {OBJETS} from './collection.js';
 let R=null,ENV=null;const cache=new Map();
-function creer(){const c=document.createElement('canvas');const R=new T.WebGLRenderer({canvas:c,alpha:true,antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:true});R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.NeutralToneMapping;R.toneMappingExposure=.92;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.setClearColor(0,0);R.debug.checkShaderErrors=false;return R}
+// Le site fournit son contexte WebGL, déjà vérifié ; sans lui (outils), le moteur crée le sien, rendu logiciel compris.
+let fourni=null;export const brancher=(canvas,context)=>{fourni={canvas,context}};
+function creer(){const R=new T.WebGLRenderer({...(fourni||{canvas:document.createElement('canvas')}),alpha:true,antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:true});R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.NeutralToneMapping;R.toneMappingExposure=.92;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.setClearColor(0,0);R.debug.checkShaderErrors=false;return R}
 export function moteur(){if(!R)R=creer();if(!ENV)ENV=studio(R);return R}
 // Préparation sans bloquer la page : le navigateur reprend la main entre deux étapes et les matières se compilent en arrière-plan.
 const pause=()=>new Promise(r=>setTimeout(r));let depart=null;const prets=new Map();

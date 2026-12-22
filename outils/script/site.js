@@ -181,15 +181,24 @@ if (btr) {
 
 /* ---------- Objets 3D ----------
    Un seul moteur WebGL ; chaque scène reçoit une copie 2D. Affiche fixe tant que rien ne bouge. */
-let moteur = null; const charger = () => moteur ??= import('/assets/objets.js').catch(() => null);
-const actives = new Map(); let boucle = 0, avant = 0;
+const actives = new Map(); let boucle = 0, avant = 0, moteur = null;
+// sans carte graphique utilisable (ou contexte perdu), un rendu logiciel figerait la page : les affiches restent et s'animent en CSS
+const couper = () => { moteur = Promise.resolve(null); document.documentElement.classList.add('sans-3d'); [...actives].forEach(([el, s]) => finir(el, s)); };
+// SwiftShader (Chrome), llvmpipe (Linux), Basic Render (Windows) : certains navigateurs ne refusent pas d'eux-mêmes
+const logiciel = gl => { let n = gl.getParameter(gl.RENDERER); const x = /webkit/i.test(n) && gl.getExtension('WEBGL_debug_renderer_info'); if (x) n = gl.getParameter(x.UNMASKED_RENDERER_WEBGL); return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(n); };
+const charger = () => {
+  if (moteur) return moteur; const c = document.createElement('canvas'); let gl = null;
+  try { gl = c.getContext('webgl2', { alpha: true, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true }); } catch {}
+  if (!gl || logiciel(gl)) { couper(); return moteur; } c.addEventListener('webglcontextlost', couper);
+  return moteur = import('/assets/objets.js').then(m => { m.brancher(c, gl); return m; }).catch(() => null);
+};
 const cible = async (el, on, tours = 0) => {
   if (CALME) return; let s = actives.get(el);
   if (!s) { if (!on) return; s = { el, a: 0, v: 0, t: 0, dx: 0, dy: 0, X: 0, Y: 0, tours: 0 }; actives.set(el, s); }
   if (tours && !s.v) s.t = 0;
   s.v = on ? 1 : 0; s.tours = tours; if (!on) s.X = s.Y = 0;
   // moteur, forme et matières d'abord : l'affiche reste en place pendant ce temps, la page ne se fige pas
-  const nom = el.dataset.objet, m = s.nom === nom ? s.m : await charger(); if (m && s.nom !== nom) { const p = m.preparer(nom).catch(() => {}); if (s.nom && !m.pret(nom)) { s.nom = ''; s.a = 0; el.classList.remove('vif'); } await p; }
+  const nom = el.dataset.objet, m = s.nom === nom ? s.m : await charger(); if (m && s.nom !== nom) { const p = m.preparer(nom).then(() => 1, () => 0); if (s.nom && !m.pret(nom)) { s.nom = ''; s.a = 0; el.classList.remove('vif'); } if (!await p) return couper(); }
   if (actives.get(el) !== s) return; if (!m || (!s.v && !s.m)) { actives.delete(el); return; } // le curseur est déjà reparti
   if (!s.m) { s.m = m; s.c = document.createElement('canvas'); s.x = s.c.getContext('2d'); el.append(s.c); }
   // l'objet d'une même scène peut changer (plateau de l'accueil) : seul le dernier demandé compte
@@ -214,7 +223,7 @@ const finir = (el, s) => { el.classList.remove('vif'); s.c?.remove(); actives.de
 document.addEventListener('visibilitychange', () => { if (!document.hidden && actives.size && !boucle) { avant = performance.now(); boucle = requestAnimationFrame(image); } });
 // au repos, prépare d'avance les objets que le curseur peut atteindre
 const repos = f => 'requestIdleCallback' in window ? requestIdleCallback(f, { timeout: 4000 }) : setTimeout(f, 300);
-const chauffer = noms => repos(async () => { const m = await charger(), n = noms.shift(); if (!m || !n) return; await m.preparer(n).catch(() => {}); chauffer(noms); });
+const chauffer = noms => repos(async () => { const m = await charger(), n = noms.shift(); if (!m || !n || !await m.preparer(n).then(() => 1, () => 0)) return; chauffer(noms); });
 window.S_SCENE = { cible, charger, chauffer };
 const armer = (r = document) => $$('.scene[data-objet]:not([data-arme])', r).forEach(el => {
   el.dataset.arme = ''; const zone = el.closest('[data-zone]') || el;
