@@ -10,7 +10,7 @@ export const R={
 [data-theme=nuit] &>TITRE{color:var(--vert)}
 & ul{margin:0;padding-left:1.15rem}& li+li{margin-top:.5rem}& li::marker{color:var(--vert)}`,
   // Encadré « grand livre » : filet, libellé dans la marge, contenu à droite
-  encadre:`&{border-top:1px solid var(--filet-2);padding:.9rem 0 .5rem}
+  encadre:`&{display:flow-root;border-top:1px solid var(--filet-2);padding:.9rem 0 .5rem}
 &>LABEL{display:block;margin:0 0 .3rem;font-size:.9375rem;font-weight:650;line-height:1.45;color:TON}
 &>:last-child{margin-bottom:0}&>:not(LABEL)+*{margin-top:.55rem}
 @container colonne (min-width:40rem){&{padding-left:10.5rem}&>LABEL{float:left;clear:left;width:9.5rem;margin:.1rem 0 0 -10.5rem;padding-right:.5rem;text-wrap:balance}}`,
@@ -24,7 +24,7 @@ export const R={
   cle:`&{border-block:1px solid var(--laiton);padding:1rem 0 1.05rem;font-size:1.125rem;font-weight:600;font-stretch:102%;line-height:1.45;text-wrap:pretty}
 & small{display:block;margin-top:.3rem;font-size:.9375rem;font-weight:400;font-stretch:100%;line-height:1.5;color:var(--encre-2)}`,
   neutre:`&{background:var(--papier-2);border-radius:var(--r);padding:1.1rem 1.35rem 1.2rem}&>:first-child{margin-top:0}&>:last-child{margin-bottom:0}`,
-  exercice:`&{border-top:1px solid var(--encre);padding:1.25rem 0 2rem;margin:0}
+  exercice:`&{border-top:1px solid var(--filet-2);padding:1.25rem 0 2rem;margin:0}
 &>:first-child{margin-top:0}&>:last-child{margin-bottom:0}`,
   // Solution : bouton discret puis bloc teinté
   solution:`&>summary{display:inline-flex;align-items:center;gap:.55rem;min-height:2.75rem;padding:.35rem 1rem .35rem .85rem;border:1px solid var(--filet-2);border-radius:var(--r-s);background:var(--papier);color:var(--encre);font-size:.9375rem;font-weight:620;line-height:1.3;list-style:none;cursor:pointer;transition:background-color .14s ease,border-color .14s ease,transform .14s var(--sortie)}
@@ -36,10 +36,19 @@ export const R={
 &[open]>summary{background:var(--papier-3);border-color:transparent}
 &>CORPS{margin-top:.75rem;background:var(--papier-2);border-radius:var(--r);padding:1.1rem 1.35rem 1.25rem}
 &>CORPS>:first-child{margin-top:0}&>CORPS>:last-child{margin-bottom:0}`,
-  option:`&{display:flex;align-items:baseline;gap:.65rem;width:100%;min-height:2.875rem;padding:.7rem .95rem;border:1px solid var(--filet-2);border-radius:var(--r-s);background:var(--papier);color:var(--encre);font:450 1rem/1.42 var(--police);text-align:left;cursor:pointer;transition:border-color .14s ease,background-color .14s ease,transform .14s var(--sortie)}
+  // même chose quand la page utilise un bouton suivi d'un bloc
+  solbouton:`&{display:inline-flex;align-items:center;gap:.55rem;min-height:2.75rem;padding:.35rem 1rem .35rem .85rem;border:1px solid var(--filet-2);border-radius:var(--r-s);background:var(--papier);color:var(--encre);font:620 .9375rem/1.3 var(--police);cursor:pointer;transition:background-color .14s ease,border-color .14s ease,transform .14s var(--sortie)}
+&::before{${ic('bas')};width:.95em;height:.95em;transition:transform .2s var(--sortie)}
+&[aria-expanded=true]::before{transform:rotate(180deg)}
+&:active{transform:scale(.98)}
+&:hover{border-color:var(--encre)}
+&[aria-expanded=true]{background:var(--papier-3);border-color:transparent}
+&+CORPS{margin-top:.75rem;background:var(--papier-2);border-radius:var(--r);padding:1.1rem 1.35rem 1.25rem}
+&+CORPS>:first-child{margin-top:0}&+CORPS>:last-child{margin-bottom:0}`,
+  option:`&{display:flex;align-items:baseline;justify-content:flex-start;gap:.65rem;width:100%;min-height:2.875rem;padding:.7rem .95rem;border:1px solid var(--filet-2);border-radius:var(--r-s);background:var(--papier);color:var(--encre);font:450 1rem/1.42 var(--police);text-align:left;cursor:pointer;transition:border-color .14s ease,background-color .14s ease,transform .14s var(--sortie)}
 &:not([disabled]):active{transform:scale(.99)}
 &:not([disabled]):hover{border-color:var(--encre);background:var(--papier-2)}
-&[disabled]{cursor:default}
+&[disabled]{cursor:default;opacity:1}
 &:is(JUSTE){border-color:var(--ok);background:var(--ok-pale);color:var(--encre);font-weight:600}
 &:is(FAUX){border-color:var(--ko);background:var(--ko-pale);color:var(--encre)}
 &:is(JUSTE)::after,&:is(FAUX)::after{${ic('coche')};margin-left:auto;align-self:center;background:var(--ok)}

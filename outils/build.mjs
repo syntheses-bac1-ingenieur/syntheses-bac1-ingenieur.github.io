@@ -15,6 +15,10 @@ export const remplacer=(h,a,b)=>{const n=typeof a==='string'?h.split(a).length-1
 export const scene=o=>`<div class="scene" data-objet="${o}" aria-hidden="true"><img src="/assets/objets/${o}.webp" srcset="/assets/objets/${o}-s.webp 480w, /assets/objets/${o}.webp 960w" sizes="(min-width:68rem) 34vw, 25rem" width="960" height="720" alt="" decoding="async"></div>`;
 // en-têtes : ajoute la classe et l'objet
 export const tetes=(h,o)=>h.replace(/<(header|div) class="k-chead( [^"]*)?">/g,(m,t,c='')=>`<${t} class="k-chead tete${c}">${scene(o)}`);
+// le titre d'une section répète parfois son numéro (« 1 » puis « 1. Le droit… »)
+export const sansDouble=h=>h.replace(/(<span[^>]*class="k-n"[^>]*>\s*(\d+)\s*<\/span>\s*<h3[^>]*>\s*)(\d+)\s*[.·)]\s*/g,(m,a,n,k)=>n===k?a:m);
+// pages où l'en-tête est à l'intérieur de la colonne : on le sort en bandeau pleine largeur, les dépliants du haut de page restent sur le papier
+export const sortirTetes=(h,o)=>h.replace(/<div class="(k-wrap|wrap)">\s*<(header|div) class="(k-chead|k-intro|chead)">([\s\S]*?)<\/\2>/g,(m,w,t,c,x)=>{const d=[];x=x.replace(/<details class="k-more">[\s\S]*?<\/details>/g,y=>(d.push(y),''));return `<${t} class="${c} tete${c==='k-intro'?' accueil':''}">${scene(o)}<div class="k-wrap">${x}</div></${t}><div class="${w}">${d.join('')}`});
 const theme=`<script>try{localStorage.getItem('s-theme')==='nuit'&&(document.documentElement.dataset.theme='nuit')}catch(e){}</script>`;
 const V=()=>process.env.V||'1';
 export const tete=({titre,desc,url,css=[],image='/assets/partage.png',extra='',attrs='lang="fr"'})=>`<!DOCTYPE html>
@@ -36,27 +40,28 @@ export const SIGMA=`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curr
 export const barre=(actif,plan='')=>`<a class="evite" href="#main">Aller au contenu</a>
 <header class="barre topbar"><a class="barre-marque" href="/" aria-label="Synthèses, accueil">${SIGMA}<span>Synthèses</span></a>${plan?`<button class="barre-plan" type="button" aria-expanded="false" aria-controls="plan" aria-label="Chapitres"><span>${plan}</span></button>`:''}<nav class="barre-nav" aria-label="Site">${[['/','Cours','cours'],['/videos/','Vidéos','videos'],['/commentaires/','Commentaires','commentaires']].map(([u,t,k])=>`<a href="${u}"${k===actif?' aria-current="'+(plan?'true':'page')+'"':''}>${t}</a>`).join('')}</nav><button class="barre-cherche" type="button" aria-label="Rechercher"><i class="ic" style="--i:var(--ic-loupe)"></i><span>Rechercher</span><kbd>Ctrl K</kbd></button><button class="barre-theme" type="button" aria-pressed="false" aria-label="Passer en lecture de nuit"><i class="ic"></i></button></header>`;
 export const IG='<a href="https://www.instagram.com/krtl.erkan/" target="_blank" rel="noopener">@krtl.erkan</a>';
-export const avert=(quoi='Ces synthèses peuvent')=>`<p class="avert" role="note"><b>${quoi} contenir des erreurs</b> : reste attentif et vérifie avec ton cours. Une erreur repérée ? Contacte-moi sur Instagram : ${IG}</p>`;
+export const avert=(quoi="Ces synthèses peuvent")=>insecables(`<p class="avert" role="note"><b>${quoi} contenir des erreurs</b> : reste attentif et vérifie avec ton cours. Une erreur repérée ? Contacte-moi sur Instagram : ${IG}</p>`);
 // typographie française : espaces insécables devant : ; ? ! » et après « (texte statique seulement)
 export const insecables=h=>h.split(/(<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<math\b[\s\S]*?<\/math>|<svg\b[\s\S]*?<\/svg>|<textarea\b[\s\S]*?<\/textarea>|<[^>]+>)/).map((x,i)=>i%2?x:x.replace(/ ([:;?!»%€])(?=[\s.,)<]|$)/g,'\u00a0$1').replace(/« /g,'«\u00a0')).join('');
-export const fleches=h=>h.replace(/(<a\b[^>]*class="k-prev"[^>]*>)\s*←\s*/g,'$1').replace(/(<div class="k-pager">[\s\S]*?<\/div>)/g,x=>x.replace(/\s*→\s*(?=<\/a>)/g,''));
+export const fleches=h=>{let i=0,e;h=h.replace(/(<a\b[^>]*class="k-prev"[^>]*>)\s*←\s*/g,'$1');while((e=element(h,/<div class="k-pager"/,i))){const t=e.tout.replace(/\s*→\s*(?=<\/a>)/g,'');h=h.slice(0,e.debut)+t+h.slice(e.fin);i=e.debut+t.length}return h};
 // ---------- feuilles ----------
 export function feuilleCommune(){let c=lire(ICI+'style/site.css');c=c.replace('NUIT',NUIT).replace('/* icônes : ICONES */',`:root{${variables()}}`);ecrire(OUT+'assets/site.css',comp(c))}
 export function feuillePage(p){const al=p.alias?Object.entries(p.alias).map(([k,v])=>`--${k}:${v}`).join(';'):'';const jetons=LAQUE+(al?al+';':'');let c='';if(al)c+=`:root{${al}}\n`;
   for(const [n,sel,o={}] of p.recettes||[]){c+=appliquer(n,sel,n==='outil'?{JETONS:jetons,...o}:o)+'\n'}
   c+=(p.css||'').replaceAll('LAQUE;',jetons);return comp(c)}
 // ---------- synthèse ----------
-export function plan(p){const L=p.plan;return `<ol class="plan"${p.mode?` data-mode="${p.mode}"`:''}>${L.map((c,i)=>`<li data-vue="${c.vue||''}" data-rang="${i}"${c.bouton?` data-bouton="${c.bouton}"`:''}${c.compte===0?' data-compte="0"':''}><a href="${c.h}"><span class="num">${c.n??''}</span><span>${c.t}</span><i class="ic fait"></i></a></li>`).join('')}</ol>`}
+export function plan(p){const L=p.plan;return `<ol class="plan"${p.mode?` data-mode="${p.mode}"`:''}${p.etapes?` data-etapes="${p.etapes}"`:''}>${L.map((c,i)=>`<li data-vue="${c.vue||''}" data-rang="${i}"${c.bouton?` data-bouton="${c.bouton}"`:''}${c.compte===0?' data-compte="0"':''}><a href="${c.h}"><span class="num">${c.n??''}</span><span>${c.t}</span><i class="ic fait"></i></a></li>`).join('')}</ol>`}
 export async function synthese(slug){
   const RAC=PRIVE&&fs.existsSync(PRIVE+`pages/${slug}.mjs`)?PRIVE:ICI,f=RAC+`pages/${slug}.mjs`,p=(await import(pathToFileURL(f)+'?'+fs.statSync(f).mtimeMs)).default;
   let h=lire(RAC+`sources/${p.source||slug}/index.html`);const attrs=(/<html([^>]*)>/.exec(h)[1].trim()||'lang="fr"');
   h=h.slice(h.indexOf('>',h.indexOf('<body'))+1,h.lastIndexOf('</body>'));
   h=h.replace(/<style\b[\s\S]*?<\/style>/g,'').replace(/\uFE0F/g,'');
-  const r=p.html({h,element,oter,oterTous,remplacer,tetes,scene});// → {main, rail, pied, avant, scripts}
-  // identifiants stables pour les sections dépliables sans id
+  const r=p.html({h,element,oter,oterTous,remplacer,tetes,scene,sansDouble,sortirTetes});// → {main, rail, pied, avant, scripts}
+  // titre long : corps réduit
+  r.main=r.main.replace(/(<(?:header|div) class="[^"]*tete accueil)(")([\s\S]*?<h1[^>]*>)([\s\S]*?)(<\/h1>)/g,(m,a,b,c,t,e)=>t.replace(/<[^>]+>/g,'').length>26?a+' long'+b+c+t+e:m);
   const url=`/cours/${slug}/`,pl=plan(p);
   const doc=`${tete({titre:`${p.onglet} · Synthèses Bac 1 IG`,desc:p.desc,url,css:[`${url}page.css`],attrs})}
-<body class="page-synthese" data-p="${slug}">
+<body class="page-synthese" data-synthese="${slug}">
 ${avert(p.quoi)}
 ${barre('cours',p.court)}
 ${r.avant||''}<div class="page">

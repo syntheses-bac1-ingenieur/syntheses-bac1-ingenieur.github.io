@@ -1,7 +1,7 @@
 /* Script commun : thème, plan des chapitres, recherche, reprise de lecture, objets 3D. Aucune dépendance. */
 (() => {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const H = document.documentElement, B = document.body, PAGE = B.dataset.p || '';
+const H = document.documentElement, B = document.body, PAGE = B.dataset.synthese || '';
 const lire = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const ecrire = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 const CALME = matchMedia('(prefers-reduced-motion:reduce)').matches, SOURIS = matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -24,11 +24,11 @@ majTheme();
 const plan = $('.plan'), rail = $('.rail'), page = $('.page');
 if (plan && page) {
   const items = $$(':scope>li', plan).map(li => ({ li, a: $('a', li), vue: document.getElementById(li.dataset.vue), bouton: li.dataset.bouton, titre: $('a>span:nth-child(2)', li).textContent }));
-  const defile = plan.dataset.mode === 'defile', FAIT = '.k-done input,.mast input,.master input,[data-master],label.done input[type=checkbox],.score input[type=checkbox]';
+  const defile = plan.dataset.mode === 'defile', FAIT = '.k-pager .k-done input,.mast input,.master input,[data-master],label.done input[type=checkbox]';
   const visible = e => e && e.offsetParent !== null;
   const tete = () => $$('.tete').find(visible);
   let courant = null;
-  const mesurer = () => { const t = tete(); if (t) page.style.setProperty('--tete', t.offsetTop + t.offsetHeight + 'px'); };
+  const mesurer = () => { const t = tete(), ri = $('.rail-in'); if (t) page.style.setProperty('--tete', t.offsetTop + t.offsetHeight + 'px'); if (ri) page.style.setProperty('--rail-h', ri.offsetHeight + 'px'); };
   const obs = new ResizeObserver(mesurer);
   const trouver = () => {
     if (defile) { const y = scrollY + Math.min(innerHeight * .35, 260); let c = items[0]; for (const i of items) if (i.vue && i.vue.getBoundingClientRect().top + scrollY <= y) c = i; return c; }
@@ -37,17 +37,18 @@ if (plan && page) {
   };
   const estFait = i => { if (window.S_FAIT) return !!window.S_FAIT(i.li.dataset.vue || i.li.dataset.rang, i.li); const c = i.vue && $(FAIT, i.vue); return !!(c && c.checked); };
   const comptables = items.filter(i => i.li.dataset.compte !== '0');
+  const nomDe = e => { const c = e.cloneNode(true); $$('.k,.k-n,.k-badge,.sn', c).forEach(x => x.remove()); return c.textContent.replace(/\s+/g, ' ').trim(); };
   const sections = i => {
-    if (defile) return [];
+    if (defile) { const e = plan.dataset.etapes; return e && i.vue ? $$(e, i.vue).filter(d => d.id).map(d => ({ d, t: nomDe($('h3,h4', d) || d) })) : []; }
     const racine = i.vue || $('main'); if (!racine) return [];
-    const pan = $$('.k-panel,.panel', racine).find(p => !p.hidden) || racine;
-    return $$('details.sec', pan).map((d, n) => { if (!d.id) d.id = 's-' + (i.li.dataset.vue || i.li.dataset.rang) + '-' + $$('details.sec', racine).indexOf(d); return { d, t: ($('h3', d) || $('summary', d)).textContent.trim() }; });
+    const pan = $$('.k-panel,.panel', racine).find(visible) || racine;
+    return $$('details.sec', pan).map((d, n) => { if (!d.id) d.id = 's-' + (i.li.dataset.vue || i.li.dataset.rang) + '-' + $$('details.sec', racine).indexOf(d); return { d, t: nomDe($('h3', d) || $('summary', d)) }; });
   };
   const peindre = () => {
     let n = 0; for (const i of items) { const f = estFait(i); i.li.classList.toggle('ok', f); if (f && comptables.includes(i)) n++; }
-    const T = comptables.length, v = T ? n / T : 0;
+    const k = window.S_COMPTE?.(), T = k ? k.t : comptables.length; if (k) n = k.f; const v = T ? n / T : 0;
     $$('.avance i').forEach(e => e.style.setProperty('--v', v));
-    $$('.avance-t').forEach(e => { e.textContent = n ? `${n} sur ${T} maîtrisé${n > 1 ? 's' : ''}` : e.dataset.vide || `${T} chapitres`; });
+    $$('.avance-t').forEach(e => { e.textContent = n ? k?.texte || `${n} sur ${T} maîtrisé${n > 1 ? 's' : ''}` : e.dataset.vide || `${T} chapitres`; });
     const s = lire('s-prog', {}); s[PAGE] = { ...s[PAGE], f: n, t: T }; ecrire('s-prog', s);
   };
   const majSections = () => {
@@ -71,7 +72,7 @@ if (plan && page) {
   const mo = new MutationObserver(bientot);
   items.forEach(i => i.vue && !defile && mo.observe(i.vue, { attributes: true, attributeFilter: ['class', 'hidden', 'style'] }));
   $$('.k-panel,.panel').forEach(p => mo.observe(p, { attributes: true, attributeFilter: ['hidden'] }));
-  if (items[0]?.bouton) mo.observe($('main'), { childList: true, subtree: true });
+  if (items[0]?.bouton) mo.observe($('main'), { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
   if (defile) { let tk = 0; addEventListener('scroll', () => { if (!tk) tk = requestAnimationFrame(() => { tk = 0; const c = trouver(); if (c !== courant) maj(); }); }, { passive: true }); }
   document.addEventListener('change', () => setTimeout(peindre, 0));
   addEventListener('hashchange', bientot);
@@ -86,7 +87,7 @@ if (plan && page) {
   };
   plan.addEventListener('click', e => {
     const a = e.target.closest('a'); if (!a) return;
-    if (a.dataset.s) { e.preventDefault(); fermer(); reveler(a.dataset.s); return; }
+    if (a.dataset.s) { fermer(); if (!defile) { e.preventDefault(); reveler(a.dataset.s); } return; }
     const i = items.find(x => x.a === a);
     if (i?.bouton) { e.preventDefault(); $(i.bouton)?.click(); scrollTo(0, 0); }
     fermer();
@@ -112,6 +113,14 @@ if (plan && page) {
   };
   depart(); addEventListener('load', bientot); addEventListener('resize', bientot);
 }
+
+/* ---------- Zones à défilement horizontal : fondu tant qu'il reste du contenu à droite ---------- */
+const LARGES = '.tw,.scroll,.tbl,.tbl-d,.mxwrap,.k-defile,.k-tabs,.fx';
+const fondu = e => e.classList.toggle('suite', e.scrollWidth - e.clientWidth - e.scrollLeft > 6);
+let tf = 0; const fondus = () => { cancelAnimationFrame(tf); tf = requestAnimationFrame(() => $$(LARGES).forEach(e => e.offsetParent && fondu(e))); };
+document.addEventListener('scroll', e => { if (e.target.matches?.(LARGES)) fondu(e.target); }, { capture: true, passive: true });
+document.addEventListener('toggle', fondus, true); addEventListener('resize', fondus); addEventListener('load', fondus);
+if ($('main')) new MutationObserver(fondus).observe($('main'), { attributes: true, attributeFilter: ['hidden'], subtree: true, childList: true });
 
 /* ---------- Recherche dans toutes les synthèses ---------- */
 const btr = $('.barre-cherche');
@@ -154,6 +163,7 @@ const cible = async (el, on, tours = 0) => {
 const image = t => {
   const dt = Math.min(.05, (t - avant) / 1000); avant = t; boucle = 0;
   for (const [el, s] of actives) {
+    if (!el.isConnected) { finir(el, s); continue; }
     if (!s.m) continue; const r = el.getBoundingClientRect(), w = Math.round(r.width), h = Math.round(r.height); if (!w || r.bottom < -80 || r.top > innerHeight + 80) { if (!s.v) finir(el, s); continue; }
     s.a += (s.v - s.a) * (1 - Math.exp(-dt * (s.v ? 5 : 7))); s.dx += (s.X - s.dx) * (1 - Math.exp(-dt * 5)); s.dy += (s.Y - s.dy) * (1 - Math.exp(-dt * 5)); s.t += dt;
     if (s.tours && s.t > s.duree * s.tours) s.v = 0;

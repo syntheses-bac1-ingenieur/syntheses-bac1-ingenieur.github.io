@@ -6,7 +6,8 @@ export default {
   plan:[['accueil','','Accueil',0],['variables',1,'Variables et niveaux de mesure'],['tableaux',2,'Tableaux et graphiques'],['centrale',3,'Tendance centrale'],['dispersion',4,'Dispersion et forme'],['deux-dim',5,'Deux dimensions'],['regression',6,'Régression linéaire'],['correlation',7,'Corrélation'],['non-lineaire',8,'Ajustement non linéaire'],['demonstrations','','Démonstrations',0],['atelier-correlation','','Atelier corrélation',0],['outils','','Calculateurs',0],['formulaire','','Formulaire',0],['entrainement','','Entraînement',0]].map(([i,n,t,c])=>({h:'#'+i,vue:'v-'+i,n,t,...(c===0?{compte:0}:{})})),
   recettes:[
     ['essentiel','.ess',{TITRE:'h3'}],
-    ['encadre',['.def','.box.cas','.box.ok-b'],{LABEL:':is(b:first-child,.h)',TON:'var(--encre)'}],
+    ['encadre',['.def','.box.ok-b'],{LABEL:':is(b:first-child,.h)',TON:'var(--encre)'}],
+    ['encadre','.box.cas',{LABEL:'.h',TON:'var(--violet)'}],
     ['encadre','.box.memo',{LABEL:'.h',TON:'var(--laiton-2)'}],
     ['serre',':is(.grid2,.cols,.dgoal) :is(.def,.box:not(.piege,.err))',{LABEL:':is(b:first-child,.h)'}],
     ['piege',['.box.piege','.box.err'],{LABEL:'.h'}],
