@@ -7,6 +7,7 @@ Ce dossier fabrique le site ; il n'est pas publié (voir `.github/workflows/page
 - `pages/<page>.mjs` : fiche de chaque synthèse (chapitres, styles propres à la page).
 - `site/` : accueil, vidéos, commentaires, page 404. `site/donnees.mjs` : catalogue des synthèses. `site/videos.json` : liste des vidéos. `site/manifeste.py` : recense les fichiers présents dans `videos/`.
 - `videos/pc.py` : fabrique la version 16:9 (`-pc`) des vidéos verticales de droit. La page lit cette version dès que son affiche `videos/affiches/<nom>-pc.webp` existe et que le site est reconstruit.
+- `videos/situations.py` : ajoute aux vidéos de droit la scène « Mise en situation » (trois cas concrets, juste avant le quiz), dans les deux formats. Les textes sont dans `videos/situations.json` : corriger un cas, puis relancer avec le numéro de la vidéo. Le script repart toujours de la vidéo d'origine, relue dans l'historique git.
 - `recherche.mjs` : index de recherche. `partage.mjs` : image de partage, icônes, plan du site. Les deux demandent Playwright et le site servi sur le port 8765.
 - `style/` : feuille commune, recettes de composants, icônes. `script/site.js` : script commun.
 - `objets/` : objets 3D (`npm i && bash bundle.sh`), affiches fixes (`affiches.js`). La 3D ne démarre que si l'appareil a une carte graphique utilisable ; sinon les affiches restent et s'animent en CSS (`couper` dans `script/site.js`).

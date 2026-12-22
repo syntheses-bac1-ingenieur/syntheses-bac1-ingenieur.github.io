@@ -70,7 +70,7 @@ def socle(titre, ligne):
     return b
 
 
-def compose(base, f, t):
+def compose(base, f, t, sans_disque=False):
     c = base.copy(); cx, cy, r = disque(t); cy += 405 - 837
     # le disque rose dépasse au-dessus de la zone du personnage : on en dessine la suite
     y0, x1 = int(cy - r) - 2, int(cx + r) + 3
@@ -81,7 +81,7 @@ def compose(base, f, t):
     # le chronomètre du quiz déborde sur la ligne « Syllabus » : sa moitié droite est libre, l'autre est son reflet
     s = f[142:167, 549:612].copy(); c[18:43, COL + 549:COL + 612] = s; c[18:43, COL + 486:COL + 549] = s[:, ::-1]
     f = f.copy() if not f.flags.writeable else f
-    sans_rose(f, t, 167, 828)
+    if not sans_disque: sans_rose(f, t, 167, 828)
     z = c[43:704, COL:]; z[:] = f[167:828]
     h = z[:10, :486]; h[np.abs(h - FOND).max(2) <= 6] = FOND                # bruit laissé par la ligne « Syllabus » retirée
     z[:, :18] = (FOND + RAMPE * (z[:, :18] - FOND) + .5).astype(np.uint8)   # les cartes qui entrent par la gauche apparaissent en fondu
@@ -111,8 +111,8 @@ def ligne_syllabus(source):
     return np.median(np.stack(I), 0).astype(np.uint8)
 
 
-def convertir(source, titre, cible, affiche):
-    """écrit la vidéo et son affiche ; renvoie le nombre d'images"""
+def convertir(source, titre, cible, affiche, instant=lambda n: (n / 30, False)):
+    """écrit la vidéo et son affiche ; renvoie le nombre d'images. instant(n) : temps des disques à l'image n, et vrai si le disque rose y est déjà absent du contenu"""
     f = une(source, .5).astype(np.float32); vide = np.abs(f[4:72, 4:-4] - FOND).max(); pastille = np.abs(f[92:98, 80:100] - ENCRE).mean()
     assert vide < 24 and pastille < 24, f'mise en page inconnue : {source} ({vide:.0f}, {pastille:.0f})'
     base = socle(titre, ligne_syllabus(source)); n = 0
@@ -120,7 +120,7 @@ def convertir(source, titre, cible, affiche):
                           '-vf', 'scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
                           '-c:v', 'libx264', '-threads', '1', '-preset', 'medium', '-tune', 'animation', '-crf', '28', '-g', '250', '-movflags', '+faststart', cible], stdin=subprocess.PIPE)
     for f in images(source):
-        c = compose(base, f, n / 30); x.stdin.write(c.tobytes())
+        c = compose(base, f, *instant(n)); x.stdin.write(c.tobytes())
         if n == 135: vue = c
         n += 1
     x.stdin.close(); assert x.wait() == 0, cible
