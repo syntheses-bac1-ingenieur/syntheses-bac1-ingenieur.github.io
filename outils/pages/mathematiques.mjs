@@ -24,7 +24,7 @@ export default {
   css:MATHS+`
 .mx{display:inline-grid;grid-template-columns:repeat(var(--c),auto);gap:.1em .8em;vertical-align:middle;margin:.25em .2em;padding:.15em .6em;border-inline:1.5px solid currentColor;border-radius:.75em;font-size:.95em;line-height:1.4;text-align:center;font-variant-numeric:tabular-nums}
 .tete .k-small{order:4;margin-top:.15rem;color:var(--sur-laque-2)}.tete .k-small b{color:#d8b36a;font-weight:620}
-#m-accueil .k-wrap+.k-wrap{padding-top:3rem}#m-accueil h3{margin-bottom:.75rem;font-size:1.5rem}
+#m-accueil .k-wrap+.k-wrap{padding-top:3rem}#m-accueil h2{margin-bottom:.75rem;font-size:1.5rem;line-height:1.25}
 .sec .k-n{width:4.4rem}
 .bx :is(ul,ol){padding-left:1.15rem}
 .pg{list-style:none;padding:0!important;counter-reset:p;border-top:1px solid var(--encre)}.pg li{counter-increment:p;display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.5rem;max-width:none!important;margin:0!important;padding:.85rem 0;border-bottom:1px solid var(--filet)}.pg li::before{content:counter(p);color:var(--encre-3);font-variant-numeric:tabular-nums}.pg li>span{max-width:var(--mesure)}
@@ -48,8 +48,8 @@ export default {
     const i=h.indexOf('const CH=')+9,f=h.indexOf(';const $=',i),CH=JSON.parse(h.slice(i,f));
     const liste=CH.map((c,k)=>`<li data-ch="${c.id}"><a href="#ch${k+1}"><span class="n">${c.n}</span><b>${c.title}</b><span class="etat"></span><small>${c.lead} ${c.E.length} exercices corrigés, ${c.Q.length} questions.</small></a></li>`).join('');
     const main=`<main id="main"><div id="m-accueil"><div class="k-intro tete accueil">${scene('mathematiques')}<div class="k-wrap">${intro.dedans.replace("Mathématiques 1","Mathématiques\u00a01")}</div></div>
-<div class="k-wrap"><h3>Quatre chapitres</h3><ol class="registre">${liste}</ol></div>
-<div class="k-wrap"><h3>Pour s’entraîner davantage</h3><ul class="registre"><li><a href="/cours/mathematiques-exercices/"><span class="n"></span><b>Syllabus d’exercices progressif</b><small>36 étapes et 242 exercices corrigés pas à pas, une seule compétence nouvelle à chaque étape.</small></a></li></ul></div></div>
+<div class="k-wrap"><h2>Quatre chapitres</h2><ol class="registre">${liste}</ol></div>
+<div class="k-wrap"><h2>Pour s’entraîner davantage</h2><ul class="registre"><li><a href="/cours/mathematiques-exercices/"><span class="n"></span><b>Syllabus d’exercices progressif</b><small>36 étapes et 242 exercices corrigés pas à pas, une seule compétence nouvelle à chaque étape.</small></a></li></ul></div></div>
 <div id="m-chap" hidden><div class="k-chead tete">${scene('mathematiques')}<div class="k-wrap" id="m-titre"></div></div><div class="k-wrap" id="m-corps"></div></div></main>`;
     let s=h.slice(h.indexOf('<script',m.fin));
     // 1. navigation : l'adresse porte le chapitre, le bouton « précédent » du navigateur fonctionne

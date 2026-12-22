@@ -407,7 +407,7 @@ a.btn{text-decoration:none}
 <div class="k-intro"><div class="k-wrap"><h1>Statistique descriptive</h1><p class="k-lead">Les 6 cours et le syllabus de Mme Volral, les 5 TP de Mme Desoil et la remédiation (UMONS, FWEG). Solutions recalculées, erreurs des supports signalées.</p><div class="meta"><span>Syllabus p. 1–87</span><span>8 chapitres</span><span>16 démonstrations</span><span>47 exercices corrigés</span><span>4 calculateurs</span></div></div></div>
 <div class="k-wrap body k-plain">
 <div class="figc" id="hero-fig">
-<h3 style="font-size:1.25rem">Le fil rouge du cours : une fréquence cumulée est une aire</h3>
+<h2 style="font-size:1.25rem;line-height:1.25">Le fil rouge du cours : une fréquence cumulée est une aire</h2>
 <p class="cap">Poids de 200 recrues (syllabus p. 19–36). Déplacez le curseur : l'aire orange sous l'histogramme normé, à gauche de <i>x</i>, est la hauteur <i>F</i>(<i>x</i>) du polygone cumulatif.</p>
 <div class="fig t" id="fig-hero"><svg aria-label="Histogramme normé et polygone cumulatif des poids"></svg></div>
 <input aria-label="Valeur de x en kg" id="hero-x" max="126.5" min="46.5" step="0.1" type="range" value="75"/>
@@ -1762,9 +1762,9 @@ function show(id, target) {
   else { if (window.resetTabs) resetTabs(v); window.scrollTo(0, 0); }
 }
 function route() {
-  const h = decodeURIComponent(location.hash.slice(1));
+  const h = location.hash.slice(1);
   if (!h) return show(store.get('sd-view', 'accueil'));
-  if ($(`#v-${h}`)) return show(h);
+  if (document.getElementById('v-' + h)) return show(h);
   const el = document.getElementById(h);
   if (el) { const v = el.closest('.view'); if (v) return show(v.id.slice(2), el); }
   show('accueil');
@@ -2245,7 +2245,8 @@ function t2Load(id) {
 function t2Run(cvSel) {
   const out = $('#t2-out'), kv = $('#t2-kv'), tb = $('#t2-table'), echec = (m, d = '') => { kv.innerHTML = `<div><small>Erreur</small><b class="warn">${m}</b></div>`; out.innerHTML = d; tb.innerHTML = ''; };
   let xs, ys, G; try { xs = lignes('#t2-x').flat(); ys = lignes('#t2-y').flat(); G = lignes('#t2-grid'); } catch (e) { return echec(esc(e.message)); }
-  const xl = $('#t2-xl').value.trim() ? $('#t2-xl').value.split('|').map(s => s.trim()) : xs.map(v => fr(v)), yl = $('#t2-yl').value.trim() ? $('#t2-yl').value.split('|').map(s => s.trim()) : ys.map(v => fr(v));
+  // sans étiquette, ou s'il en manque une, la valeur elle-même
+  const noms = (s, vs) => { const n = $(s).value.split('|'); return vs.map((v, i) => n[i]?.trim() || fr(v)); }, xl = noms('#t2-xl', xs), yl = noms('#t2-yl', ys);
   if (!xs.length || !ys.length || G.length !== xs.length || G.some(r => r.length !== ys.length) || G.flat().some(v => v < 0)) return echec('tableau incohérent', `Il faut ${xs.length} lignes de ${ys.length} effectifs.`);
   const rt = G.map(r => sum(r)), ct = ys.map((_, j) => sum(G.map(r => r[j]))), n = sum(rt);
   const ox = $('#t2-openx').checked, oy = $('#t2-openy').checked;

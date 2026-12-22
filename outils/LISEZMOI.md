@@ -2,17 +2,19 @@
 
 Ce dossier fabrique le site ; il n'est pas publié (voir `.github/workflows/pages.yml`).
 
-- `node outils/build.mjs` : reconstruit toutes les pages ; `node outils/build.mjs statistique` : une seule. Le numéro de version des feuilles et des scripts (`?v=…`) se calcule tout seul à partir de leur contenu.
+- `node outils/build.mjs` : reconstruit toutes les pages, en moins d'une seconde. Le numéro de version des feuilles et des scripts (`?v=…`) se calcule tout seul à partir de leur contenu.
+- `node outils/essais/site.mjs` : contrôle à lancer avant chaque envoi. Il ouvre chaque page et chaque chapitre, et signale une erreur de script, une réponse perdue après un rechargement ou deux numéros de version. Il demande Playwright et sert le site lui-même.
 - `sources/<page>/index.html` : contenu des synthèses. C'est ici qu'on corrige un texte.
 - `pages/<page>.mjs` : fiche de chaque synthèse (chapitres, styles propres à la page).
 - `site/` : accueil, vidéos, commentaires, page 404. `site/donnees.mjs` : catalogue des synthèses. `site/videos.json` : liste des vidéos. `site/manifeste.py` : recense les fichiers présents dans `videos/`.
+- `site/messages.py` : copie les messages des visiteurs (*issues* et réponses) dans `commentaires/messages.json` à chaque mise en ligne ; un nouveau message relance la mise en ligne. Après une modification : `python3 outils/essais/messages.py`.
 - `videos/pc.py` : fabrique la version 16:9 (`-pc`) des vidéos verticales de droit. La page lit cette version dès que son affiche `videos/affiches/<nom>-pc.webp` existe et que le site est reconstruit.
 - `videos/anglais.py` : la même chose pour les trois vidéos d'anglais. La scène 3D est redisposée (tableau à droite, titre et personnage à gauche) ; positions et vitesses y sont relevées sur les vidéos actuelles, donc une vidéo d'un autre décor demanderait de nouveaux relevés.
 - `videos/situations.py` : ajoute aux vidéos de droit la scène « Mise en situation » (trois cas concrets, juste avant le quiz), dans les deux formats. Les textes sont dans `videos/situations.json` : corriger un cas, puis relancer avec le numéro de la vidéo. Le script repart toujours de la vidéo d'origine, relue dans l'historique git.
-- `recherche.mjs` : index de recherche. `partage.mjs` : image de partage, icônes, plan du site. Les deux demandent Playwright et le site servi sur le port 8765.
+- `recherche.mjs` : index de recherche, à refaire dès qu'une section est ajoutée, supprimée, déplacée ou renommée. `partage.mjs` : image de partage, icônes, plan du site. Les deux demandent Playwright et le site servi sur le port 8765.
 - `style/` : feuille commune, recettes de composants, icônes. `script/site.js` : script commun.
 - `script/nombre.js` : lecture des nombres tapés dans les calculateurs (« 12.000 », « 12,5 »). Une saisie illisible ou ambiguë donne un message, jamais un résultat faux. Après une modification : `node outils/essais/nombre.mjs`.
 - `script/sauver.js` : garde les réponses écrites dans le navigateur, et avertit sous le champ quand l'enregistrement échoue.
 - `script/sw.js` et `site/horsligne.py` : lecture des cours sans connexion, dans l'application installée seulement. La liste des fichiers se refait à chaque publication. Pour essayer en local : copier le site ailleurs et lancer `python3 outils/site/horsligne.py <copie>`.
-- `objets/` : objets 3D (`npm i && bash bundle.sh`), affiches fixes (`affiches.js`). La 3D ne démarre que si l'appareil a une carte graphique utilisable ; sinon les affiches restent et s'animent en CSS (`couper` dans `script/site.js`).
+- `objets/` : objets 3D (`npm i && bash bundle.sh`), affiches fixes (`node outils/objets/affiches.js`, avec Playwright et le site servi sur le port 8765). La 3D ne démarre que si l'appareil a une carte graphique utilisable ; sinon les affiches restent et s'animent en CSS (`couper` dans `script/site.js`).
 - `polices/construire.py` : sous-ensembles de polices (licences dans `/assets/polices/`).

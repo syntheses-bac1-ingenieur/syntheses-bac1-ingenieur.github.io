@@ -2162,7 +2162,7 @@ const mastered=n=>LS.get('dc-m-'+n)==='1';
 /* ---------- Navigation ---------- */
 function route(){
   let v=(location.hash||'#accueil').slice(1);
-  if(!$('#v-'+v))v='accueil';
+  if(!document.getElementById('v-'+v))v='accueil';
   $$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   $$('#chips a').forEach(a=>{const on=a.dataset.v===v;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'center'})}else a.removeAttribute('aria-current')});
   const t=$('#v-'+v).dataset.title;document.title=(v==='accueil'?'':t+' · ')+'Droit civil';

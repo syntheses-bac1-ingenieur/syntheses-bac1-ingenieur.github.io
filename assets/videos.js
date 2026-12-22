@@ -51,9 +51,11 @@ const choisir = (i, o = {}) => {
   if (!o.muet) { const s = lis('s-vus', {}); s.$ = v.id; ecris('s-vus', s); vus = s; if (large.matches) voir(lien(v)); }
 };
 const voir = a => { const r = a.getBoundingClientRect(); if (r.top < 120 || r.bottom > innerHeight - 40) scrollTo({ top: scrollY + r.top - innerHeight * .4, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
+// la position de départ voyage avec l'adresse (#t=) : elle ne peut pas s'appliquer à la vidéo suivante
+const mettre = (v, p) => { vd.src = '/videos/' + chemin(v) + (p ? '#t=' + p : ''); };
 const jouer = () => {
   const v = L[cur]; if (!v || (F && !F[v.f])) return;
-  if (!vd.getAttribute('src')) { vd.src = '/videos/' + chemin(v); vd.defaultPlaybackRate = vd.playbackRate = +($('[name=vit]:checked').value); const p = vus[v.id]?.p; if (p > 8 && !(v.d && p > v.d - 12)) vd.addEventListener('loadedmetadata', () => { vd.currentTime = p; }, { once: true }); }
+  if (!vd.getAttribute('src')) { const p = vus[v.id]?.p; mettre(v, p > 8 && !(v.d && p > v.d - 12) ? p : 0); vd.defaultPlaybackRate = vd.playbackRate = +($('[name=vit]:checked').value); }
   vd.controls = true; lire.hidden = true; ecran.classList.add('charge');
   vd.play().catch(e => { if (e.name === 'NotAllowedError') { ecran.classList.remove('charge'); lire.hidden = false; } });
   if ('mediaSession' in navigator) { navigator.mediaSession.metadata = new MediaMetadata({ title: v.t, artist: M[v.k][0], album: 'Synthèses de bac 1', artwork: [{ src: vd.poster, type: 'image/webp' }] }); for (const [n, d] of [['previoustrack', -1], ['nexttrack', 1]]) navigator.mediaSession.setActionHandler(n, () => pas(d)); }
@@ -79,14 +81,20 @@ const fermer = () => { if (!ouvert) return; ouvert = false; vd.pause(); ecran.cl
 $('.ferme').addEventListener('click', () => { if (history.state?.lecteur) history.back(); else fermer(); });
 addEventListener('popstate', () => { if (ouvert && !history.state?.lecteur) fermer(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && ouvert) { e.preventDefault(); $('.ferme').click(); } });
-paysage.addEventListener('change', () => { if (!vd.getAttribute('src')) habiller(); });
+// téléphone tourné pendant la lecture : l'autre format, à la même seconde. En plein écran, on attend la sortie
+const tourner = () => {
+  if (document.fullscreenElement || vd.webkitDisplayingFullscreen) return;
+  habiller(); const [a, t] = (vd.getAttribute('src') || '').split('#t='); if (!a || a === '/videos/' + chemin(L[cur])) return;
+  const lit = !vd.paused; vd.preload = 'auto'; vd.defaultPlaybackRate = vd.playbackRate; mettre(L[cur], vd.readyState ? vd.currentTime : t); if (lit) jouer();
+};
+paysage.addEventListener('change', tourner); document.addEventListener('fullscreenchange', tourner); vd.addEventListener('webkitendfullscreen', tourner);
 large.addEventListener('change', () => { if (large.matches && ouvert) { ouvert = false; ecran.classList.remove('ouvert'); hors(false); H.style.overflow = ''; } });
 
 $('.programme').addEventListener('click', e => { const a = e.target.closest('a[data-v]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); choisir(PAR[a.dataset.v]); if (large.matches) adresse(); else ouvrir(); jouer(); });
 
 /* ---------- départ : #droit, #micro, #anglais ou une vidéo précise ---------- */
 const suivre = () => {
-  const h = decodeURIComponent(location.hash.slice(1));
+  const h = location.hash.slice(1);
   if (h in PAR) { onglet(L[PAR[h]].k); choisir(PAR[h]); if (!large.matches) ouvrir(); }
   else { const k = M[h] ? h : 'droit'; onglet(k); const r = vus.$ && PAR[vus.$]; choisir(!M[h] && r != null ? r : L.findIndex(v => v.k === k), { muet: 1 }); }
 };

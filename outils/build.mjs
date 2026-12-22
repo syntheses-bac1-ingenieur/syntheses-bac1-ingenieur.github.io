@@ -1,6 +1,6 @@
-// Assemble le site statique : node build.mjs [slug…]
+// Assemble le site statique : node outils/build.mjs
 import fs from 'node:fs';import path from 'node:path';import {createHash} from 'node:crypto';import {pathToFileURL,fileURLToPath} from 'node:url';
-import {appliquer,NUIT,LAQUE} from './style/recettes.mjs';import {variables,inline} from './style/icones.mjs';
+import {appliquer,NUIT,LAQUE} from './style/recettes.mjs';import {variables} from './style/icones.mjs';
 const ICI=path.dirname(fileURLToPath(import.meta.url))+'/';
 // PRIVE=dossier : pages et sources gardées hors du dépôt public. OUT=dossier : destination (racine du dépôt par défaut).
 const PRIVE=process.env.PRIVE?path.resolve(process.env.PRIVE)+'/':null;export const OUT=process.env.OUT?path.resolve(process.env.OUT)+'/':path.resolve(ICI,'..')+'/';
@@ -112,4 +112,4 @@ ${main}
 `;ecrire(OUT+(p.sortie||p.url.slice(1)+'index.html'),doc);ecrire(OUT+`assets/${p.fichier}.css`,comp(p.css||''));if(p.js)ecrire(OUT+`assets/${p.fichier}.js`,p.js);return p}
 export const SITE=['accueil','videos','commentaires','introuvable'];
 export function commun(){feuilleCommune();ecrire(OUT+'assets/site.js',remplacer(lire(ICI+'script/site.js'),"/assets/objets.js'",`/assets/objets.js?v=${V()}'`))}
-if(process.argv[1]&&process.argv[1].endsWith('build.mjs')){commun();const D=(PRIVE||ICI)+'pages';const L=process.argv.slice(2).length?process.argv.slice(2):[...(PRIVE?[]:SITE.filter(s=>fs.existsSync(ICI+`site/${s}.mjs`))),...fs.readdirSync(D).filter(f=>f.endsWith('.mjs')).map(f=>f.slice(0,-4))];for(const s of L){if(SITE.includes(s)){await pageSite(s);console.log('✓',s);continue}await synthese(s);console.log('✓',s,(fs.statSync(OUT+`cours/${s}/index.html`).size/1024|0)+' Ko, css',(fs.statSync(OUT+`cours/${s}/page.css`).size/1024).toFixed(1)+' Ko')}}
+if(process.argv[1]&&process.argv[1].endsWith('build.mjs')){commun();const D=(PRIVE||ICI)+'pages';const L=[...(PRIVE?[]:SITE.filter(s=>fs.existsSync(ICI+`site/${s}.mjs`))),...fs.readdirSync(D).filter(f=>f.endsWith('.mjs')).map(f=>f.slice(0,-4))];for(const s of L){if(SITE.includes(s)){await pageSite(s);console.log('✓',s);continue}await synthese(s);console.log('✓',s,(fs.statSync(OUT+`cours/${s}/index.html`).size/1024|0)+' Ko, css',(fs.statSync(OUT+`cours/${s}/page.css`).size/1024).toFixed(1)+' Ko')}}

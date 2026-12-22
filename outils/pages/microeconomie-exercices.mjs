@@ -40,7 +40,7 @@ details.aide ul{padding:0 0 1.2rem 1.15rem}details.aide li{max-width:var(--mesur
 .q textarea{display:block;margin-top:.7rem;min-height:4.25rem;padding:.35rem .9rem;resize:vertical;line-height:1.75rem;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(1.75rem - 1px),var(--filet) calc(1.75rem - 1px),var(--filet) 1.75rem);background-position:0 .35rem;background-attachment:local}
 button.show{margin-top:.75rem}
 .sol{--fond:var(--papier-2)}.sol .steps{padding-left:1.35rem}.sol li{max-width:var(--mesure)}.sol li+li{margin-top:.5rem}.sol li::marker{color:var(--encre-3);font-variant-numeric:tabular-nums}.sol .fig{margin-top:1.1rem}
-.sol .ans{margin-top:1.1rem;padding-top:.85rem;border-top:1px solid var(--laiton);font-weight:600;max-width:none}.sol .ans:first-child{margin-top:0;padding-top:0;border-top:0}
+.sol .ans{margin-top:1.1rem;padding-top:.85rem;border-top:1px solid var(--laiton);font-weight:600;max-width:none}
 label.done{display:flex;align-items:center;gap:.7rem;width:fit-content;min-height:2.75rem;margin-top:1.25rem;font-weight:600;cursor:pointer}
 @media(prefers-reduced-motion:no-preference){html:not([data-clavier]) .sol:not([hidden]){animation:ouvre .22s var(--sortie)}}
 @container colonne (min-width:40rem){
@@ -68,7 +68,7 @@ table.t{width:auto;min-width:min(100%,18rem)}.t :is(th,td){padding-inline:.85rem
  .key{display:block;break-before:page}.key>h2{margin-bottom:1rem;font-size:1.75rem}.key>h2 span{display:none}.key h3{margin:1.5rem 0 .5rem;font-size:1.25rem}.key h4{font-size:1.0625rem}.kex{padding:.6rem 0;border-bottom:1px solid #ddd}.kq{margin-top:.5rem}.kq,.key .fig{break-inside:avoid-page}.key .steps{padding-left:1.35rem}.key .ans{margin-top:.3rem;font-weight:600}
  svg.chart{max-width:20rem}
 }`,
-  html({h,element,remplacer,scene}){
+  html({h,element,scene}){
     const corps=element(h,/<div class="wrap">/).dedans,how=element(corps,/<div class="how"/),nav=element(corps,/<nav class="chips"/),pied=element(corps,/<footer/),cle=element(corps,/<section class="key"/);
     let ch='',i=nav.fin,e;const S=[];// net : pictogramme retiré, titre de l'axe vertical au-dessus des graduations, étiquette « Rm » dégagée
     while((e=element(corps,/<section class="ch"/,i))){S.push(e.tout);i=e.fin}
@@ -79,7 +79,7 @@ table.t{width:auto;min-width:min(100%,18rem)}.t :is(th,td){padding-inline:.85rem
     // mode d'emploi : un encadré par consigne, libellé dans la marge
     const P=[...how.dedans.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)].map(m=>m[1]);if(P.length!==3)throw new Error('mode d’emploi');
     const maj=x=>x.trim().replace(/^./,c=>c.toUpperCase()),sans=x=>{const m=/^<b>([^<]*?)\s*:<\/b>([\s\S]*)$/.exec(x);return[m[1],maj(m[2])]};
-    const [l1,x1]=sans(P[0]),[l3,x3]=sans(P[2]),emploi=`<div class="how"><b>${l1}</b><p>${x1}</p><p>${P[1]}</p></div><div class="how"><b>${l3}</b><p id="paper">${x3}</p></div>`;
+    const [l1,x1]=sans(P[0]),[l3,x3]=sans(P[2]),emploi=`<div class="how"><b>${l1}</b><p>${x1}</p><p>${P[1]}</p></div><div class="how"><b>${l3}</b><p>${x3}</p></div>`;
     const lignes=S.map((t,k)=>`<li><a href="#ch${k+1}"><span class="n">${k+1}</span><b>${/<h2><span>[^<]*<\/span>\s*([^<]*)<\/h2>/.exec(t)[1]}</b><small>${gammes(t)} gammes, ${complets(t)} exercices complets · <span class="sc" data-ch="${k+1}">0 / ${gammes(t)+complets(t)} exercices réussis</span></small></a></li>`).join('');
     const net=x=>x.replace(/[⚠ℹ]\uFE0F?\s*/g,'').replaceAll('x="6" y="18" class="axl"','x="6" y="0" class="axl"').replaceAll('x="200.8" y="225.0" class="lb"','x="146" y="205" class="lb"');
     ch=net(tot).replace(/<h3>\d\. /g,'<h3>').replace(/ aria-label=""/g,' aria-label="Graphique de la solution"');

@@ -9,7 +9,7 @@ const FILMS=[['passe','1. Les temps du passé'],['futur','2. Le futur : will, sh
 const FINES=t=>t.replace(/ ([:;?!»%€])(?=[\s.,)<"'`]|$)/g,'\u00a0$1').replace(/« /g,'«\u00a0');
 const FLOT=':is(.panel,.corps,#cmptop,#guidebody,#fichesbody,#formbody,#testbody,#vocabbody,#testfutur,#testpasse)';
 export default {
-  onglet:'Anglais B2, Units 1 à 28',court:'Anglais',debut:'#accueil',vide:'14 chapitres et The Firm',titres:'h3',
+  onglet:'Anglais B2, Units 1 à 28',court:'Anglais',debut:'#accueil',vide:'14 chapitres et The Firm',titres:'h3,#v-accueil .corps h2',
   desc:'Synthèse interactive d’anglais B2, bac 1 ingénieur de gestion : grammaire et vocabulaire de Destination B2 (Units 1 à 28), exercices corrigés, QCM, tableau des temps, conjugueur, verbes irréguliers et The Firm.',
   liens:[['/videos/#anglais','video','Les 3 vidéos'],['/cours/anglais-prepositions/','livre','Les prépositions']],
   plan:[{h:'#accueil',vue:'v-accueil',t:'Accueil',compte:0},...CH.map(([k,n,t])=>({h:'#'+k,vue:'v-'+k,n,t})),{h:'#livres',vue:'v-livres',t:'The Firm et Destination B2'},...AUSSI.map(([k,t])=>({h:'#'+k,vue:'v-'+k,t,compte:0}))],
@@ -45,7 +45,7 @@ main .btn:not(.fill){background:transparent;border-color:var(--filet-2);color:va
 .hits{list-style:none;padding:0}.corps>.hits{margin-top:0}.hits li{border-bottom:1px solid var(--filet)}.hits li:first-child{margin-top:.5rem}.hits a{display:block;padding:.65rem 0;color:var(--encre);font-weight:600;line-height:1.4;text-decoration:none}.hits small{display:block;font-weight:450;color:var(--encre-2)}@media(hover:hover) and (pointer:fine){.hits a:hover{color:var(--vert)}}
 .corps>.registre{margin-top:1.75rem}.registre a{grid-template-columns:3.1rem minmax(0,1fr) auto}.registre .etat{font-variant-numeric:tabular-nums}.registre .etat.nul{font-weight:450;color:var(--encre-3)}
 .corps>.registre.aussi{margin-top:2.5rem}#route:empty{min-height:64rem}.aussi small{grid-column:1/-1}.aussi a{grid-template-columns:minmax(0,1fr)}
-#v-accueil .box.trap{margin-top:2.75rem}
+#v-accueil .box.trap{margin-top:2.75rem}#v-accueil .corps>h2{margin-top:2.75rem;font-size:1.375rem;line-height:1.25}#v-accueil .corps>h2+*{margin-top:.8rem}
 /* exercices */
 .ex>*+*{margin-top:.8rem}.ex>h4{margin-top:.65rem}.ex>h4:first-child{margin-top:0}${FLOT}>.ex+.ex{margin-top:0}${FLOT}>:is(h3,h4)+.ex{margin-top:.95rem}${FLOT}>:not(.ex,h3,h4)+.ex{margin-top:1.75rem}ol.libre{padding-left:0!important;list-style:none}.ex ol li+li,.rep li+li{margin-top:.45rem}.ex .pill+.pill{margin-left:0}
 .ex>details.sol{margin-top:1.1rem}.rep>*+*{margin-top:.9rem}.rep .box.err{padding-bottom:0}
@@ -87,7 +87,7 @@ main .btn:not(.fill){background:transparent;border-color:var(--filet-2);color:va
     // ---- accueil : la recherche, les chapitres, puis le mode d’emploi
     {const s=element(main,/<section[^>]*id="v-accueil"/),x=s.dedans,b=re=>element(x,re).tout,intro=element(x,/<div class="k-intro"/).dedans,boite=k=>b(new RegExp(`<div class="box ${k}"`));
       const liste=remplacer(remplacer(b(/<ul class="tight lead"/),/\s*<li>Onglet <a href="#(videos|temps)">[\s\S]*?<\/li>/g,''),'class="tight lead"','class="tight"');
-      const mode=remplacer(element(x,/<div class="chead"/).dedans,/<p>[\s\S]*?<\/p>/,'<p>Un chapitre réunit une unité de grammaire et une unité de vocabulaire. Son pourcentage combine le meilleur QCM (70 %) et la case « maîtrisé » (30 %).</p>').replace(/h2>/g,'h3>');
+      const mode=remplacer(element(x,/<div class="chead"/).dedans,/<p>[\s\S]*?<\/p>/,'<p>Un chapitre réunit une unité de grammaire et une unité de vocabulaire. Son pourcentage combine le meilleur QCM (70 %) et la case « maîtrisé » (30 %).</p>');
       main=main.slice(0,s.debut)+`<section class="view" id="v-accueil"><div class="k-intro tete accueil">${scene('anglais')}<div class="k-wrap"><h1>Anglais B2</h1><p class="k-lead">${element(intro,/<p class="k-lead"/).dedans}</p><span class="k-eyebrow">Destination B2, Units 1 à 28</span></div></div><div class="wrap corps">${remplacer(b(/<div class="search"/),'<div class="search">','<div class="search"><i class="ic" style="--i:var(--ic-loupe)"></i>')}${b(/<ul[^>]*id="hits"/)}<ol class="registre" id="route"></ol><ul class="registre aussi">${AUSSI.map(([k,t,d])=>`<li><a href="#${k}"><b>${t}</b><small>${d}</small></a></li>`).join('')}</ul>${boite('trap')}${mode}${liste}${boite('tip')}${boite('err')}</div></section>`+main.slice(s.fin)}
     vue('livres',x=>{const mast=element(x,/<div class="mast"/);x=remplacer(x,mast.tout,'<div class="k-pager"><label class="k-done"><input data-master="livres" type="checkbox">J’ai maîtrisé les livres<span class="score" data-chscore="livres"></span></label><a class="k-prev" href="#ch14">Units 27-28</a><a href="#videos">Vidéos</a></div>');
       return remplacer(remplacer(x,'Ici : Units 1-2 → station 1, Units 3-4 → station 2… Units 27-28 → station 14.','Ici, chaque paire d’unités forme un chapitre, de Units 1-2 à Units 27-28.'),'sont corrigés avec les stations 7 et 14.','sont corrigés avec les Units 13-14 et 27-28.')});

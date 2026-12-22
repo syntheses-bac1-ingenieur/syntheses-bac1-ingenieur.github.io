@@ -14,7 +14,7 @@ export default {
   css:`
 .view{display:none}.view.on{display:block}
 .small{font-size:.9062rem}.mute{color:var(--encre-2)}.row{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center}
-.accueil-c{display:grid;gap:3.5rem}.accueil-c h3{font-size:1.5rem;margin-bottom:.75rem}
+.accueil-c{display:grid;gap:3.5rem}.accueil-c h2{font-size:1.5rem;line-height:1.25;margin-bottom:.75rem}
 /* le parcours : d'un bilan à l'autre */
 .route{list-style:none;padding:0;border-top:1px solid var(--encre)}.route li{border-bottom:1px solid var(--filet)}
 .route a{display:grid;grid-template-columns:2rem minmax(0,1fr) auto;gap:.5rem;align-items:baseline;padding:.95rem 0 1.05rem;color:var(--encre);text-decoration:none}

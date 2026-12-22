@@ -12,7 +12,7 @@ def noms(f,fam,ver):
     n.names=garde
     for i,v in{1:fam,2:'Regular',3:fam+' '+ver,4:fam,5:'Version '+ver,6:fam.replace(' ','')}.items(): n.setName(v,i,3,1,0x409)
 def sub(f,uni,feats):
-    o=subset.Options(); o.layout_features=feats; o.name_IDs=['*']; o.notdef_outline=True; o.hinting=False; o.desubroutinize=True; o.drop_tables+=['DSIG','STAT','MVAR'] if False else ['DSIG']
+    o=subset.Options(); o.layout_features=feats; o.name_IDs=['*']; o.notdef_outline=True; o.hinting=False; o.desubroutinize=True; o.drop_tables+=['DSIG']
     s=subset.Subsetter(o); s.populate(unicodes=uni); s.subset(f)
 def ajoute(f,cp,de,facteur=None):
     c=f.getBestCmap()

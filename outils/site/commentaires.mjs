@@ -54,9 +54,9 @@ export default {
 @keyframes sq{to{opacity:.45}}
 @keyframes m{from{opacity:0;transform:translateY(8px)}}
 @media print{.ecrire,.tri{display:none!important}}`,
-  js:`/* Commentaires : lecture des « issues » publiques du dépôt, écriture par une issue préremplie. */
+  js:`/* Commentaires : les « issues » publiques du dépôt, copiées dans messages.json par la mise en ligne ; écriture par une issue préremplie. */
 (() => {
-const DEPOT = '${DEPOT}', API = 'https://api.github.com/repos/' + DEPOT, $ = (s, r = document) => r.querySelector(s);
+const DEPOT = '${DEPOT}', $ = (s, r = document) => r.querySelector(s);
 const PAGES = JSON.parse($('#pages').textContent), NOM = Object.fromEntries(PAGES), SLUG = Object.fromEntries(PAGES.map(([a, b]) => [b, a]));
 const f = $('#f'), page = $('#page'), msg = $('#msg'), faute = $('#err-msg'), etat = $('.etat-f'), liste = $('#liste'), tri = $('#tri');
 const q = new URLSearchParams(location.search).get('page'); if (q && NOM[q]) { page.value = q; tri.value = q; }
@@ -70,7 +70,7 @@ f.addEventListener('submit', e => {
   e.preventDefault(); if (!verifier()) return msg.focus();
   const { type, nom, m } = texte(), une = m.replace(/\\s+/g, ' '), titre = '[' + nom + '] ' + type + ' : ' + (une.length > 70 ? une.slice(0, 67).replace(/\\s\\S*$/, '') + '…' : une);
   open('https://github.com/' + DEPOT + '/issues/new?' + new URLSearchParams({ title: titre, body: m }), '_blank', 'noopener');
-  etat.textContent = 'GitHub est ouvert dans un nouvel onglet. Valide le message là-bas pour qu’il apparaisse ici.';
+  etat.textContent = 'GitHub est ouvert dans un nouvel onglet. Valide le message là-bas : il apparaîtra ici quelques minutes plus tard.';
 });
 $('#insta').addEventListener('click', async () => {
   if (!verifier()) return msg.focus(); const { type, nom, m } = texte(), t = '[' + nom + '] ' + type + ' : ' + m;
@@ -103,18 +103,11 @@ const afficher = () => {
 const charger = async () => {
   liste.setAttribute('aria-busy', 'true');
   try {
-    let c = null; try { c = JSON.parse(sessionStorage.getItem('s-fil')); } catch {}
-    if (!c || Date.now() - c.d > 12e4) {
-      const j = async u => { const r = await fetch(API + u, { headers: { Accept: 'application/vnd.github+json' } }); if (!r.ok) throw Object.assign(new Error('http'), { code: r.status }); return r.json(); };
-      const [I, C] = await Promise.all([j('/issues?state=all&per_page=100&sort=created&direction=desc'), j('/issues/comments?per_page=100&sort=created&direction=desc')]);
-      const g = x => ({ user: { login: x.user?.login }, author_association: x.author_association, created_at: x.created_at, body: x.body });
-      c = { d: Date.now(), L: I.filter(x => !x.pull_request).map(x => ({ ...g(x), title: x.title, state: x.state, html_url: x.html_url, R: C.filter(k => k.issue_url === x.url).map(g).reverse() })) };
-      try { sessionStorage.setItem('s-fil', JSON.stringify(c)); } catch {}
-    }
-    D = c.L.map(x => ({ ...x, h: lireTitre(x.title) })); afficher();
-  } catch (e) {
+    const r = await fetch('/commentaires/messages.json', { cache: 'no-cache' }); if (!r.ok) throw r;
+    D = (await r.json()).map(x => ({ ...x, h: lireTitre(x.title) })); afficher();
+  } catch {
     const b = el('button', 'btn', 'Réessayer'); b.type = 'button'; b.addEventListener('click', charger); b.style.marginRight = '.5rem';
-    rien('Les messages n’ont pas pu se charger', [403, 429].includes(e.code) ? 'GitHub limite le nombre de lectures par heure. Réessaie dans quelques minutes, ou lis-les directement sur GitHub.' : 'Vérifie ta connexion, puis réessaie.', b, bouton('Lire sur GitHub', 'https://github.com/' + DEPOT + '/issues'));
+    rien('Les messages n’ont pas pu se charger', 'Vérifie ta connexion, puis réessaie.', b, bouton('Lire sur GitHub', 'https://github.com/' + DEPOT + '/issues'));
   }
   liste.setAttribute('aria-busy', 'false');
 };

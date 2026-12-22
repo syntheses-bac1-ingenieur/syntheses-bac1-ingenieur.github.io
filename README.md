@@ -14,7 +14,14 @@ GitHub limite le site publié à 1 Go. Les vidéos en occupent presque tout : v�
 
 ## Corriger une synthèse
 
-Le contenu est dans `outils/sources/<page>/index.html`. Reconstruire avec `node outils/build.mjs <page>`, puis envoyer. Le détail est dans `outils/LISEZMOI.md`.
+Le contenu est dans `outils/sources/<page>/index.html`. Après chaque correction :
+
+1. reconstruire le site : `node outils/build.mjs` ;
+2. si une section a été ajoutée, supprimée, déplacée ou renommée, refaire l'index de recherche, sinon la recherche ouvre la mauvaise section : `python3 -m http.server 8765` dans un premier terminal, `node outils/recherche.mjs` dans un second ;
+3. contrôler : `node outils/essais/site.mjs` ;
+4. envoyer sur `main`.
+
+Les étapes 2 et 3 demandent Playwright (`npm install -g playwright`, puis `npx playwright install chromium`). Le détail est dans `outils/LISEZMOI.md`.
 
 ## Installer le site comme une application
 
@@ -22,6 +29,6 @@ Sur un Mac (macOS 14 ou plus récent), dans Safari : ouvrir le site, puis **Fich
 
 ## Commentaires
 
-La page Commentaires affiche les *issues* de ce dépôt. Pour modérer : ouvrir l'onglet **Issues**, puis répondre, fermer, verrouiller ou supprimer.
+La page Commentaires affiche les *issues* de ce dépôt. Pour modérer : ouvrir l'onglet **Issues**, puis répondre, fermer ou supprimer. Chaque message, réponse ou suppression remet le site en ligne tout seul ; la page est à jour trois à cinq minutes plus tard.
 
 Erreur repérée : Instagram [@krtl.erkan](https://www.instagram.com/krtl.erkan/).

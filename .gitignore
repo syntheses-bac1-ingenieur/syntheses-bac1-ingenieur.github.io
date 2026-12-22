@@ -2,3 +2,4 @@ node_modules/
 outils/objets/package-lock.json
 _site/
 __pycache__/
+commentaires/messages.json

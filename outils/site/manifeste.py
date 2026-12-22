@@ -8,7 +8,7 @@ F = {}
 for d, _, noms in os.walk(racine):
     for n in sorted(noms):
         if n.lower().endswith('.mp4') and os.path.getsize(os.path.join(d, n)) > 10000:
-            cle = n[:-4]
+            cle = n[:-4].lower()
             if cle.startswith('micro-'):
                 cle = cle[6:]
             F[cle] = os.path.relpath(os.path.join(d, n), racine).replace(os.sep, '/')

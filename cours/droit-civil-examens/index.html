@@ -11,7 +11,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/icone-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/icone-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="/assets/icone-1024.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Synthèses">
 <link rel="preload" href="/assets/polices/synthese-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=1a2a10a7"><link rel="stylesheet" href="/cours/droit-civil-examens/page.css?v=1a2a10a7">
+<link rel="stylesheet" href="/assets/site.css?v=ae0bc62c"><link rel="stylesheet" href="/cours/droit-civil-examens/page.css?v=ae0bc62c">
 <script>try{localStorage.getItem('s-theme')==='nuit'&&(document.documentElement.dataset.theme='nuit')}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Synthèses","item":"https://syntheses-bac1-ingenieur.github.io/"},{"@type":"ListItem","position":2,"name":"Droit civil : schémas et examens blancs","item":"https://syntheses-bac1-ingenieur.github.io/cours/droit-civil-examens/"}]}</script>
 </head>
@@ -1875,7 +1875,7 @@ const mastered=n=>LS.get('dc-m-'+n)==='1';
 /* ---------- Navigation ---------- */
 function route(){
   let v=(location.hash||'#accueil').slice(1);
-  if(!$('#v-'+v))v='accueil';
+  if(!document.getElementById('v-'+v))v='accueil';
   $$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   $$('#chips a').forEach(a=>{const on=a.dataset.v===v;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'center'})}else a.removeAttribute('aria-current')});
   const t=$('#v-'+v).dataset.title;document.title=(v==='accueil'?'':t+' · ')+'Droit civil';
@@ -1971,6 +1971,6 @@ drawChips();route();
 
 </script>
 
-<script src="/assets/site.js?v=1a2a10a7" defer></script>
+<script src="/assets/site.js?v=ae0bc62c" defer></script>
 </body>
 </html>

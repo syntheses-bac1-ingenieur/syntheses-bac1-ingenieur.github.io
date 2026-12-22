@@ -36,7 +36,7 @@
 #fc-filter button:is([aria-pressed=true]){background:var(--encre);border-color:var(--encre);color:var(--papier)}
 .view{display:none}.view.on{display:block}
 .small{font-size:.9062rem}.mute{color:var(--encre-2)}.row{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center}
-.accueil-c{display:grid;gap:3.5rem}.accueil-c h3{font-size:1.5rem;margin-bottom:.75rem}
+.accueil-c{display:grid;gap:3.5rem}.accueil-c h2{font-size:1.5rem;line-height:1.25;margin-bottom:.75rem}
 .route{list-style:none;padding:0;border-top:1px solid var(--encre)}.route li{border-bottom:1px solid var(--filet)}
 .route a{display:grid;grid-template-columns:2rem minmax(0,1fr) auto;gap:.5rem;align-items:baseline;padding:.95rem 0 1.05rem;color:var(--encre);text-decoration:none}
 .route .dot{color:var(--encre-3);font-variant-numeric:tabular-nums}.route b{display:block;font-size:1.1875rem;font-stretch:108%;font-weight:640;letter-spacing:-.01em;line-height:1.35}.route small{display:block;margin-top:.1rem;color:var(--encre-2);font-size:.9688rem;line-height:1.5}

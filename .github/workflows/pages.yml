@@ -3,16 +3,23 @@ name: Mise en ligne du site
 on:
   push:
     branches: [main]
+  # un message ou une réponse sur la page Commentaires : le site est remis en ligne avec sa copie des messages
+  issues:
+    types: [opened, edited, deleted, transferred, closed, reopened]
+  issue_comment:
+    types: [created, edited, deleted]
   workflow_dispatch:
 
 permissions:
   contents: read
+  issues: read
   pages: write
   id-token: write
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  # une correction du site passe devant ; les messages attendent leur tour, un seul à la fois
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 
 jobs:
   deploy:
@@ -28,6 +35,10 @@ jobs:
         run: python3 outils/site/manifeste.py _site
       - name: Préparer la lecture sans connexion de l'application
         run: python3 outils/site/horsligne.py _site
+      - name: Copier les messages des visiteurs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 outils/site/messages.py _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

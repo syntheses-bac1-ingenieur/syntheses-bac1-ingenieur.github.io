@@ -11,7 +11,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/icone-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/icone-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="/assets/icone-1024.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Synthèses">
 <link rel="preload" href="/assets/polices/synthese-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=1a2a10a7"><link rel="stylesheet" href="/cours/droit-civil/page.css?v=1a2a10a7">
+<link rel="stylesheet" href="/assets/site.css?v=ae0bc62c"><link rel="stylesheet" href="/cours/droit-civil/page.css?v=ae0bc62c">
 <script>try{localStorage.getItem('s-theme')==='nuit'&&(document.documentElement.dataset.theme='nuit')}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Synthèses","item":"https://syntheses-bac1-ingenieur.github.io/"},{"@type":"ListItem","position":2,"name":"Droit civil","item":"https://syntheses-bac1-ingenieur.github.io/cours/droit-civil/"}]}</script>
 </head>
@@ -1150,7 +1150,7 @@ const show=id=>{
  if(el&&el!==v){if(window.revealEl)revealEl(el);const d=el.closest('details');if(d)d.open=true;el.scrollIntoView()}else{if(window.resetTabs)resetTabs(v);window.scrollTo(0,0)}
  const cur=$(`.chip[data-v="${v.id}"]`,chips);if(cur)chips.scrollLeft=cur.offsetLeft-chips.clientWidth/2+cur.clientWidth/2;
 };
-window.addEventListener('hashchange',()=>show(decodeURIComponent(location.hash.slice(1))));
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
 
 /* ---------- QCM ---------- */
 const QD={};
@@ -1272,9 +1272,9 @@ nullite:{t:"Jusqu'à quand invoquer la nullité ? (chapitre 7)",f:[["r","Action"
 hotel:{t:"Responsabilité de l'hôtelier (chapitre 7)",n:"Responsabilité aggravée, plafonnée par sinistre à 100 fois le prix du logement par jour.",f:[["p","Prix du logement par nuit (€)","n",140],["dmg","Dommage subi (€)","n",18000],["k","Circonstance","s",0,["Aucune circonstance particulière","Objets déposés entre les mains de l'hôtelier","L'hôtelier a refusé des objets qu'il devait accepter","Dommage imputable à l'hôtelier ou à son personnel","Dommage imputable au voyageur ou à ses gens","Force majeure","Vice de la chose"]]],
  c:v=>{const cap=100*v.p;if(v.k>=4)return big(eur(0))+'<p>Cause d\'exonération de l\'hôtelier.</p>';if(v.k>=1)return big(eur(v.dmg))+`<p>Le plafond de ${eur(cap)} disparaît : réparation intégrale.</p>`;return big(eur(Math.min(v.dmg,cap)))+`<p>Plafond : 100 × ${eur(v.p)} = ${eur(cap)} par sinistre.${v.dmg>cap?` Le voyageur supporte ${eur(v.dmg-cap)}.`:''} Toute clause limitant davantage cette responsabilité est nulle.</p>`}},
 nominal:{t:"Nominalisme monétaire ou clause de revalorisation (chapitre 7)",f:[["i","Somme investie dans l'immeuble indivis (€)","n",100000],["v0","Valeur de l'immeuble lors de l'investissement (€)","n",400000],["v1","Valeur de l'immeuble au partage (€)","n",560000],["cl","Convention","s",0,["Aucune : nominalisme","Clause : la somme représente une quote-part de la valeur"]]],
- c:v=>v.cl===0?big(eur(v.i))+'<p>Seule la somme numérique est due, sans indexation ni réévaluation.</p>':big(eur(v.i/v.v0*v.v1))+`<p>Quote-part ${nf(v.i)}/${nf(v.v0)} = ${nf(100*v.i/v.v0)} % de ${eur(v.v1)}.</p>`},
+ c:v=>v.cl===0?big(eur(v.i))+'<p>Seule la somme numérique est due, sans indexation ni réévaluation.</p>':!v.v0?'Indique la valeur de l\'immeuble lors de l\'investissement.':big(eur(v.i/v.v0*v.v1))+`<p>Quote-part ${nf(v.i)}/${nf(v.v0)} = ${nf(100*v.i/v.v0)} % de ${eur(v.v1)}.</p>`},
 reduc:{t:"Réduction du prix (chapitre 7)",n:"Inexécution pas assez grave pour la résolution : réduction proportionnelle à la valeur de la prestation inexécutée.",f:[["p","Prix total (€)","n",12000],["n","Prestations prévues (unités)","n",12],["x","Prestations non exécutées (unités)","n",3]],
- c:v=>big(eur(v.p*v.x/v.n))+`<p>${eur(v.p)} × ${nf(v.x)}/${nf(v.n)}. Prix dû : ${eur(v.p-v.p*v.x/v.n)}. Demande en justice ou notification écrite au débiteur.</p>`}
+ c:v=>!v.n||v.x>v.n?'Indique le nombre de prestations prévues, au moins égal à celui des prestations non exécutées.':big(eur(v.p*v.x/v.n))+`<p>${eur(v.p)} × ${nf(v.x)}/${nf(v.n)}. Prix dû : ${eur(v.p-v.p*v.x/v.n)}. Demande en justice ou notification écrite au débiteur.</p>`}
 };
 /* nombre tapé à la main (nombre.js) : champ vide = 0, « 12.000 » = douze mille, saisie illisible = message à la place du résultat */
 const nombre=c=>lireChamp(c,true)??0;
@@ -1313,10 +1313,10 @@ if(el){let n=0;el.innerHTML=chaps.map((c,i)=>{const E=$$('.err',c);if(!E.length)
 const gs=$('#glsearch');if(gs)gs.addEventListener('input',()=>{const q=gs.value.trim().toLowerCase();$$('#gloss>div').forEach(d=>{d.hidden=q&&!d.textContent.toLowerCase().includes(q)})});
 
 cardsUpd();
-show(decodeURIComponent(location.hash.slice(1)));
+show(location.hash.slice(1));
 }
 </script>
 
-<script src="/assets/site.js?v=1a2a10a7" defer></script>
+<script src="/assets/site.js?v=ae0bc62c" defer></script>
 </body>
 </html>
