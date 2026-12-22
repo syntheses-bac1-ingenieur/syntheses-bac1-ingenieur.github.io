@@ -80,7 +80,7 @@ ${barre('cours',p.court)}
 ${r.avant||''}<div class="page">
 <aside class="rail" id="plan" aria-label="Chapitres"><div class="rail-in"><button class="rail-ferme" type="button" aria-label="Fermer"><i class="ic" style="--i:var(--ic-croix)"></i></button><p class="rail-titre"><a href="${p.debut||'#'}">${p.court}</a></p><div class="avance"><i></i></div><p class="avance-t" data-vide="${p.vide||''}"></p>${r.railTete||''}${pl}<div class="rail-pied">${(p.liens||[]).map(([u,i,t])=>`<a href="${u}"><i class="ic" style="--i:var(--ic-${i})"></i>${t}</a>`).join('')}<a href="/commentaires/?page=${slug}"><i class="ic" style="--i:var(--ic-signaler)"></i>Signaler une erreur</a></div>${r.rail||''}</div></aside>
 ${insecables(fleches(r.main))}
-<footer class="pied"><div class="col">${r.pied||''}<p>Projet imaginé et tenu à jour par <b>Erkan</b>, étudiant en bachelier ingénieur de gestion à l’UMONS.</p><nav aria-label="Pied de page"><a href="/">Toutes les synthèses</a><a href="/videos/">Vidéos</a><a href="/commentaires/?page=${slug}">Commentaires</a><button type="button" data-theme-bascule>Lecture de nuit</button></nav></div></footer>
+<footer class="pied"><div class="col">${r.pied||''}<p>Projet imaginé et tenu à jour par <b>Erkan</b>.</p><nav aria-label="Pied de page"><a href="/">Toutes les synthèses</a><a href="/videos/">Vidéos</a><a href="/commentaires/?page=${slug}">Commentaires</a><button type="button" data-theme-bascule>Lecture de nuit</button></nav></div></footer>
 </div>
 ${r.scripts}
 <script src="/assets/site.js?v=${V()}" defer></script>
@@ -102,7 +102,7 @@ ${p.sansAvert?'':avert(p.quoi)}
 ${barre(p.actif)}
 <div class="page page-l">
 ${main}
-<footer class="pied"><div class="col"><p>Projet imaginé et tenu à jour par <b>Erkan</b>, étudiant en bachelier ingénieur de gestion à l’UMONS.</p><nav aria-label="Pied de page"><a href="/">Synthèses</a><a href="/videos/">Vidéos</a><a href="/commentaires/">Commentaires</a><a href="https://www.instagram.com/krtl.erkan/" target="_blank" rel="noopener">Instagram</a><button type="button" data-theme-bascule>Lecture de nuit</button></nav></div></footer>
+<footer class="pied"><div class="col"><p>Projet imaginé et tenu à jour par <b>Erkan</b>.</p><nav aria-label="Pied de page"><a href="/">Synthèses</a><a href="/videos/">Vidéos</a><a href="/commentaires/">Commentaires</a><a href="https://www.instagram.com/krtl.erkan/" target="_blank" rel="noopener">Instagram</a><button type="button" data-theme-bascule>Lecture de nuit</button></nav></div></footer>
 </div>
 <script src="/assets/site.js${v}" defer></script>${p.js?`<script src="/assets/${p.fichier}.js${v}" defer></script>`:''}
 </body>
