@@ -2,9 +2,35 @@ const CH=['Introduction à l’économie','Le fonctionnement des marchés','L’
 // courbes : mêmes teintes que la synthèse de microéconomie, de jour et de nuit
 const JOUR='--c1:#1f5bd0;--c2:#c62f2f;--c3:#0f7a52;--c4:#b85a12;--c5:#7440bd;--z1:#6fa7ee4d;--z2:#ef86864d;--z3:#93cf8d66';
 const NUIT='--c1:#93b5f0;--c2:#f0918a;--c3:#5fc59d;--c4:#f0a263;--c5:#c0a2ee;--z1:#5b93e04d;--z2:#e0707059;--z3:#6fbf6a55';
+// Repère vierge à compléter, tiré du graphique du corrigé : même échelle, sans les courbes ni les points.
+// Des graduations irrégulières tombent sur les réponses : elles sont remplacées par des graduations régulières.
+const valeur=t=>+t.replace(/\s/g,'').replace('−','-').replace(',','.'),ecrit=v=>v.toLocaleString('fr-FR').replace('-','−'),d1=v=>+v.toFixed(1);
+const axe=(L,a,b)=>{ // L : [position, valeur] ; a et b : bouts de l'axe → origine, échelle, pas
+  const k=(L.at(-1)[0]-L[0][0])/(L.at(-1)[1]-L[0][1]),o=L[0][0]-k*L[0][1],V=L.map(x=>x[1]),e=V[1]-V[0],pas=V.every((v,i)=>!i||Math.abs(v-V[i-1]-e)<1e-6)&&Math.abs(V[0]/e%1)<1e-6?e:[1,2,5].flatMap(m=>[.1,1,10,100,1000].map(x=>m*x)).sort((x,y)=>x-y).find(s=>Math.abs((b-a)/k)/s<=8);
+  const c=+String(pas).replace(/[.0]/g,''),n=c===1||c%5===0?5:c%3===0?3:4;return{o,k,pas,n,fin:Math.abs(pas*k)/n/(n===4?5:4)}};
+const vierge=(svg,id)=>{
+  const h=+/viewBox="0 0 380 (\d+)"/.exec(svg)[1],garde=re=>(svg.match(re)||[]).join(''),noms=[...svg.matchAll(/class="axl"[^>]*>([^<]*)/g)].map(m=>m[1]);
+  const T=[...svg.matchAll(/<text x="([\d.]+)" y="([\d.]+)" class="tk" text-anchor="(middle|end)">([^<]*)</g)].map(m=>[m[3],m[3]==='middle'?+m[1]:m[2]-3.5,valeur(m[4])]);
+  const lire=s=>T.filter(x=>x[0]===s).map(x=>[x[1],x[2]]).sort((a,b)=>a[1]-b[1]);
+  let fond='',fin='',cadre='6 6 374 '+(h-6)+' 5 5 6 6',plus='';
+  if(!noms.length)for(let y=16;y<h-6;y+=20)for(let x=16;x<374;x+=20)fin+=`M${x} ${y}h.1`; // arbre de décision : page pointillée
+  else if(!T.length){for(let i=1;i<=10;i++)fin+=`M${48+31*i} 16V242M48 ${d1(242-22.6*i)}H358`;cadre='48 16 358 242 3.1 2.26 48 242';plus=' data-axes="48 242"'} // schéma sans valeurs
+  else{
+    const X=axe(lire('middle'),48,358),Y=axe(lire('end'),242,16),tic=(A,a,b,f)=>{for(let i=Math.ceil(Math.min((a-A.o)/A.k,(b-A.o)/A.k)/A.pas*A.n-1e-6);;i++){const v=i*A.pas/A.n,p=A.o+A.k*v;if(p<Math.min(a,b)-.06||p>Math.max(a,b)+.06)break;f(d1(p),i%A.n?null:+(v.toFixed(6)))}};
+    tic(X,48,358,(x,v)=>{if(v===null)fin+=`M${x} 16V242`;else if(v)fond+=`<line x1="${x}" y1="16" x2="${x}" y2="242" class="grid"/><text x="${x}" y="256" class="tk" text-anchor="middle">${ecrit(v)}</text>`});
+    tic(Y,242,16,(y,v)=>{if(v===null)fin+=`M48 ${y}H358`;else if(v)fond+=`<line x1="48" y1="${y}" x2="358" y2="${y}" class="grid"/><text x="43" y="${d1(y+3.5)}" class="tk" text-anchor="end">${ecrit(v)}</text>`});
+    cadre=`48 16 358 242 ${X.fin} ${Y.fin} ${X.o} ${Y.o}`;plus=` data-x="${X.o} ${X.k}" data-y="${Y.o} ${-Y.k}" data-axes="48 ${d1(Y.o)}"`;
+  }
+  return `<div class="fig a-tracer"><svg class="chart vierge" viewBox="0 0 380 ${h}" aria-label="${noms.length?`Repère vierge : ${noms[0]} en abscisse, ${noms[1]} en ordonnée`:'Page vierge pour l’arbre de décision'}. Au clavier : flèches pour viser, Entrée pour commencer et finir." data-graphe="${id}" data-cadre="${cadre}"${plus}><path class="fin" d="${fin}"/>${fond}${garde(/<line[^>]*class="ax"\/>/g)}${garde(/<text[^>]*class="axl"[^>]*>[^<]*<\/text>/g)}<g class="trace"></g></svg><div class="trace-bas"><button type="button" class="btn ghost tracer">Tracer le graphique</button></div></div>`};
+// les questions dont le corrigé contient un graphique reçoivent leur repère ; celui de 7.B b) se commence dès la question a)
+const reperes=t=>{const Q=t.split(/(?=<div class="q")/);let n=0;
+  Q.forEach((q,i)=>{const G=q.match(/<svg class="chart"[\s\S]*?<\/svg>/g);if(!G||!q.startsWith('<div class="q"'))return;
+    const id=/data-graphe="([^"]*)"|<textarea id="([^"]*)"/.exec(q),a=(id[1]||id[2])==='q7_B_b'?i-1:i,v=G.map((s,k)=>vierge(s,(id[1]||id[2])+(G.length>1?'-'+(k+1):''))).join('');n+=G.length;
+    Q[a]=Q[a].replace(/(?=<textarea|<button class="show")/,()=>v).replace(/(<p class="qt">[^?]*?<\/p>[\s\S]*?)<div class="space"[^>]*><\/div>\n/,'$1')});
+  return[Q.join(''),n]};
 export default {
-  onglet:'Microéconomie, syllabus d’exercices',court:'Exercices de micro',debut:'#top',vide:'70 exercices, 208 questions',mode:'defile',etapes:'.ex',quoi:'Ce syllabus peut',
-  desc:'Syllabus d’exercices pratiques de microéconomie, bac 1 ingénieur de gestion : 70 exercices et 208 questions avec solution détaillée, des petits calculs aux exercices complets avec graphiques, à faire en ligne ou à imprimer.',
+  onglet:'Microéconomie, syllabus d’exercices',court:'Exercices de micro',debut:'#top',vide:'70 exercices, 233 questions',mode:'defile',etapes:'.ex',quoi:'Ce syllabus peut',
+  desc:'Syllabus d’exercices pratiques de microéconomie, bac 1 ingénieur de gestion : 70 exercices, 233 questions avec solution détaillée et 50 graphiques à tracer, des petits calculs aux exercices complets, à faire en ligne ou à imprimer.',
   plan:[{h:'#top',vue:'top',t:'Mode d’emploi et sommaire',compte:0},...CH.map((t,i)=>({h:'#ch'+(i+1),vue:'ch'+(i+1),n:i+1,t}))],
   liens:[['/cours/microeconomie/','livre','Synthèse de micro']],
   recettes:[
@@ -60,13 +86,20 @@ table.t{width:auto;min-width:min(100%,18rem)}.t :is(th,td){padding-inline:.85rem
 .chart [fill="#ea580c"]{fill:var(--c4)}.chart [stroke="#ea580c"]{stroke:var(--c4)}.chart [fill="#7c3aed"]{fill:var(--c5)}.chart [stroke="#7c3aed"]{stroke:var(--c5)}.chart [fill="#111827"]{fill:var(--encre)}.chart [stroke="#111827"]{stroke:var(--encre)}
 .chart :is([fill="#94a3b8"],[fill="#64748b"]){fill:var(--encre-3)}.chart :is([stroke="#94a3b8"],[stroke="#64748b"]){stroke:var(--encre-3)}.chart [fill="#fff"]{fill:var(--fond)}
 .chart [fill^="rgba(37"]{fill:var(--z1)}.chart [fill^="rgba(220"]{fill:var(--z2)}.chart [fill^="rgba(22,"]{fill:var(--z3)}
+/* graphiques à tracer */
+.a-tracer{max-width:31rem;overflow:visible}.vierge .fin{fill:none;stroke:var(--filet);stroke-width:.6;stroke-linecap:round}.vierge:not([data-axes]){border:1px solid var(--filet-2);border-radius:var(--r-s)}.vierge:not([data-axes]) .fin{stroke:var(--encre-3);stroke-width:1.2}
+.vierge{cursor:pointer}.vierge.actif{cursor:crosshair;touch-action:none;-webkit-user-select:none;user-select:none}.vierge.actif:focus-visible{outline-offset:4px}
+.trace .tr{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.trace .pt{fill:var(--encre)}.trace .lb{fill:var(--encre)}.trace .viseur{fill:none;stroke:var(--encre);stroke-width:1.2}
+.trace-bas,.gommes{display:flex;flex-wrap:wrap;gap:.6rem}.trace-bas{margin-top:.5rem}
+.pinceaux{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.25rem;margin-bottom:.9rem}.choix{display:flex;border:1px solid var(--filet-2);border-radius:var(--r-s);overflow:clip}.choix button{min-height:2.75rem;padding:.4rem .85rem;border:0;border-radius:0;background:none;color:var(--encre);font:600 .9375rem/1.2 var(--police);cursor:pointer}.choix button+button{border-left:1px solid var(--filet-2)}.choix button[aria-pressed=true]{background:var(--vert);color:var(--sur-vert)}.choix button:focus-visible{outline-offset:-3px;outline-color:currentColor}
+.pinceaux label{display:flex;align-items:center;gap:.6rem;font-size:.9375rem;font-weight:600}.pinceaux input{width:7.5rem;min-height:2.75rem}.pinceaux input:disabled{opacity:.45}.mesure{flex-basis:100%;min-height:1.62em;color:var(--encre-2);font-size:.9375rem;font-variant-numeric:tabular-nums}
 /* papier : énoncés avec de la place pour écrire, corrigés regroupés à la fin */
 @media print{
- .depart,.toc,button.show,.sol,.q textarea,label.done,.score,details.aide{display:none!important}
+ .depart,.toc,button.show,.sol,.trace,.trace-bas,.pinceaux,.q textarea,label.done,.score,details.aide{display:none!important}
  .space{display:block;margin-top:.35rem;background:repeating-linear-gradient(#fff 0,#fff .8cm,#ccc .8cm,#ccc .83cm)}
  .ch{margin-top:0;break-before:page}.ch>h3{margin-top:1.25rem;break-after:avoid}.ex{padding:.9rem 0}.ex h4{break-after:avoid}.q,.intro{break-inside:avoid-page}.q{margin-top:.8rem}
  .key{display:block;break-before:page}.key>h2{margin-bottom:1rem;font-size:1.75rem}.key>h2 span{display:none}.key h3{margin:1.5rem 0 .5rem;font-size:1.25rem}.key h4{font-size:1.0625rem}.kex{padding:.6rem 0;border-bottom:1px solid #ddd}.kq{margin-top:.5rem}.kq,.key .fig{break-inside:avoid-page}.key .steps{padding-left:1.35rem}.key .ans{margin-top:.3rem;font-weight:600}
- svg.chart{max-width:20rem}
+ svg.chart{max-width:20rem}svg.vierge{max-width:13cm}.a-tracer{break-inside:avoid-page}.vierge .fin{stroke:#ccc}.vierge .grid{stroke:#999}
 }`,
   html({h,element,scene}){
     const corps=element(h,/<div class="wrap">/).dedans,how=element(corps,/<div class="how"/),nav=element(corps,/<nav class="chips"/),pied=element(corps,/<footer/),cle=element(corps,/<section class="key"/);
@@ -74,16 +107,16 @@ table.t{width:auto;min-width:min(100%,18rem)}.t :is(th,td){padding-inline:.85rem
     while((e=element(corps,/<section class="ch"/,i))){S.push(e.tout);i=e.fin}
     if(S.length!==7)throw new Error('chapitres : '+S.length);
     const n=(t,re)=>(t.match(re)||[]).length,gammes=t=>n(t,/class="num">Gamme/g),complets=t=>n(t,/class="num">Exercice/g);
-    const tot=S.join(''),G=gammes(tot),X=complets(tot),Q=n(tot,/<div class="q">/g);
-    if(G+X!==70||Q!==208)throw new Error(`comptes : ${G} gammes, ${X} exercices, ${Q} questions`);
+    const tot=S.join(''),G=gammes(tot),X=complets(tot),Q=n(tot,/<div class="q"/g),[corps2,A]=reperes(tot);
+    if(G+X!==70||Q!==233||A!==50)throw new Error(`comptes : ${G} gammes, ${X} exercices, ${Q} questions, ${A} repères`);
     // mode d'emploi : un encadré par consigne, libellé dans la marge
     const P=[...how.dedans.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)].map(m=>m[1]);if(P.length!==3)throw new Error('mode d’emploi');
     const maj=x=>x.trim().replace(/^./,c=>c.toUpperCase()),sans=x=>{const m=/^<b>([^<]*?)\s*:<\/b>([\s\S]*)$/.exec(x);return[m[1],maj(m[2])]};
     const [l1,x1]=sans(P[0]),[l3,x3]=sans(P[2]),emploi=`<div class="how"><b>${l1}</b><p>${x1}</p><p>${P[1]}</p></div><div class="how"><b>${l3}</b><p>${x3}</p></div>`;
     const lignes=S.map((t,k)=>`<li><a href="#ch${k+1}"><span class="n">${k+1}</span><b>${/<h2><span>[^<]*<\/span>\s*([^<]*)<\/h2>/.exec(t)[1]}</b><small>${gammes(t)} gammes, ${complets(t)} exercices complets · <span class="sc" data-ch="${k+1}">0 / ${gammes(t)+complets(t)} exercices réussis</span></small></a></li>`).join('');
-    const net=x=>x.replace(/[⚠ℹ]\uFE0F?\s*/g,'').replaceAll('x="6" y="18" class="axl"','x="6" y="0" class="axl"').replaceAll('x="200.8" y="225.0" class="lb"','x="146" y="205" class="lb"');
-    ch=net(tot).replace(/<h3>\d\. /g,'<h3>').replace(/ aria-label=""/g,' aria-label="Graphique de la solution"');
-    const main=`<main id="main"><header id="top" class="tete accueil">${scene('microeconomie-exercices')}<div class="k-wrap"><h1>Syllabus d’exercices de microéconomie</h1><p class="k-lead">${G} gammes, ${X} exercices complets et ${Q} questions, chapitres 1 à 7. Chaque question a sa solution détaillée, cachée.</p></div></header>
+    const net=x=>x.replace(/[⚠ℹ]\uFE0F?\s*/g,'').replaceAll('x="6" y="18" class="axl"','x="6" y="-4" class="axl"').replaceAll('viewBox="0 0 380 280"','viewBox="0 -4 380 284"').replaceAll('x="200.8" y="225.0" class="lb"','x="146" y="205" class="lb"');
+    ch=net(corps2).replace(/<h3>\d\. /g,'<h3>').replace(/ aria-label=""/g,' aria-label="Graphique de la solution"');
+    const main=`<main id="main"><header id="top" class="tete accueil">${scene('microeconomie-exercices')}<div class="k-wrap"><h1>Syllabus d’exercices de microéconomie</h1><p class="k-lead">${G} gammes, ${X} exercices complets, ${Q} questions et ${A} graphiques à tracer, chapitres 1 à 7. Chaque question a sa solution détaillée, cachée.</p></div></header>
 <div class="k-wrap colonne depart">${emploi}<div class="tools"><button type="button" class="btn ghost" id="hideall">Masquer toutes les solutions</button><button type="button" class="btn ghost" id="print">Imprimer</button></div>
 <section class="toc" id="sommaire"><h2>Sommaire</h2><ol class="registre">${lignes}</ol></section></div>
 <div class="k-wrap colonne">${ch}${net(cle.tout)}</div></main>`;

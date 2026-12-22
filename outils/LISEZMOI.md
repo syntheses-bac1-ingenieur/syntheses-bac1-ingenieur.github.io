@@ -3,9 +3,10 @@
 Ce dossier fabrique le site ; il n'est pas publié (voir `.github/workflows/pages.yml`).
 
 - `node outils/build.mjs` : reconstruit toutes les pages, en moins d'une seconde. La mise en ligne la relance elle-même : une source envoyée sans reconstruction est donc publiée quand même. Le numéro de version des feuilles et des scripts (`?v=…`) se calcule tout seul à partir de leur contenu.
-- `node outils/essais/site.mjs` : contrôle à lancer avant chaque envoi. Il ouvre chaque page et chaque chapitre, et signale une erreur de script, une réponse perdue après un rechargement, deux numéros de version ou un index de recherche périmé. Il demande Playwright et sert le site lui-même.
+- `node outils/essais/site.mjs` : contrôle à lancer avant chaque envoi. Il ouvre chaque page et chaque chapitre, et signale une erreur de script, une réponse ou un graphique perdu après un rechargement, deux numéros de version ou un index de recherche périmé. Il demande Playwright et sert le site lui-même.
 - `sources/<page>/index.html` : contenu des synthèses. C'est ici qu'on corrige un texte.
 - `pages/<page>.mjs` : fiche de chaque synthèse (chapitres, styles propres à la page).
+- Graphiques à tracer du syllabus de microéconomie : le repère vierge se déduit tout seul du graphique du corrigé (`reperes` dans `pages/microeconomie-exercices.mjs`), avec des graduations régulières qui ne donnent pas la réponse. L'outil de dessin est à la fin de `sources/microeconomie-exercices/index.html`.
 - `site/` : accueil, vidéos, commentaires, page 404. `site/donnees.mjs` : catalogue des synthèses. `site/videos.json` : liste des vidéos. `site/manifeste.py` : recense les fichiers présents dans `videos/`.
 - `site/messages.py` : copie les messages des visiteurs (*issues* et réponses) dans `commentaires/messages.json` à chaque mise en ligne ; un nouveau message relance la mise en ligne. Après une modification : `python3 outils/essais/messages.py`.
 - `videos/pc.py` : fabrique la version 16:9 (`-pc`) des vidéos verticales de droit. La page lit cette version dès que son affiche `videos/affiches/<nom>-pc.webp` existe et que le site est reconstruit.

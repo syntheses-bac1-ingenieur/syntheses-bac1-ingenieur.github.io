@@ -26,10 +26,13 @@ await Promise.all([1,2,3,4].map(async()=>{for(let p;p=P.shift();){
   if(p.startsWith('/cours/')){
     const ecrit=p.includes('-exercices');if(ecrit)await g.evaluate(S=>{const t=document.querySelector(S);t.value='essai';t.dispatchEvent(new Event('input',{bubbles:true}))},TEXTE);
     const choix=QCM[p]&&await g.evaluate(S=>[...document.querySelectorAll(S)].map((_,i)=>{const o=document.querySelectorAll(S)[i].querySelectorAll('.opts button')[1],t=o.textContent.slice(2);o.click();return t}),QCM[p]);
+    // un graphique tracé : une droite au clavier, puis son nom
+    const trace=await g.evaluate(()=>{const s=document.querySelector('svg.vierge');if(!s)return;s.parentNode.querySelector('.tracer').click();for(const key of ['Enter','ArrowRight','ArrowRight','Enter'])s.dispatchEvent(new KeyboardEvent('keydown',{key,bubbles:true}));const n=s.parentNode.querySelector('.pinceaux input');n.value='D';n.dispatchEvent(new Event('input',{bubbles:true}));return true});
     await g.waitForTimeout(600);await g.reload();await g.waitForTimeout(400);await aller(vue);
     const [c,t]=await g.evaluate(([S,i,T])=>[document.querySelectorAll(S)[i]?.checked,document.querySelector(T)?.value],[CASE,rang,TEXTE]);
     if(choix){const repris=await g.evaluate(S=>[...document.querySelectorAll(S)].map(q=>(q.querySelector('.ko,.bad')||q.querySelector('.ok,.good'))?.textContent.slice(2)),QCM[p]);if(repris.join('|')!==choix.join('|'))mal.push(`${p} : une réponse de QCM a changé après un rechargement`)}
     if(!c)mal.push(`${p}${ici} : la case cochée est perdue après un rechargement`);if(ecrit&&t!=='essai')mal.push(`${p} : la réponse écrite est perdue après un rechargement`);
+    if(trace&&await g.evaluate(()=>document.querySelector('.vierge .trace').textContent)!=='D')mal.push(`${p} : le graphique tracé est perdu après un rechargement`);
   }
   await g.close();
 }}));

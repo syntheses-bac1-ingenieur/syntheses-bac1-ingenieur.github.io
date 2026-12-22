@@ -52,10 +52,16 @@ table.t{width:auto;min-width:min(100%,18rem)}.t :is(th,td){padding-inline:.85rem
 .chart [fill="#ea580c"]{fill:var(--c4)}.chart [stroke="#ea580c"]{stroke:var(--c4)}.chart [fill="#7c3aed"]{fill:var(--c5)}.chart [stroke="#7c3aed"]{stroke:var(--c5)}.chart [fill="#111827"]{fill:var(--encre)}.chart [stroke="#111827"]{stroke:var(--encre)}
 .chart :is([fill="#94a3b8"],[fill="#64748b"]){fill:var(--encre-3)}.chart :is([stroke="#94a3b8"],[stroke="#64748b"]){stroke:var(--encre-3)}.chart [fill="#fff"]{fill:var(--fond)}
 .chart [fill^="rgba(37"]{fill:var(--z1)}.chart [fill^="rgba(220"]{fill:var(--z2)}.chart [fill^="rgba(22,"]{fill:var(--z3)}
+.a-tracer{max-width:31rem;overflow:visible}.vierge .fin{fill:none;stroke:var(--filet);stroke-width:.6;stroke-linecap:round}.vierge:not([data-axes]){border:1px solid var(--filet-2);border-radius:var(--r-s)}.vierge:not([data-axes]) .fin{stroke:var(--encre-3);stroke-width:1.2}
+.vierge{cursor:pointer}.vierge.actif{cursor:crosshair;touch-action:none;-webkit-user-select:none;user-select:none}.vierge.actif:focus-visible{outline-offset:4px}
+.trace .tr{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.trace .pt{fill:var(--encre)}.trace .lb{fill:var(--encre)}.trace .viseur{fill:none;stroke:var(--encre);stroke-width:1.2}
+.trace-bas,.gommes{display:flex;flex-wrap:wrap;gap:.6rem}.trace-bas{margin-top:.5rem}
+.pinceaux{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.25rem;margin-bottom:.9rem}.choix{display:flex;border:1px solid var(--filet-2);border-radius:var(--r-s);overflow:clip}.choix button{min-height:2.75rem;padding:.4rem .85rem;border:0;border-radius:0;background:none;color:var(--encre);font:600 .9375rem/1.2 var(--police);cursor:pointer}.choix button+button{border-left:1px solid var(--filet-2)}.choix button[aria-pressed=true]{background:var(--vert);color:var(--sur-vert)}.choix button:focus-visible{outline-offset:-3px;outline-color:currentColor}
+.pinceaux label{display:flex;align-items:center;gap:.6rem;font-size:.9375rem;font-weight:600}.pinceaux input{width:7.5rem;min-height:2.75rem}.pinceaux input:disabled{opacity:.45}.mesure{flex-basis:100%;min-height:1.62em;color:var(--encre-2);font-size:.9375rem;font-variant-numeric:tabular-nums}
 @media print{
-.depart,.toc,button.show,.sol,.q textarea,label.done,.score,details.aide{display:none!important}
+.depart,.toc,button.show,.sol,.trace,.trace-bas,.pinceaux,.q textarea,label.done,.score,details.aide{display:none!important}
 .space{display:block;margin-top:.35rem;background:repeating-linear-gradient(#fff 0,#fff .8cm,#ccc .8cm,#ccc .83cm)}
 .ch{margin-top:0;break-before:page}.ch>h3{margin-top:1.25rem;break-after:avoid}.ex{padding:.9rem 0}.ex h4{break-after:avoid}.q,.intro{break-inside:avoid-page}.q{margin-top:.8rem}
 .key{display:block;break-before:page}.key>h2{margin-bottom:1rem;font-size:1.75rem}.key>h2 span{display:none}.key h3{margin:1.5rem 0 .5rem;font-size:1.25rem}.key h4{font-size:1.0625rem}.kex{padding:.6rem 0;border-bottom:1px solid #ddd}.kq{margin-top:.5rem}.kq,.key .fig{break-inside:avoid-page}.key .steps{padding-left:1.35rem}.key .ans{margin-top:.3rem;font-weight:600}
-svg.chart{max-width:20rem}
+svg.chart{max-width:20rem}svg.vierge{max-width:13cm}.a-tracer{break-inside:avoid-page}.vierge .fin{stroke:#ccc}.vierge .grid{stroke:#999}
 }
