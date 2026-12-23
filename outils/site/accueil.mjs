@@ -22,6 +22,7 @@ export default {
 </section>
 <script>(()=>{try{const P=JSON.parse(localStorage.getItem('s-prog')||'{}'),T=${JSON.stringify(Object.fromEntries(SYNTHESES.map(r=>[r.s,r.nom])))},[s,p]=Object.entries(P).filter(([k,v])=>T[k]&&v.d).sort((a,b)=>b[1].d-a[1].d)[0]||[];if(!s)return;const e=document.getElementById('reprise'),a=document.createElement('a'),b=document.createElement('b');a.href='/cours/'+s+'/'+(/^#[\\w-]+$/.test(p.h||'')?p.h:'');b.textContent=T[s];a.append('Reprendre ',b);if(p.c&&!/^accueil$/i.test(p.c))a.append(', '+p.c);e.append(a);e.hidden=false}catch{}})()</script>
 <div class="galerie">
+<section class="salle-m" id="jeu" aria-labelledby="t-jeu"><h2 id="t-jeu">Pour s’entraîner</h2><div class="pieces"><article class="piece seule" data-zone data-slug="jeu">${objet('jeu','(min-width:68rem) 32vw, (min-width:44rem) 46vw, 92vw')}<div class="piece-t"><h3><a href="/jeu/">Jeu de révision</a></h3><p>Les sept cours, une séance à la fois : leçons actives, dossiers à résoudre étape par étape, exercices à rédiger, examens notés sur 20 et révision espacée.</p><p class="chiffres">7 cours, 59 chapitres, 133 dossiers</p><p class="suivi" hidden><span class="avance"><i></i></span><span></span></p></div></article></div></section>
 ${MATIERES.map(m=>`<section class="salle-m" id="${m.id}" aria-labelledby="t-${m.id}"><h2 id="t-${m.id}">${m.nom}</h2><div class="pieces">${m.R.map(r=>piece(r,m.R.length===1)).join('')}</div></section>`).join('\n')}
 </div>
 <section class="annexes" aria-label="Vidéos et commentaires">

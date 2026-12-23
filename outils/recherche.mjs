@@ -30,7 +30,7 @@ const parPage=await Promise.all(SYNTHESES.map(async({s,nom})=>{
 await b.close();
 for(const [,E] of parPage)I.push(...E);
 for(const [k,G] of Object.entries(V))for(const g of G)for(const v of g.i)I.push([v.t,`Vidéo · ${MV[k]}`,`/videos/#${k}-${v.n||v.f}`]);
-I.push(['Toutes les vidéos','Vidéos','/videos/'],['Écrire un commentaire','Commentaires','/commentaires/'],['Test en ligne d’anglais','Anglais · Temps et conjugaison','/cours/anglais/#temps']);
+I.push(['Jeu de révision','Jeu · les sept cours','/jeu/'],['Toutes les vidéos','Vidéos','/videos/'],['Écrire un commentaire','Commentaires','/commentaires/'],['Test en ligne d’anglais','Anglais · Temps et conjugaison','/cours/anglais/#temps']);
 const vu=new Set(),R=I.filter(x=>{const k=x[0]+x[2];return!vu.has(k)&&vu.add(k)});
 const F=new URL('../assets/index.json',import.meta.url),neuf=JSON.stringify(R);
 if(process.argv[3]!=='--verifier')fs.writeFileSync(F,neuf);else if(fs.readFileSync(F,'utf8')!==neuf){console.log('L’index de recherche ne correspond plus aux pages : le refaire avec node outils/recherche.mjs.');process.exit(1)}

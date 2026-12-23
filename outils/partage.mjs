@@ -23,5 +23,5 @@ await b.close();
 fs.writeFileSync(new URL('site.webmanifest',R),JSON.stringify({name:'Synthèses de Bac 1 · Ingénieur de gestion',short_name:'Synthèses',lang:'fr',id:'/',start_url:'/',scope:'/',display:'standalone',background_color:'#0b0d0c',theme_color:'#0b0d0c',icons:[192,512,1024].map(n=>({src:`/assets/icone-${n}.png`,sizes:`${n}x${n}`,type:'image/png',...(n===1024&&{purpose:'any maskable'})}))}));
 // plan du site
 const {SYNTHESES}=await import('./site/donnees.mjs'),J=new Date().toISOString().slice(0,10),U='https://syntheses-bac1-ingenieur.github.io';
-fs.writeFileSync(new URL('sitemap.xml',R),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/','/videos/','/commentaires/',...SYNTHESES.map(s=>`/cours/${s.s}/`)].map(u=>`  <url><loc>${U}${u}</loc><lastmod>${J}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(new URL('sitemap.xml',R),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/','/jeu/','/videos/','/commentaires/',...SYNTHESES.map(s=>`/cours/${s.s}/`)].map(u=>`  <url><loc>${U}${u}</loc><lastmod>${J}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 console.log('partage, icônes, manifeste, plan du site');

@@ -21,7 +21,7 @@ export const sansDouble=h=>h.replace(/(<span[^>]*class="k-n"[^>]*>\s*(\d+)\s*<\/
 export const sortirTetes=(h,o)=>h.replace(/<div class="(k-wrap|wrap)">\s*<(header|div) class="(k-chead|k-intro|chead)">([\s\S]*?)<\/\2>/g,(m,w,t,c,x)=>{const d=[];x=x.replace(/<details class="k-more">[\s\S]*?<\/details>/g,y=>(d.push(y),''));return `<${t} class="${c} tete${c==='k-intro'?' accueil':''}">${scene(o)}<div class="k-wrap">${x}</div></${t}><div class="${w}">${d.join('')}`});
 const theme=`<script>try{localStorage.getItem('s-theme')==='nuit'&&(document.documentElement.dataset.theme='nuit')}catch(e){}</script>`;
 // numéro de version des feuilles et des scripts : empreinte de leur contenu, pour que les navigateurs ne gardent pas l'ancienne copie
-const EMPREINTE=(()=>{const h=createHash('sha1');for(const d of ['style','script','site','pages'])for(const f of fs.readdirSync(ICI+d).sort())if(/\.(css|js|mjs|json)$/.test(f))h.update(fs.readFileSync(ICI+d+'/'+f));h.update(fs.readFileSync(ICI+'../assets/objets.js'));return h.digest('hex').slice(0,8)})();
+const EMPREINTE=(()=>{const h=createHash('sha1');for(const d of ['style','script','site','pages','jeu','../jeu/cours','../jeu/banque'])for(const f of fs.readdirSync(ICI+d).sort())if(/\.(css|js|mjs|json)$/.test(f))h.update(fs.readFileSync(ICI+d+'/'+f));h.update(fs.readFileSync(ICI+'../assets/objets.js'));return h.digest('hex').slice(0,8)})();
 const V=()=>EMPREINTE;
 export const jsonld=o=>`\n<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org',...o})}</script>`;
 export const tete=({titre,desc,url,css=[],image='/assets/partage.png',extra='',attrs='lang="fr"'})=>`<!DOCTYPE html>
@@ -44,7 +44,7 @@ export const SIGMA=`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curr
 // fonctions partagées par plusieurs synthèses, placées avant le contenu : il contient parfois des scripts qui s'en servent (anglais)
 const PARTAGE=[[/\blire(Nombre|Champ)\(/,'nombre'],[/\bsauver\(/,'sauver'],[/\bmelanger\(/,'melanger']].map(([re,f])=>[re,`<script>\n${lire(ICI+`script/${f}.js`)}</script>\n`]);
 const EVITE='<a class="evite" href="#main">Aller au contenu</a>';
-export const barre=(actif,plan='')=>`<header class="barre topbar"><a class="barre-marque" href="/" aria-label="Synthèses, accueil">${SIGMA}<span>Synthèses</span></a>${plan?`<button class="barre-plan" type="button" aria-expanded="false" aria-controls="plan"><b class="sr">Chapitres, ouvert : </b><span>${plan}</span></button>`:''}<nav class="barre-nav" aria-label="Site">${[['/','Cours','cours'],['/videos/','Vidéos','videos'],['/commentaires/','Commentaires','commentaires']].map(([u,t,k])=>`<a href="${u}"${k===actif?' aria-current="'+(plan?'true':'page')+'"':''}>${t}</a>`).join('')}</nav><button class="barre-cherche" type="button" aria-keyshortcuts="Control+K Meta+K"><i class="ic" style="--i:var(--ic-loupe)"></i><span>Rechercher</span><kbd aria-hidden="true">Ctrl K</kbd></button><button class="barre-theme" type="button" aria-pressed="false" aria-label="Passer en lecture de nuit"><i class="ic"></i></button></header>`;
+export const barre=(actif,plan='')=>`<header class="barre topbar"><a class="barre-marque" href="/" aria-label="Synthèses, accueil">${SIGMA}<span>Synthèses</span></a>${plan?`<button class="barre-plan" type="button" aria-expanded="false" aria-controls="plan"><b class="sr">Chapitres, ouvert : </b><span>${plan}</span></button>`:''}<nav class="barre-nav" aria-label="Site">${[['/','Cours','cours'],['/jeu/','Jeu','jeu'],['/videos/','Vidéos','videos'],['/commentaires/','Commentaires','commentaires']].map(([u,t,k])=>`<a href="${u}"${k===actif?' aria-current="'+(plan?'true':'page')+'"':''}>${t}</a>`).join('')}</nav><button class="barre-cherche" type="button" aria-keyshortcuts="Control+K Meta+K"><i class="ic" style="--i:var(--ic-loupe)"></i><span>Rechercher</span><kbd aria-hidden="true">Ctrl K</kbd></button><button class="barre-theme" type="button" aria-pressed="false" aria-label="Passer en lecture de nuit"><i class="ic"></i></button></header>`;
 export const IG='<a href="https://www.instagram.com/krtl.erkan/" target="_blank" rel="noopener">@krtl.erkan</a>';
 export const avert=(quoi="Ces synthèses peuvent")=>insecables(`<aside class="avert" aria-label="Avertissement"><b>${quoi} contenir des erreurs</b> : reste attentif et vérifie avec ton cours. Une erreur repérée ? Contacte-moi sur Instagram : ${IG}</aside>`);
 // typographie française : espaces insécables devant : ; ? ! » et après « (texte statique seulement)
@@ -82,7 +82,7 @@ ${barre('cours',p.court)}
 ${r.avant||''}<div class="page">
 <aside class="rail" id="plan" aria-label="Chapitres"><div class="rail-in"><button class="rail-ferme" type="button" aria-label="Fermer"><i class="ic" style="--i:var(--ic-croix)"></i></button><p class="rail-titre"><a href="${p.debut||'#'}">${p.court}</a></p><div class="avance"><i></i></div><p class="avance-t" data-vide="${p.vide||''}"></p>${r.railTete||''}${pl}<div class="rail-pied">${(p.liens||[]).map(([u,i,t])=>`<a href="${u}"><i class="ic" style="--i:var(--ic-${i})"></i>${t}</a>`).join('')}<a href="/commentaires/?page=${slug}"><i class="ic" style="--i:var(--ic-signaler)"></i>Signaler une erreur</a></div>${r.rail||''}</div></aside>
 ${PARTAGE.map(([re,s])=>re.test(r.scripts)?s:'').join('')}${insecables(fleches(r.main))}
-<footer class="pied"><div class="col">${r.pied||''}<p>Projet imaginé et tenu à jour par <b>Erkan</b>.</p><nav aria-label="Pied de page"><a href="/">Toutes les synthèses</a><a href="/videos/">Vidéos</a><a href="/commentaires/?page=${slug}">Commentaires</a><button type="button" data-theme-bascule>Lecture de nuit</button></nav></div></footer>
+<footer class="pied"><div class="col">${r.pied||''}<p>Projet imaginé et tenu à jour par <b>Erkan</b>.</p><nav aria-label="Pied de page"><a href="/">Toutes les synthèses</a><a href="/jeu/">Jeu</a><a href="/videos/">Vidéos</a><a href="/commentaires/?page=${slug}">Commentaires</a><button type="button" data-theme-bascule>Lecture de nuit</button></nav></div></footer>
 </div>
 ${r.scripts}
 <script src="/assets/site.js?v=${V()}" defer></script>
@@ -104,12 +104,12 @@ ${p.sansAvert?'':avert(p.quoi)}
 ${barre(p.actif)}
 <div class="page page-l">
 ${main}
-<footer class="pied"><div class="col"><p>Projet imaginé et tenu à jour par <b>Erkan</b>.</p><nav aria-label="Pied de page"><a href="/">Synthèses</a><a href="/videos/">Vidéos</a><a href="/commentaires/">Commentaires</a><a href="https://www.instagram.com/krtl.erkan/" target="_blank" rel="noopener">Instagram</a><button type="button" data-theme-bascule>Lecture de nuit</button></nav></div></footer>
+<footer class="pied"><div class="col"><p>Projet imaginé et tenu à jour par <b>Erkan</b>.</p><nav aria-label="Pied de page"><a href="/">Synthèses</a><a href="/jeu/">Jeu</a><a href="/videos/">Vidéos</a><a href="/commentaires/">Commentaires</a><a href="https://www.instagram.com/krtl.erkan/" target="_blank" rel="noopener">Instagram</a><button type="button" data-theme-bascule>Lecture de nuit</button></nav></div></footer>
 </div>
 <script src="/assets/site.js${v}" defer></script>${p.js?`<script src="/assets/${p.fichier}.js${v}" defer></script>`:''}
 </body>
 </html>
 `;ecrire(OUT+(p.sortie||p.url.slice(1)+'index.html'),doc);ecrire(OUT+`assets/${p.fichier}.css`,comp(p.css||''));if(p.js)ecrire(OUT+`assets/${p.fichier}.js`,p.js);return p}
-export const SITE=['accueil','videos','commentaires','introuvable'];
+export const SITE=['accueil','jeu','videos','commentaires','introuvable'];
 export function commun(){feuilleCommune();ecrire(OUT+'assets/site.js',remplacer(lire(ICI+'script/site.js'),"/assets/objets.js'",`/assets/objets.js?v=${V()}'`))}
 if(process.argv[1]&&process.argv[1].endsWith('build.mjs')){commun();const D=(PRIVE||ICI)+'pages';const L=[...(PRIVE?[]:SITE.filter(s=>fs.existsSync(ICI+`site/${s}.mjs`))),...fs.readdirSync(D).filter(f=>f.endsWith('.mjs')).map(f=>f.slice(0,-4))];for(const s of L){if(SITE.includes(s)){await pageSite(s);console.log('✓',s);continue}await synthese(s);console.log('✓',s,(fs.statSync(OUT+`cours/${s}/index.html`).size/1024|0)+' Ko, css',(fs.statSync(OUT+`cours/${s}/page.css`).size/1024).toFixed(1)+' Ko')}}

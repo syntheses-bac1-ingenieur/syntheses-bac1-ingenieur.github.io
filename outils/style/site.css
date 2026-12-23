@@ -210,6 +210,8 @@ tbody th{font-weight:620}
   .page-synthese .barre-cherche{min-width:0;width:2.75rem;height:2.75rem;justify-content:center;padding:0;margin-right:-.6rem;border:0;background:none;color:var(--sur-laque)}
   .page-site .barre-marque span,.page-site .barre-theme{display:none}
   .page-site .barre-marque{margin-right:.4rem}
+  .page-site .barre-nav{min-width:0;overflow-x:auto;scrollbar-width:none}
+  @media(max-width:30rem){.page-site .barre{gap:0}.page-site .barre-nav{gap:0}.page-site .barre-nav a{padding:0 .34rem;font-size:.9062rem}.page-site .barre-nav a[aria-current]::after{inset-inline:.34rem}}
   .page-site .barre-cherche{min-width:0;width:2.75rem;height:2.75rem;justify-content:center;padding:0;margin-right:-.6rem;border:0;background:none;color:var(--sur-laque)}
   .barre-cherche kbd{display:none}.barre-cherche span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .rail{position:fixed;inset:0;z-index:60;visibility:hidden;transition:visibility 0s .32s}

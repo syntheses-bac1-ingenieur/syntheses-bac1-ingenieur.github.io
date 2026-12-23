@@ -2,7 +2,7 @@
 
 Site : <https://syntheses-bac1-ingenieur.github.io/>
 
-Onze synthèses interactives (comptabilité, mathématiques, microéconomie, statistique, droit civil, anglais, néerlandais), une page de vidéos et une page de commentaires. Site statique, servi par GitHub Pages : chaque envoi sur `main` le met à jour en une à trois minutes.
+Onze synthèses interactives (comptabilité, mathématiques, microéconomie, statistique, droit civil, anglais, néerlandais), un jeu de révision, une page de vidéos et une page de commentaires. Site statique, servi par GitHub Pages : chaque envoi sur `main` le met à jour en une à trois minutes.
 
 ## Remplacer une vidéo
 
@@ -22,6 +22,10 @@ Le contenu est dans `outils/sources/<page>/index.html`. Après chaque correction
 4. envoyer sur `main`.
 
 Les étapes 2 et 3 demandent Playwright (`npm install -g playwright`, puis `npx playwright install chromium`). Le détail est dans `outils/LISEZMOI.md`.
+
+## Corriger le jeu
+
+Les textes et les questions sont dans `jeu/cours/<cours>.js` (leçons et dossiers) et `jeu/banque/<cours>.js` (QCM et exercices à rédiger). Après chaque correction : `node outils/build.mjs`, puis `node outils/essais/jeu-contenu.cjs`, qui vérifie que les réponses sont possibles et les écritures équilibrées. Ne pas changer l'ordre des questions ni des chapitres : la progression des visiteurs s'y réfère.
 
 ## Installer le site comme une application
 

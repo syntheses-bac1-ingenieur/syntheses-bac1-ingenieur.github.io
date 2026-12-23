@@ -1,6 +1,6 @@
 import {MATIERES} from './donnees.mjs';
 const DEPOT='syntheses-bac1-ingenieur/syntheses-bac1-ingenieur.github.io';
-const PAGES=[...MATIERES.flatMap(m=>m.R.map(r=>[r.s,r.nom])),['videos','Vidéos'],['site','Le site']];
+const PAGES=[...MATIERES.flatMap(m=>m.R.map(r=>[r.s,r.nom])),['jeu','Le jeu'],['videos','Vidéos'],['site','Le site']];
 export default {
   url:'/commentaires/',fichier:'commentaires',actif:'commentaires',classe:'com-site',
   titre:'Commentaires · Synthèses Bac 1 IG',

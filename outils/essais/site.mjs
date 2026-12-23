@@ -4,7 +4,7 @@ import fs from 'node:fs';import http from 'node:http';import {createRequire} fro
 import {SYNTHESES} from '../site/donnees.mjs';
 const req=createRequire(import.meta.url);let pw;try{pw=req('playwright')}catch{pw=req(execSync('npm root -g').toString().trim()+'/playwright')}
 const R=fileURLToPath(new URL('../..',import.meta.url)),fichier=u=>R+u.replace(/[?#].*/,'').replace(/\/$/,'/index.html'),mal=[];
-const P=['/','/404.html','/videos/','/commentaires/',...SYNTHESES.map(x=>`/cours/${x.s}/`)];
+const P=['/','/404.html','/jeu/','/videos/','/commentaires/',...SYNTHESES.map(x=>`/cours/${x.s}/`)];
 
 const V={};for(const p of [...P,'/assets/site.js'])for(const v of new Set(fs.readFileSync(fichier(p),'utf8').match(/(?<=\.(?:css|js))\?v=\w+/g)))(V[v]??=[]).push(p);
 if(Object.keys(V).length!==1)mal.push('Plusieurs versions : '+Object.entries(V).map(([v,L])=>v+' sur '+L.join(' ')).join(' ; ')+'. Relancer node outils/build.mjs.');
