@@ -32,7 +32,7 @@ export default {
   onglet:'Microéconomie, syllabus d’exercices',court:'Exercices de micro',debut:'#top',vide:'70 exercices, 233 questions',mode:'defile',etapes:'.ex',quoi:'Ce syllabus peut',
   desc:'Syllabus d’exercices pratiques de microéconomie, bac 1 ingénieur de gestion : 70 exercices, 233 questions avec solution détaillée et 50 graphiques à tracer, des petits calculs aux exercices complets, à faire en ligne ou à imprimer.',
   plan:[{h:'#top',vue:'top',t:'Mode d’emploi et sommaire',compte:0},...CH.map((t,i)=>({h:'#ch'+(i+1),vue:'ch'+(i+1),n:i+1,t}))],
-  liens:[['/cours/microeconomie/','livre','Synthèse de micro']],
+  liens:[['/cours/microeconomie/','livre','Synthèse de micro'],['/cours/microeconomie-formulaire/','livre','Formulaire de calcul']],
   recettes:[
     ['encadre','.how',{LABEL:'b:first-child',TON:'var(--encre)'}],
     ['solbouton','button.show',{CORPS:'.sol'}],

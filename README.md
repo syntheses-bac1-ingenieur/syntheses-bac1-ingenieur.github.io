@@ -2,7 +2,7 @@
 
 Site : <https://syntheses-bac1-ingenieur.github.io/>
 
-Onze synthèses interactives (comptabilité, mathématiques, microéconomie, statistique, droit civil, anglais, néerlandais), un jeu de révision, une page de vidéos et une page de commentaires. Site statique, servi par GitHub Pages : chaque envoi sur `main` le met à jour en une à trois minutes.
+Douze synthèses interactives (comptabilité, mathématiques, microéconomie, statistique, droit civil, anglais, néerlandais), un jeu de révision, une page de vidéos et une page de commentaires. Site statique, servi par GitHub Pages : chaque envoi sur `main` le met à jour en une à trois minutes.
 
 ## Remplacer une vidéo
 

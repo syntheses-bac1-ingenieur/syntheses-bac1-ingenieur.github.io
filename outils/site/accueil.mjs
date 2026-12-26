@@ -4,7 +4,7 @@ const V=JSON.parse(fs.readFileSync(new URL('./videos.json',import.meta.url),'utf
 const N={droit:nb('droit'),micro:nb('micro'),anglais:nb('anglais')},TOUT=N.droit+N.micro+N.anglais;
 const MOTS=['zéro','une','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze'];
 const objet=(o,sizes)=>`<div class="scene" data-objet="${o}" aria-hidden="true"><img src="/assets/objets/${o}.webp" srcset="/assets/objets/${o}-s.webp 480w, /assets/objets/${o}.webp 960w" sizes="${sizes}" width="960" height="720" alt="" loading="lazy" decoding="async"></div>`;
-const piece=(r,seul)=>`<article class="piece${seul?' seule':''}" data-zone data-slug="${r.s}">${objet(r.s,'(min-width:68rem) 32vw, (min-width:44rem) 46vw, 92vw')}<div class="piece-t"><h3><a href="/cours/${r.s}/">${r.t}</a></h3><p>${r.d}</p><p class="chiffres">${r.f}</p><p class="suivi" hidden><span class="avance"><i></i></span><span></span></p></div></article>`;
+const piece=(r,seul)=>`<article class="piece${seul?' seule':''}" data-zone data-slug="${r.s}">${objet(r.o||r.s,'(min-width:68rem) 32vw, (min-width:44rem) 46vw, 92vw')}<div class="piece-t"><h3><a href="/cours/${r.s}/">${r.t}</a></h3><p>${r.d}</p><p class="chiffres">${r.f}</p><p class="suivi" hidden><span class="avance"><i></i></span><span></span></p></div></article>`;
 export default {
   url:'/',fichier:'accueil',actif:'cours',classe:'accueil-site',
   titre:'Synthèses de Bac 1 · Ingénieur de gestion',
@@ -15,7 +15,7 @@ export default {
 <div class="une-in">
 <h1>Synthèses de bac 1, <span>ingénieur de gestion</span></h1>
 <div class="une-g"><p class="une-l">Les cours du premier bloc en ${MOTS[SYNTHESES.length]} synthèses interactives : théorie, exercices corrigés, QCM et calculateurs. Gratuit et sans compte.</p>
-<ol class="index">${MATIERES.map(m=>`<li data-objet="${m.R[0].s}"><a class="m" href="/cours/${m.R[0].s}/">${m.nom}</a><span class="l">${m.R.map((r,i)=>i?`<a href="/cours/${r.s}/" data-objet="${r.s}">${r.i}</a>`:`<span>${r.i}</span>`).join('')}</span></li>`).join('')}</ol>
+<ol class="index">${MATIERES.map(m=>`<li data-objet="${m.R[0].s}"><a class="m" href="/cours/${m.R[0].s}/">${m.nom}</a><span class="l">${m.R.map((r,i)=>i?`<a href="/cours/${r.s}/" data-objet="${r.o||r.s}">${r.i}</a>`:`<span>${r.i}</span>`).join('')}</span></li>`).join('')}</ol>
 <p class="reprise" id="reprise" hidden></p></div>
 <div class="plateau"><div class="scene" data-objet="comptabilite" aria-hidden="true"><img src="/assets/objets/comptabilite.webp" srcset="/assets/objets/comptabilite-s.webp 480w, /assets/objets/comptabilite.webp 960w" sizes="(min-width:68rem) 46vw, 24rem" width="960" height="720" alt="" decoding="async" fetchpriority="high"></div></div>
 </div>
@@ -23,7 +23,7 @@ export default {
 <script>(()=>{try{const P=JSON.parse(localStorage.getItem('s-prog')||'{}'),T=${JSON.stringify(Object.fromEntries(SYNTHESES.map(r=>[r.s,r.nom])))},[s,p]=Object.entries(P).filter(([k,v])=>T[k]&&v.d).sort((a,b)=>b[1].d-a[1].d)[0]||[];if(!s)return;const e=document.getElementById('reprise'),a=document.createElement('a'),b=document.createElement('b');a.href='/cours/'+s+'/'+(/^#[\\w-]+$/.test(p.h||'')?p.h:'');b.textContent=T[s];a.append('Reprendre ',b);if(p.c&&!/^accueil$/i.test(p.c))a.append(', '+p.c);e.append(a);e.hidden=false}catch{}})()</script>
 <div class="galerie">
 <section class="salle-m" id="jeu" aria-labelledby="t-jeu"><h2 id="t-jeu">Pour s’entraîner</h2><div class="pieces"><article class="piece seule" data-zone data-slug="jeu">${objet('jeu','(min-width:68rem) 32vw, (min-width:44rem) 46vw, 92vw')}<div class="piece-t"><h3><a href="/jeu/">Jeu de révision</a></h3><p>Les sept cours, une séance à la fois : leçons actives, dossiers à résoudre étape par étape, exercices à rédiger, examens notés sur 20 et révision espacée.</p><p class="chiffres">7 cours, 59 chapitres, 133 dossiers</p><p class="suivi" hidden><span class="avance"><i></i></span><span></span></p></div></article></div></section>
-${MATIERES.map(m=>`<section class="salle-m" id="${m.id}" aria-labelledby="t-${m.id}"><h2 id="t-${m.id}">${m.nom}</h2><div class="pieces">${m.R.map(r=>piece(r,m.R.length===1)).join('')}</div></section>`).join('\n')}
+${MATIERES.map(m=>`<section class="salle-m" id="${m.id}" aria-labelledby="t-${m.id}"><h2 id="t-${m.id}">${m.nom}</h2><div class="pieces">${m.R.map((r,i)=>piece(r,m.R.length%2===1&&i===m.R.length-1)).join('')}</div></section>`).join('\n')}
 </div>
 <section class="annexes" aria-label="Vidéos et commentaires">
 <div class="cine" data-zone><div class="cine-t"><h2><a href="/videos/">${TOUT} vidéos courtes</a></h2><p>Une notion par vidéo, avec voix off et sous-titres. En droit, elles sont classées selon la matière d’examen.</p><ul>${[['droit','Droit civil'],['micro','Microéconomie'],['anglais','Anglais']].map(([k,t])=>`<li><a href="/videos/#${k}">${t}</a> <span>${N[k]}</span></li>`).join('')}</ul></div>${objet('videos','(min-width:68rem) 34vw, 92vw')}</div>

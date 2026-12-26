@@ -4,7 +4,7 @@ export default {
   onglet:'Introduction à la microéconomie',court:'Microéconomie',debut:'#accueil',vide:'7 chapitres',
   desc:'Synthèse interactive d’introduction à la microéconomie, bac 1 ingénieur de gestion : offre et demande, élasticités, coûts, profit, monopole, théorie des jeux, consommateur. Graphiques à manipuler, exercices et QCM corrigés.',
   plan:[{h:'#accueil',vue:'accueil',t:'Accueil',compte:0},...CH.map(([t],i)=>({h:'#ch'+(i+1),vue:'ch'+(i+1),n:i+1,t})),{h:'#formulaire',vue:'formulaire',t:'Formulaire',compte:0}],
-  liens:[['/cours/microeconomie-exercices/','exercice','Syllabus d’exercices'],['/videos/#micro','video','24 vidéos de micro']],
+  liens:[['/cours/microeconomie-exercices/','exercice','Syllabus d’exercices'],['/cours/microeconomie-formulaire/','livre','Formulaire de calcul'],['/videos/#micro','video','24 vidéos de micro']],
   alias:{bg:'var(--papier)',surface:'var(--papier)','surface-2':'var(--papier-2)',ink:'var(--encre)','ink-2':'var(--encre-2)','ink-3':'var(--encre-3)',line:'var(--filet)','line-2':'var(--filet-2)',accent:'var(--vert)',paper:'var(--g-papier)','f-body':'var(--police)','f-math':'var(--police)'},
   recettes:[
     ['essentiel','.essentiel',{TITRE:'h3'}],
