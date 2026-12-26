@@ -29,7 +29,7 @@ let P={v:1,l:{},c:{},w:{},x:{},r:{},run:null};
 const jour=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};
 const sauve=()=>{P.t=Date.now();try{localStorage.setItem(CLE,JSON.stringify(P));const s=JSON.parse(localStorage.getItem('s-prog')||'{}');s.jeu={f:LISTE.reduce((n,c)=>n+nbAcquis(c),0),t:TOTAL};localStorage.setItem('s-prog',JSON.stringify(s));garde=true}catch{garde=false}};
 let garde=true;
-const OU=()=>garde?'Ta progression est gardée dans ce navigateur seulement : elle ne suit pas d\'un appareil à l\'autre.':'Attention : ce navigateur refuse d\'enregistrer ta progression. Elle sera perdue à la fermeture de la page.';
+const OU=()=>garde?(localStorage.getItem('s-sync')?'Ta progression suit sur tes <a href="/progression/">appareils reliés</a>.':'Ta progression est gardée dans ce navigateur. Pour la retrouver sur un autre appareil, <a href="/progression/">relie-les</a>.'):'Attention : ce navigateur refuse d\'enregistrer ta progression. Elle sera perdue à la fermeture de la page.';
 const valide=d=>d&&d.v===1&&['l','c','w','x','r'].every(k=>d[k]&&typeof d[k]==='object');
 const PAS=[1,1,3,7,14,30];
 const note=(id,ok)=>{const j=jour(),r=P.r[id]?[...P.r[id]]:[0,0,0],neuf=!P.r[id];

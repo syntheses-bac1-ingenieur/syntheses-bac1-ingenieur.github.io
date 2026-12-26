@@ -17,6 +17,9 @@ $('.evite')?.addEventListener('click', e => { e.preventDefault(); const m = $('m
 /* ---------- Application installée (Dock du Mac, écran d'accueil) : les cours se lisent aussi sans connexion ---------- */
 if (navigator.standalone || matchMedia('(display-mode:standalone)').matches) { navigator.serviceWorker?.register('/sw.js').catch(() => {}); navigator.storage?.persist?.().catch(() => {}); }
 
+/* ---------- Progression commune à plusieurs appareils : seulement sur un appareil relié ---------- */
+if (!window.SYNCHRO && lire('s-sync')?.code) { const s = document.createElement('script'); s.src = '/assets/synchro.js?v=d30cfbb9'; document.head.append(s); }
+
 /* ---------- Thème ---------- */
 const bt = $('.barre-theme'), bts = $$('.barre-theme,[data-theme-bascule]');
 const majTheme = () => { const n = H.dataset.theme === 'nuit'; bt?.setAttribute('aria-pressed', n); bt?.setAttribute('aria-label', n ? 'Revenir à la lecture de jour' : 'Passer en lecture de nuit'); $$('[data-theme-bascule]').forEach(b => { b.textContent = n ? 'Lecture de jour' : 'Lecture de nuit'; }); };
@@ -197,7 +200,7 @@ const charger = () => {
   if (moteur) return moteur; const c = document.createElement('canvas'); let gl = null;
   try { gl = c.getContext('webgl2', { alpha: true, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true }); } catch {}
   if (!gl || logiciel(gl)) { couper(); return moteur; } c.addEventListener('webglcontextlost', couper);
-  return moteur = import('/assets/objets.js?v=7f34c61f').then(m => { m.brancher(c, gl); return m; }).catch(() => null);
+  return moteur = import('/assets/objets.js?v=d30cfbb9').then(m => { m.brancher(c, gl); return m; }).catch(() => null);
 };
 const cible = async (el, on, tours = 0) => {
   if (CALME) return; let s = actives.get(el);

@@ -18,6 +18,7 @@ Ce dossier fabrique le site ; il n'est pas publié (voir `.github/workflows/page
 - `script/nombre.js` : lecture des nombres tapés dans les calculateurs (« 12.000 », « 12,5 »). Une saisie illisible ou ambiguë donne un message, jamais un résultat faux. Après une modification : `node outils/essais/nombre.mjs`.
 - `script/melanger.js` : ordre des réponses des QCM, tiré au hasard. Une explication ne doit donc jamais citer une lettre (« réponse b ») : elle change à chaque affichage.
 - `script/sauver.js` : garde les réponses écrites dans le navigateur, et avertit sous le champ quand l'enregistrement échoue.
+- `script/synchro.js` et `site/progression.mjs` : progression commune à plusieurs appareils, reliés par un code. Copie chiffrée dans Firestore (projet dans `PROJET`, règles à coller dans la console : `synchro.rules`). Après une modification : `node outils/essais/synchro.mjs`.
 - `script/sw.js` et `site/horsligne.py` : lecture des cours sans connexion, dans l'application installée seulement. La liste des fichiers se refait à chaque publication. Pour essayer en local : copier le site ailleurs et lancer `python3 outils/site/horsligne.py <copie>`.
 - `objets/` : objets 3D (`npm i && bash bundle.sh`), affiches fixes (`node outils/objets/affiches.js`, avec Playwright et le site servi sur le port 8765). La 3D ne démarre que si l'appareil a une carte graphique utilisable ; sinon les affiches restent et s'animent en CSS (`couper` dans `script/site.js`).
 - `polices/construire.py` : sous-ensembles de polices (licences dans `/assets/polices/`).

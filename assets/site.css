@@ -306,3 +306,4 @@ h2,h3,h4,h5,summary{break-after:avoid}
 tr,figure,svg,blockquote,li{break-inside:avoid}
 p{orphans:3;widows:3}
 }
+.synchro-avis{position:fixed;z-index:60;inset:auto 1rem max(1rem,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:1rem;max-width:32rem;margin-inline:auto;padding:.8rem .8rem .8rem 1.1rem;border:1px solid var(--filet-2);border-radius:var(--r);background:var(--papier);box-shadow:var(--ombre);font-size:.9375rem}.synchro-avis .btn{flex:none}@media print{.synchro-avis{display:none}}

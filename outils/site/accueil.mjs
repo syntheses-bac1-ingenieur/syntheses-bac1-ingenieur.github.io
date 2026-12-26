@@ -25,12 +25,14 @@ export default {
 <section class="salle-m" id="jeu" aria-labelledby="t-jeu"><h2 id="t-jeu">Pour s’entraîner</h2><div class="pieces"><article class="piece seule" data-zone data-slug="jeu">${objet('jeu','(min-width:68rem) 32vw, (min-width:44rem) 46vw, 92vw')}<div class="piece-t"><h3><a href="/jeu/">Jeu de révision</a></h3><p>Les sept cours, une séance à la fois : leçons actives, dossiers à résoudre étape par étape, exercices à rédiger, examens notés sur 20 et révision espacée.</p><p class="chiffres">7 cours, 59 chapitres, 133 dossiers</p><p class="suivi" hidden><span class="avance"><i></i></span><span></span></p></div></article></div></section>
 ${MATIERES.map(m=>`<section class="salle-m" id="${m.id}" aria-labelledby="t-${m.id}"><h2 id="t-${m.id}">${m.nom}</h2><div class="pieces">${m.R.map(r=>piece(r,m.R.length===1)).join('')}</div></section>`).join('\n')}
 </div>
+<p class="appareils">Téléphone et ordinateur : <a href="/progression/">retrouve ta progression sur tous tes appareils</a>.</p>
 <section class="annexes" aria-label="Vidéos et commentaires">
 <div class="cine" data-zone><div class="cine-t"><h2><a href="/videos/">${TOUT} vidéos courtes</a></h2><p>Une notion par vidéo, avec voix off et sous-titres. En droit, elles sont classées selon la matière d’examen.</p><ul>${[['droit','Droit civil'],['micro','Microéconomie'],['anglais','Anglais']].map(([k,t])=>`<li><a href="/videos/#${k}">${t}</a> <span>${N[k]}</span></li>`).join('')}</ul></div>${objet('videos','(min-width:68rem) 34vw, 92vw')}</div>
 <div class="mot" data-zone>${objet('commentaires','(min-width:68rem) 24vw, 60vw')}<h2><a href="/commentaires/">Une erreur, une question ?</a></h2><p>Écris-la dans les commentaires. Elle aide aussi ceux qui étudient le même chapitre.</p></div>
 </section>
 </main>`,
   css:`
+.appareils{margin:3.5rem var(--bord) 0;padding-top:1.35rem;border-top:1px solid var(--encre);font-size:1.1875rem}
 .accueil-site{--k:19.5}
 .accueil-site .scene{position:relative;right:auto;bottom:auto;display:block;width:100%}
 .une{position:relative;overflow:clip;color:var(--sur-laque);background:linear-gradient(to bottom,var(--laque) 0,var(--laque) calc(100% - 9rem),color-mix(in oklab,var(--laque) 84%,var(--papier)) calc(100% - 6.7rem),color-mix(in oklab,var(--laque) 52%,var(--papier)) calc(100% - 4.2rem),color-mix(in oklab,var(--laque) 16%,var(--papier)) calc(100% - 1.6rem),var(--papier) 100%)}

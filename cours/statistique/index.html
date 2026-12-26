@@ -11,8 +11,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/icone-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/icone-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="/assets/icone-1024.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Synthèses">
 <link rel="preload" href="/assets/polices/synthese-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=7f34c61f"><link rel="stylesheet" href="/cours/statistique/page.css?v=7f34c61f">
-<script>try{localStorage.getItem('s-theme')==='nuit'&&(document.documentElement.dataset.theme='nuit')}catch(e){}</script>
+<link rel="stylesheet" href="/assets/site.css?v=d30cfbb9"><link rel="stylesheet" href="/cours/statistique/page.css?v=d30cfbb9">
+<script>try{localStorage.getItem('s-theme')==='nuit'&&(document.documentElement.dataset.theme='nuit')}catch(e){}</script><script>try{localStorage.getItem('s-sync-attente')&&document.write('<script src="/assets/synchro.js?v=d30cfbb9"><\/script>')}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Synthèses","item":"https://syntheses-bac1-ingenieur.github.io/"},{"@type":"ListItem","position":2,"name":"Statistique descriptive","item":"https://syntheses-bac1-ingenieur.github.io/cours/statistique/"}]}</script>
 </head>
 <body class="page-synthese" data-synthese="statistique">
@@ -67,7 +67,7 @@ function melanger(options) { const p = options.map((_, i) => i); for (let i = p.
 </div>
 <div class="sec">
 <h3>Les chapitres</h3>
-<p class="muted">Coche « J’ai maîtrisé ce chapitre » à la fin de chaque chapitre : la progression s'affiche ici et dans le sommaire (elle reste sur cet appareil).</p>
+<p class="muted">Coche « J’ai maîtrisé ce chapitre » à la fin de chaque chapitre : la progression s'affiche ici et dans le sommaire (elle reste sur cet appareil, sauf si vous <a href="/progression/">reliez vos appareils</a>).</p>
 <div class="cards" id="home-cards"></div>
 </div>
 <div class="sec">
@@ -1158,7 +1158,7 @@ function melanger(options) { const p = options.map((_, i) => i); for (let i = p.
 </div>
 </section>
 </main>
-<footer class="pied"><div class="col"><p>Synthèse basée uniquement sur les supports du cours (syllabus, cours, TP et remédiation), sans recherche en ligne. Les erreurs repérées dans les supports sont signalées.</p><p>Projet imaginé et tenu à jour par <b>Erkan</b>.</p><nav aria-label="Pied de page"><a href="/">Toutes les synthèses</a><a href="/jeu/">Jeu</a><a href="/videos/">Vidéos</a><a href="/commentaires/?page=statistique">Commentaires</a><button type="button" data-theme-bascule>Lecture de nuit</button></nav></div></footer>
+<footer class="pied"><div class="col"><p>Synthèse basée uniquement sur les supports du cours (syllabus, cours, TP et remédiation), sans recherche en ligne. Les erreurs repérées dans les supports sont signalées.</p><p>Projet imaginé et tenu à jour par <b>Erkan</b>.</p><nav aria-label="Pied de page"><a href="/">Toutes les synthèses</a><a href="/jeu/">Jeu</a><a href="/videos/">Vidéos</a><a href="/commentaires/?page=statistique">Commentaires</a><a href="/progression/">Ma progression</a><button type="button" data-theme-bascule>Lecture de nuit</button></nav></div></footer>
 </div>
 <script>(function () {
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -2416,6 +2416,6 @@ init();
 }
 </script>
 
-<script src="/assets/site.js?v=7f34c61f" defer></script>
+<script src="/assets/site.js?v=d30cfbb9" defer></script>
 </body>
 </html>

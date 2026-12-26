@@ -20,6 +20,8 @@ export const sansDouble=h=>h.replace(/(<span[^>]*class="k-n"[^>]*>\s*(\d+)\s*<\/
 // pages où l'en-tête est à l'intérieur de la colonne : on le sort en bandeau pleine largeur, les dépliants du haut de page restent sur le papier
 export const sortirTetes=(h,o)=>h.replace(/<div class="(k-wrap|wrap)">\s*<(header|div) class="(k-chead|k-intro|chead)">([\s\S]*?)<\/\2>/g,(m,w,t,c,x)=>{const d=[];x=x.replace(/<details class="k-more">[\s\S]*?<\/details>/g,y=>(d.push(y),''));return `<${t} class="${c} tete${c==='k-intro'?' accueil':''}">${scene(o)}<div class="k-wrap">${x}</div></${t}><div class="${w}">${d.join('')}`});
 const theme=`<script>try{localStorage.getItem('s-theme')==='nuit'&&(document.documentElement.dataset.theme='nuit')}catch(e){}</script>`;
+// progression reçue d'un autre appareil : écrite avant que les scripts de la page la lisent
+const reprise=()=>`<script>try{localStorage.getItem('s-sync-attente')&&document.write('<script src="/assets/synchro.js?v=${V()}"><\\/script>')}catch(e){}</script>`;
 // numéro de version des feuilles et des scripts : empreinte de leur contenu, pour que les navigateurs ne gardent pas l'ancienne copie
 const EMPREINTE=(()=>{const h=createHash('sha1');for(const d of ['style','script','site','pages','jeu','../jeu/cours','../jeu/banque'])for(const f of fs.readdirSync(ICI+d).sort())if(/\.(css|js|mjs|json)$/.test(f))h.update(fs.readFileSync(ICI+d+'/'+f));h.update(fs.readFileSync(ICI+'../assets/objets.js'));return h.digest('hex').slice(0,8)})();
 const V=()=>EMPREINTE;
@@ -38,7 +40,7 @@ export const tete=({titre,desc,url,css=[],image='/assets/partage.png',extra='',a
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/icone-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/icone-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="/assets/icone-1024.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Synthèses">
 <link rel="preload" href="/assets/polices/synthese-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=${V()}">${css.map(c=>`<link rel="stylesheet" href="${c}?v=${V()}">`).join('')}
-${theme}${extra}
+${theme}${reprise()}${extra}
 </head>`;
 export const SIGMA=`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h16v5.4h-2.5V5.6H8.6l6.3 6.4-6.3 6.4h8.9v-2.8H20V21H4v-1.9l7-7.1-7-7.1z"/></svg>`;
 // fonctions partagées par plusieurs synthèses, placées avant le contenu : il contient parfois des scripts qui s'en servent (anglais)
@@ -82,7 +84,7 @@ ${barre('cours',p.court)}
 ${r.avant||''}<div class="page">
 <aside class="rail" id="plan" aria-label="Chapitres"><div class="rail-in"><button class="rail-ferme" type="button" aria-label="Fermer"><i class="ic" style="--i:var(--ic-croix)"></i></button><p class="rail-titre"><a href="${p.debut||'#'}">${p.court}</a></p><div class="avance"><i></i></div><p class="avance-t" data-vide="${p.vide||''}"></p>${r.railTete||''}${pl}<div class="rail-pied">${(p.liens||[]).map(([u,i,t])=>`<a href="${u}"><i class="ic" style="--i:var(--ic-${i})"></i>${t}</a>`).join('')}<a href="/commentaires/?page=${slug}"><i class="ic" style="--i:var(--ic-signaler)"></i>Signaler une erreur</a></div>${r.rail||''}</div></aside>
 ${PARTAGE.map(([re,s])=>re.test(r.scripts)?s:'').join('')}${insecables(fleches(r.main))}
-<footer class="pied"><div class="col">${r.pied||''}<p>Projet imaginé et tenu à jour par <b>Erkan</b>.</p><nav aria-label="Pied de page"><a href="/">Toutes les synthèses</a><a href="/jeu/">Jeu</a><a href="/videos/">Vidéos</a><a href="/commentaires/?page=${slug}">Commentaires</a><button type="button" data-theme-bascule>Lecture de nuit</button></nav></div></footer>
+<footer class="pied"><div class="col">${r.pied||''}<p>Projet imaginé et tenu à jour par <b>Erkan</b>.</p><nav aria-label="Pied de page"><a href="/">Toutes les synthèses</a><a href="/jeu/">Jeu</a><a href="/videos/">Vidéos</a><a href="/commentaires/?page=${slug}">Commentaires</a><a href="/progression/">Ma progression</a><button type="button" data-theme-bascule>Lecture de nuit</button></nav></div></footer>
 </div>
 ${r.scripts}
 <script src="/assets/site.js?v=${V()}" defer></script>
@@ -104,12 +106,12 @@ ${p.sansAvert?'':avert(p.quoi)}
 ${barre(p.actif)}
 <div class="page page-l">
 ${main}
-<footer class="pied"><div class="col"><p>Projet imaginé et tenu à jour par <b>Erkan</b>.</p><nav aria-label="Pied de page"><a href="/">Synthèses</a><a href="/jeu/">Jeu</a><a href="/videos/">Vidéos</a><a href="/commentaires/">Commentaires</a><a href="https://www.instagram.com/krtl.erkan/" target="_blank" rel="noopener">Instagram</a><button type="button" data-theme-bascule>Lecture de nuit</button></nav></div></footer>
+<footer class="pied"><div class="col"><p>Projet imaginé et tenu à jour par <b>Erkan</b>.</p><nav aria-label="Pied de page"><a href="/">Synthèses</a><a href="/jeu/">Jeu</a><a href="/videos/">Vidéos</a><a href="/commentaires/">Commentaires</a><a href="/progression/">Ma progression</a><a href="https://www.instagram.com/krtl.erkan/" target="_blank" rel="noopener">Instagram</a><button type="button" data-theme-bascule>Lecture de nuit</button></nav></div></footer>
 </div>
-<script src="/assets/site.js${v}" defer></script>${p.js?`<script src="/assets/${p.fichier}.js${v}" defer></script>`:''}
+<script src="/assets/site.js${v}" defer></script>${p.fichier==='progression'?`<script src="/assets/synchro.js${v}" defer></script>`:''}${p.js?`<script src="/assets/${p.fichier}.js${v}" defer></script>`:''}
 </body>
 </html>
 `;ecrire(OUT+(p.sortie||p.url.slice(1)+'index.html'),doc);ecrire(OUT+`assets/${p.fichier}.css`,comp(p.css||''));if(p.js)ecrire(OUT+`assets/${p.fichier}.js`,p.js);return p}
-export const SITE=['accueil','jeu','videos','commentaires','introuvable'];
-export function commun(){feuilleCommune();ecrire(OUT+'assets/site.js',remplacer(lire(ICI+'script/site.js'),"/assets/objets.js'",`/assets/objets.js?v=${V()}'`))}
+export const SITE=['accueil','jeu','videos','commentaires','progression','introuvable'];
+export function commun(){feuilleCommune();ecrire(OUT+'assets/site.js',remplacer(lire(ICI+'script/site.js'),"/assets/objets.js'",`/assets/objets.js?v=${V()}'`).replace("/assets/synchro.js'",`/assets/synchro.js?v=${V()}'`));ecrire(OUT+'assets/synchro.js',lire(ICI+'script/synchro.js'))}
 if(process.argv[1]&&process.argv[1].endsWith('build.mjs')){commun();const D=(PRIVE||ICI)+'pages';const L=[...(PRIVE?[]:SITE.filter(s=>fs.existsSync(ICI+`site/${s}.mjs`))),...fs.readdirSync(D).filter(f=>f.endsWith('.mjs')).map(f=>f.slice(0,-4))];for(const s of L){if(SITE.includes(s)){await pageSite(s);console.log('✓',s);continue}await synthese(s);console.log('✓',s,(fs.statSync(OUT+`cours/${s}/index.html`).size/1024|0)+' Ko, css',(fs.statSync(OUT+`cours/${s}/page.css`).size/1024).toFixed(1)+' Ko')}}

@@ -17,6 +17,9 @@ $('.evite')?.addEventListener('click', e => { e.preventDefault(); const m = $('m
 /* ---------- Application installée (Dock du Mac, écran d'accueil) : les cours se lisent aussi sans connexion ---------- */
 if (navigator.standalone || matchMedia('(display-mode:standalone)').matches) { navigator.serviceWorker?.register('/sw.js').catch(() => {}); navigator.storage?.persist?.().catch(() => {}); }
 
+/* ---------- Progression commune à plusieurs appareils : seulement sur un appareil relié ---------- */
+if (!window.SYNCHRO && lire('s-sync')?.code) { const s = document.createElement('script'); s.src = '/assets/synchro.js'; document.head.append(s); }
+
 /* ---------- Thème ---------- */
 const bt = $('.barre-theme'), bts = $$('.barre-theme,[data-theme-bascule]');
 const majTheme = () => { const n = H.dataset.theme === 'nuit'; bt?.setAttribute('aria-pressed', n); bt?.setAttribute('aria-label', n ? 'Revenir à la lecture de jour' : 'Passer en lecture de nuit'); $$('[data-theme-bascule]').forEach(b => { b.textContent = n ? 'Lecture de jour' : 'Lecture de nuit'; }); };

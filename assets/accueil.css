@@ -1,3 +1,4 @@
+.appareils{margin:3.5rem var(--bord) 0;padding-top:1.35rem;border-top:1px solid var(--encre);font-size:1.1875rem}
 .accueil-site{--k:19.5}
 .accueil-site .scene{position:relative;right:auto;bottom:auto;display:block;width:100%}
 .une{position:relative;overflow:clip;color:var(--sur-laque);background:linear-gradient(to bottom,var(--laque) 0,var(--laque) calc(100% - 9rem),color-mix(in oklab,var(--laque) 84%,var(--papier)) calc(100% - 6.7rem),color-mix(in oklab,var(--laque) 52%,var(--papier)) calc(100% - 4.2rem),color-mix(in oklab,var(--laque) 16%,var(--papier)) calc(100% - 1.6rem),var(--papier) 100%)}

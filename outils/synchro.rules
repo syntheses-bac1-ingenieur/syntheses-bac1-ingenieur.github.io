@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /progression/{id} {
+      // l'identifiant est une empreinte de 256 bits : le connaître, c'est avoir le code. Aucune liste possible.
+      allow get, delete: if true;
+      allow create, update: if id.matches('^[0-9a-f]{64}$')
+        && request.resource.data.keys().hasOnly(['d'])
+        && request.resource.data.d is bytes
+        && request.resource.data.d.size() <= 900000;
+    }
+  }
+}
