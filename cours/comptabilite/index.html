@@ -11,7 +11,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/icone-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/icone-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="/assets/icone-1024.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Synthèses">
 <link rel="preload" href="/assets/polices/synthese-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=7f34c61f"><link rel="stylesheet" href="/cours/comptabilite/page.css?v=7f34c61f">
+<link rel="stylesheet" href="/assets/site.css?v=8d333b35"><link rel="stylesheet" href="/cours/comptabilite/page.css?v=8d333b35">
 <script>try{localStorage.getItem('s-theme')==='nuit'&&(document.documentElement.dataset.theme='nuit')}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Synthèses","item":"https://syntheses-bac1-ingenieur.github.io/"},{"@type":"ListItem","position":2,"name":"Comptabilité générale 1","item":"https://syntheses-bac1-ingenieur.github.io/cours/comptabilite/"}]}</script>
 </head>
@@ -80,7 +80,7 @@ const garder = (calcul, sortie) => () => { try { calcul(); } catch (e) { if (!e.
 <li><span>Résultat à affecter = résultat de l'exercice + report de l'exercice précédent.</span></li>
 </ol>
 <div class="dates">
-<div class="box"><b>Interro facultative : samedi 28 novembre</b><br/><span class="small mute">Dispensatoire : une note ≥ 14/20 vous dispense de l'examen de janvier. En dessous, la note est effacée et l'examen devient obligatoire.</span></div>
+<div class="box"><b>Interro facultative du 28 novembre (passée)</b><br/><span class="small mute">Dispensatoire : une note ≥ 14/20 vous dispense de l'examen de janvier. En dessous, la note est effacée et l'examen devient obligatoire.</span></div>
 <div class="box"><b>Méthode conseillée</b><br/><span class="small mute">Lire l'essentiel, refaire les exercices sans ouvrir la solution, faire le quiz, puis les cartes d'écritures jusqu'à ne plus en rater.</span></div>
 </div>
 </div>
@@ -846,7 +846,7 @@ const garder = (calcul, sortie) => () => { try { calcul(); } catch (e) { if (!e.
 <h4 aria-level="3">5.1 · Dudelange <span class="lvl">TP ex. 21 · intermédiaire</span></h4>
 <p>SI 1.000 u à 57 ; 5/3 achat 400 à 59 ; 10/4 vente 300 à 64 ; 15/5 vente 600 à 67 ; 17/7 achat 700 à 60 ; 25/9 vente 500 à 59. Fiches, variation, résultat d'exploitation selon les trois méthodes.</p>
 <details><summary>Voir la solution</summary><div>
-<p>Achats 65.600 ; chiffre d'affaires 88.900 ; SI 57.000 ; 700 unités en stock final.</p>
+<p>Achats : 400 × 59 + 700 × 60 = 23.600 + 42.000 = 65.600. Chiffre d'affaires : 300 × 64 + 600 × 67 + 500 × 59 = 19.200 + 40.200 + 29.500 = 88.900. SI : 1.000 × 57 = 57.000. Stock final : 1.000 + 400 + 700 − 300 − 600 − 500 = 700 unités.</p><p>Variation = SI − SF. Résultat = chiffre d'affaires − achats − variation. Exemple LIFO : SF = 500 × 57 + 200 × 60 = 28.500 + 12.000 = 40.500 ; variation = 57.000 − 40.500 = 16.500 ; résultat = 88.900 − 65.600 − 16.500 = 6.800.</p>
 <div class="tw"><table>
 <thead><tr><th>Méthode</th><th class="n">SF</th><th class="n">Variation (6094 à 34)</th><th class="n">Résultat</th></tr></thead>
 <tbody>
@@ -860,7 +860,7 @@ const garder = (calcul, sortie) => () => { try { calcul(); } catch (e) { if (!e.
 <h4 aria-level="3">5.2 · Lalousen, stock en hausse <span class="lvl">TP ex. 22 · intermédiaire</span></h4>
 <p>SI 1.500 u à 47 ; achat 4.000 à 51 ; vente 2.000 à 120 ; vente 1.000 à 120 ; achat 3.000 à 49 ; vente 2.500 à 120 ; achat 3.500 à 55 ; vente 3.000 à 124.</p>
 <details><summary>Voir la solution</summary><div>
-<p>Achats 543.500 ; chiffre d'affaires 1.032.000 ; SI 70.500 ; 3.500 unités en stock final. Le stock augmente : l'écriture est <b>34 à 6094</b>.</p>
+<p>Achats : 4.000 × 51 + 3.000 × 49 + 3.500 × 55 = 204.000 + 147.000 + 192.500 = 543.500. Chiffre d'affaires : (2.000 + 1.000 + 2.500) × 120 + 3.000 × 124 = 660.000 + 372.000 = 1.032.000. SI : 1.500 × 47 = 70.500. Stock final : 1.500 + 10.500 achetées − 8.500 vendues = 3.500 unités.</p><p>SF en FIFO : les 3.500 dernières achetées, 3.500 × 55 = 192.500. SF en LIFO : 1.500 × 47 + 1.000 × 51 + 500 × 49 + 500 × 55 = 70.500 + 51.000 + 24.500 + 27.500 = 173.500. Le stock augmente : l'écriture est <b>34 à 6094</b>.</p>
 <div class="tw"><table>
 <thead><tr><th>Méthode</th><th class="n">SF</th><th class="n">Variation (34 à 6094)</th><th class="n">Résultat</th></tr></thead>
 <tbody>
@@ -874,7 +874,7 @@ const garder = (calcul, sortie) => () => { try { calcul(); } catch (e) { if (!e.
 <h4 aria-level="3">5.3 · Pharma Nord <span class="lvl">nouvel exercice · intermédiaire</span></h4>
 <p>SI 500 u à 20 ; achat 300 u à 22 ; vente 600 u à 35 ; achat 400 u à 25 ; vente 350 u à 36. Stock final, écriture de variation et résultat brut (chiffre d'affaires − achats − variation) selon les trois méthodes.</p>
 <details><summary>Voir la solution</summary><div>
-<p>Achats 6.600 + 10.000 = 16.600 ; chiffre d'affaires 21.000 + 12.600 = 33.600 ; SI 10.000 ; SF 250 unités.</p>
+<p>Achats : 300 × 22 + 400 × 25 = 6.600 + 10.000 = 16.600. Chiffre d'affaires : 600 × 35 + 350 × 36 = 21.000 + 12.600 = 33.600. SI : 500 × 20 = 10.000. Stock final : 500 + 300 + 400 − 600 − 350 = 250 unités.</p>
 <div class="tw"><table>
 <thead><tr><th>Méthode</th><th class="n">SF</th><th class="n">Variation (6094 à 34)</th><th class="n">Résultat brut</th></tr></thead>
 <tbody>
@@ -888,7 +888,7 @@ const garder = (calcul, sortie) => () => { try { calcul(); } catch (e) { if (!e.
 <h4 aria-level="3">5.4 · MEI SPRL <span class="lvl">TP ex. 23 · facile</span></h4>
 <p>Trois ouvriers à 2.000 brut chacun et un gérant employé à 3.000 ; entreprise de moins de 10 travailleurs ; précompte 35 % ; assurance 25 € par personne et par mois. Écriture mensuelle.</p>
 <details><summary>Voir la solution</summary><div>
-<p>Ouvriers : patronal 6.000 × 1,08 × 30,96 % = 2.006,21 ; personnel 6.000 × 1,08 × 13,07 % = 846,94. Employé : patronal 761,70 ; personnel 392,10. Coût employeur total <b>11.867,91</b>.</p>
+<p>Ouvriers : patronal 6.000 × 1,08 × 30,96 % = 2.006,21 ; personnel 6.000 × 1,08 × 13,07 % = 846,94. Employé : patronal 3.000 × 25,39 % = 761,70 ; personnel 3.000 × 13,07 % = 392,10. Assurance : 4 personnes × 25 = 100. Coût employeur total : 9.000 + 2.006,21 + 761,70 + 100 = <b>11.867,91</b>. Précompte : 35 % × (9.000 − 846,94 − 392,10) = 35 % × 7.760,96 = 2.716,34. Net : 7.760,96 − 2.716,34 = 5.044,62 (5.044,63 dans l'écriture, à un centime d'arrondi près).</p>
 <pre class="je">620 | Rémunérations et avantages sociaux | 9.000 |
 621 | Cotisations patronales | 2.767,91 |
 623 | Autres frais de personnel | 100 |
@@ -1309,8 +1309,8 @@ const garder = (calcul, sortie) => () => { try { calcul(); } catch (e) { if (!e.
 <h4 aria-level="3">7.3 · Saintenoy et Cie, provision avec évolution des prix <span class="lvl">TP ex. 35 et 35bis · intermédiaire</span></h4>
 <p>Entretien tous les 3 ans ; dernière facture (2/2/27) : pièces 1.200, main-d'œuvre 1.500. Prochaine intervention en février 30 ; les pièces baisseront de 5 %, la main-d'œuvre augmente de 1 % par an. Facture de mars 2030 : (hyp. 1) pièces 1.180 et main-d'œuvre 1.650 ; (hyp. 2) pièces 1.130 et main-d'œuvre 1.500.</p>
 <details><summary>Voir la solution</summary><div>
-<p>Provision : 1.200 × 0,95 = 1.140 ; 1.500 × 1,01³ = 1.545 ; total 2.685, soit <b>895 par an</b> fin 2027, 2028 et 2029 (6360 à 162).</p>
-<p>Hyp. 1 : facture 2.830 HTVA (611) ; utilisation 2.685 (162 à 6361). Impact 2030 : <b>charge de 145</b>.<br/>Hyp. 2 : facture 2.630 HTVA ; 162 2.685 à 6361 2.630 et reprise 55. Impact 2030 : <b>produit net de 55</b>.</p>
+<p>Provision : 1.200 × 0,95 = 1.140 ; 1.500 × 1,01³ = 1.545 (3 années de hausse, arrondi) ; total 1.140 + 1.545 = 2.685, réparti sur 3 ans : 2.685/3 = <b>895 par an</b> fin 2027, 2028 et 2029 (6360 à 162).</p>
+<p>Hyp. 1 : facture 1.180 + 1.650 = 2.830 HTVA (611) ; utilisation 2.685 (162 à 6361). Impact 2030 : 2.830 − 2.685 = <b>charge de 145</b>.<br/>Hyp. 2 : facture 1.130 + 1.500 = 2.630 HTVA ; 162 2.685 à 6361 2.630 et reprise 2.685 − 2.630 = 55. Impact 2030 : <b>produit net de 55</b>.</p>
 </div></details>
 </article><article class="ex">
 <h4 aria-level="3">7.4 · Quatre régularisations <span class="lvl">TP ex. 37 · intermédiaire</span></h4>
@@ -2044,6 +2044,6 @@ route();
 }
 </script>
 
-<script src="/assets/site.js?v=7f34c61f" defer></script>
+<script src="/assets/site.js?v=8d333b35" defer></script>
 </body>
 </html>
