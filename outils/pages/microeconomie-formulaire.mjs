@@ -38,6 +38,8 @@ label.done{display:flex;align-items:center;gap:.7rem;width:fit-content;min-heigh
     let fiches=sec('calculs'),n=0;
     fiches=fiches.slice(0,element(fiches,/<div class="nav scroll"/).debut)+fiches.slice(element(fiches,/<div class="nav scroll"/).fin);
     fiches=remplacer(fiches,/<article id="([\w-]+)">([\s\S]*?)<details>(<summary>[\s\S]*?<\/summary>)([\s\S]*?)<\/details><\/article>/g,(m,id,a,s,c)=>(n++,`<article id="${id}">${a}<details class="fiche">${s}<div>${c}</div></details><label class="done"><input type="checkbox" class="ok" data-fiche="${id}">Je connais cette fiche</label></article>`));
+    // les formules restent en lettres : les chiffres vont dans le bloc « Exemple »
+    for(const f of h.match(/<ul class="f">.*?<\/ul>/g))if(/\d/.test(f.replace(/\b(0,5|0|1|100|[QP][123])\b/g,'')))throw new Error('donnée d’exemple dans une formule : '+f);
     if(n!==32)throw new Error('fiches : '+n);
     fiches=remplacer(fiches,'<div class="bar">','<div class="cherche">');fiches=remplacer(fiches,'<button id="all"','<button class="btn ghost" id="all"');
     CH.forEach((t,i)=>{fiches=remplacer(fiches,new RegExp(`(<h2><span>${i+1}</span>)[^<]*`),(m,a)=>a+t)});
