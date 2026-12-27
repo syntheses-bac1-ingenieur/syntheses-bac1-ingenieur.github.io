@@ -110,9 +110,9 @@ table.t{width:auto;min-width:min(100%,18rem)}.t :is(th,td){padding-inline:.85rem
     const tot=S.join(''),G=gammes(tot),X=complets(tot),Q=n(tot,/<div class="q"/g),[corps2,A]=reperes(tot);
     if(G+X!==101||Q!==350||A!==98)throw new Error(`comptes : ${G} gammes, ${X} exercices, ${Q} questions, ${A} repères`);
     // mode d'emploi : un encadré par consigne, libellé dans la marge
-    const P=[...how.dedans.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)].map(m=>m[1]);if(P.length!==3)throw new Error('mode d’emploi');
+    const P=[...how.dedans.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)].map(m=>m[1]);if(P.length!==4)throw new Error('mode d’emploi');
     const maj=x=>x.trim().replace(/^./,c=>c.toUpperCase()),sans=x=>{const m=/^<b>([^<]*?)\s*:<\/b>([\s\S]*)$/.exec(x);return[m[1],maj(m[2])]};
-    const [l1,x1]=sans(P[0]),[l3,x3]=sans(P[2]),emploi=`<div class="how"><b>${l1}</b><p>${x1}</p><p>${P[1]}</p></div><div class="how"><b>${l3}</b><p>${x3}</p></div>`;
+    const [l1,x1]=sans(P[0]),[l3,x3]=sans(P[2]),[l4,x4]=sans(P[3]),emploi=`<div class="how"><b>${l1}</b><p>${x1}</p><p>${P[1]}</p></div><div class="how" id="notations"><b>${l4}</b><p>${x4}</p></div><div class="how"><b>${l3}</b><p>${x3}</p></div>`;
     const lignes=S.map((t,k)=>`<li><a href="#ch${k+1}"><span class="n">${k+1}</span><b>${/<h2><span>[^<]*<\/span>\s*([^<]*)<\/h2>/.exec(t)[1]}</b><small>${gammes(t)} gammes, ${complets(t)} exercices complets · <span class="sc" data-ch="${k+1}">0 / ${gammes(t)+complets(t)} exercices réussis</span></small></a></li>`).join('');
     const net=x=>x.replace(/[⚠ℹ]\uFE0F?\s*/g,'').replaceAll('x="6" y="18" class="axl"','x="6" y="-4" class="axl"').replaceAll('viewBox="0 0 380 280"','viewBox="0 -4 380 284"').replaceAll('x="200.8" y="225.0" class="lb"','x="146" y="205" class="lb"');
     ch=net(corps2).replace(/<h3>\d\. /g,'<h3>').replace(/ aria-label=""/g,' aria-label="Graphique de la solution"');
