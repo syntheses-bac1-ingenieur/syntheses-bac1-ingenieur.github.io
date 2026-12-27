@@ -1,0 +1,358 @@
+# Trois mini-exercices par formule, dans l'ordre des formules de chaque fiche (index.html).
+# Calcul : question => calcul | unité | remarque. La réponse est le résultat du calcul.
+# Choix : question :: bonne réponse / mauvaise / mauvaise | explication
+
+@opportunite
+Un atelier fait 60 tables ou 20 armoires. Que coûte 1 armoire ? => 60 ÷ 20 | tables
+Un champ donne 80 t de blé ou 100 t de maïs. Que coûte 1 t de maïs ? => 80 ÷ 100 | t de blé
+Tu passes de 10 à 14 pulls, et de 30 à 18 écharpes. Que coûte 1 pull de plus ? => (30 − 18) ÷ (14 − 10) | écharpes
+
+@marge
+La 5e heure rapporte 9 € et coûte 6 €. Que fais-tu ? :: Je la fais / Je m’arrête avant | 9 > 6 : elle ajoute 3 € au gain.
+Bm des unités 1 à 4 : 12, 9, 7, 3. Cm toujours égal à 5. Combien d’unités ? => 3 | unités | 3e : 7 > 5, on garde. 4e : 3 < 5, on refuse.
+Bénéfice total 40 €, coût total 25 €. L’unité suivante rapporte 8 € et coûte 5 €. Que compares-tu ? :: 8 et 5 / 40 et 25 / 48 et 25 | Seule l’unité de plus compte, pas les totaux.
+La 4e unité rapporte 6 € et coûte 8 €. De combien baisse ton gain si tu la fais ? => 8 − 6 | €
+Bm : 20, 15, 10, 5. Cm : 4, 8, 12, 16. Combien d’unités ? => 2 | unités | 2e : 15 > 8, on garde. 3e : 10 < 12, on refuse.
+Ton gain total est positif, mais Bm < Cm pour l’unité suivante. Tu continues ? :: Non / Oui | L’unité de plus fait baisser le gain, même s’il reste positif.
+
+@fonction
+a = 200, b = −8, P = 10. Que vaut Qd ? => 200 − 8 × 10 | unités
+Qd = 150 quand P = 10, et b = −5. Que vaut a ? => 150 − (−5) × 10
+Dans Qd = 90 − 3P, que vaut b ? :: −3 / 3 / 90 | b est le nombre devant P, avec son signe.
+c = −40, d = 12, P = 5. Que vaut Qo ? => −40 + 12 × 5 | unités
+Qo = 100 quand P = 8, et d = 15. Que vaut c ? => 100 − 15 × 8 | | Un c négatif est normal : l’offre démarre à un prix minimum.
+Qo = −60 + 20P. À partir de quel prix l’offre démarre-t-elle ? => 60 ÷ 20 | € | On pose Qo = 0.
+P passe de 4 à 6 €, Qd de 90 à 70. Pente ? => (70 − 90) ÷ (6 − 4)
+P passe de 5 à 9 €, Qo de 20 à 60. Pente ? => (60 − 20) ÷ (9 − 5)
+La pente vaut −6 et le prix monte de 3 €. Que vaut ΔQ ? => −6 × 3 | unités
+Qd = 100 − 4P. À quel prix vend-on 60 unités ? => (60 − 100) ÷ (−4) | €
+Qo = −30 + 10P. À quel prix offre-t-on 50 unités ? => (50 − (−30)) ÷ 10 | €
+Qd = 240 − 12P. À quel prix la demande est-elle nulle ? => (0 − 240) ÷ (−12) | €
+
+@equilibre
+Qd = 90 − 5P et Qo = 10P. Prix d’équilibre ? => 90 ÷ (10 + 5) | €
+Qd = 140 − 6P et Qo = −20 + 10P. Prix d’équilibre ? => (140 + 20) ÷ (10 + 6) | €
+Qd = 80 − 3P et l’équilibre est à 10 €. Quantité d’équilibre ? => 80 − 3 × 10 | unités
+À 5 €, Qd = 120 et Qo = 75. Pénurie ? => 120 − 75 | unités
+Qd = 100 − 5P et Qo = 10P. Le prix est bloqué à 4 €. Pénurie ? => (100 − 5 × 4) − 10 × 4 | unités
+Le prix est sous l’équilibre. Que se passe-t-il ? :: Une pénurie / Un excédent / Rien | Prix trop bas : on demande plus qu’on n’offre.
+À 12 €, Qd = 60 et Qo = 95. Excédent ? => 95 − 60 | unités
+Qd = 100 − 5P et Qo = 10P. Le prix est bloqué à 8 €. Excédent ? => 10 × 8 − (100 − 5 × 8) | unités
+Il reste des invendus. Où est le prix ? :: Au-dessus de l’équilibre / Sous l’équilibre / À l’équilibre | Prix trop haut : on offre plus qu’on ne demande.
+Qd = 120 et Qo = 75. Quantité échangée ? => 75 | unités | En pénurie, les vendeurs limitent l’échange.
+Qd = 60 et Qo = 95. Quantité échangée ? => 60 | unités | En excédent, les acheteurs limitent l’échange.
+En excédent, quel est le côté court ? :: Les acheteurs / Les vendeurs | Qd est la plus petite des deux quantités.
+
+@choc
+Qd = 200 − 10P. La demande monte de 30 à chaque prix. Nouvel intercept ? => 200 + 30
+Qo = −50 + 20P. L’offre baisse de 15 à chaque prix. Nouvel intercept ? => −50 − 15
+Qd = 200 − 10P. La demande monte de 30 à chaque prix. Nouvelle pente ? :: −10 / 20 / −7 | Le choc déplace la droite, il ne l’incline pas.
+L’élasticité-revenu vaut 1,5 et le revenu augmente de 20 %. ΔQ% ? => 1,5 × 20 | %
+L’élasticité croisée vaut −0,5 et le prix de l’autre bien augmente de 10 %. ΔQ% ? => −0,5 × 10 | %
+La quantité de départ est 80 et ΔQ% = +30 %. ΔQ en unités ? => 30 ÷ 100 × 80 | unités
+
+@elasticite
+Le prix monte de 10 %, Qd baisse de 25 %. Que vaut ε ? => −25 ÷ 10
+Le prix baisse de 20 %, Qd monte de 10 %. Que vaut ε ? => 10 ÷ (−20)
+Le prix passe de 20 à 25 €, Qd de 100 à 75. Que vaut ε, avec le point de départ ? => ((75 − 100) ÷ 100) ÷ ((25 − 20) ÷ 20) | | −25 % divisé par +25 %.
+La pente vaut −10, P = 12 et Q = 60. Que vaut ε ? => −10 × 12 ÷ 60
+Qd = 100 − 4P. Que vaut ε à P = 5 ? => −4 × 5 ÷ (100 − 4 × 5)
+Qd = 80 − 2P. Que vaut ε à P = 20 ? => −2 × 20 ÷ (80 − 2 × 20)
+ε = −0,4. La demande est : :: Inélastique / Élastique / Unitaire | 0,4 < 1.
+ε = −2,3. La demande est : :: Élastique / Inélastique / Unitaire | 2,3 > 1. On compare sans le signe.
+Le prix monte de 10 % et la quantité baisse de 10 %. La demande est : :: Unitaire / Élastique / Inélastique | |−10 ÷ 10| = 1.
+
+@utiliser
+ε = −2 et le prix monte de 5 %. ΔQ% ? => −2 × 5 | %
+ε = −0,6 et le prix baisse de 10 %. ΔQ% ? => −0,6 × (−10) | %
+ε = −1,5, le prix monte de 20 %, Q de départ = 200. ΔQ en unités ? => −1,5 × 20 ÷ 100 × 200 | unités
+ε = −2 et tu veux vendre 30 % de plus. ΔP% ? => 30 ÷ (−2) | %
+ε = −0,5 et la quantité doit baisser de 10 %. ΔP% ? => −10 ÷ (−0,5) | %
+Le prix est de 40 €, ε = −2 et tu veux vendre 30 % de plus. Nouveau prix ? => 40 × (1 + 30 ÷ (−2) ÷ 100) | € | ΔP% = −15 %.
+Le revenu fait monter Q de 12 %, le prix la fait baisser de 5 %. ΔQ% total ? => 12 − 5 | %
+ε prix = −1 et prix +10 %. ε revenu = 2 et revenu +8 %. ΔQ% total ? => −1 × 10 + 2 × 8 | %
+ε prix = −0,8 et prix +10 %. ε revenu = 1,6. Quelle hausse du revenu laisse Q inchangée ? => 0,8 × 10 ÷ 1,6 | % | Les deux effets doivent s’annuler : −8 % et +8 %.
+
+@autres-elasticites
+Le revenu monte de 10 %, les achats de 25 %. Élasticité-revenu ? => 25 ÷ 10
+Le revenu monte de 20 %, les achats baissent de 8 %. Élasticité-revenu ? => −8 ÷ 20
+L’élasticité-revenu vaut −0,4. Le bien est : :: Inférieur / Normal / Complémentaire | Négative : on en achète moins quand le revenu monte.
+Le prix de B monte de 10 %, Qd de A monte de 6 %. Élasticité croisée ? => 6 ÷ 10
+L’élasticité croisée vaut −0,7. Les deux biens sont : :: Complémentaires / Substituts / Sans lien | Négative : si l’un devient plus cher, on achète moins de l’autre.
+Le prix du train monte de 20 %. L’élasticité croisée du bus vaut 0,5. ΔQd% du bus ? => 0,5 × 20 | %
+Le prix monte de 20 %, Qo monte de 30 %. Élasticité de l’offre ? => 30 ÷ 20
+Le prix baisse de 10 %, Qo baisse de 4 %. Élasticité de l’offre ? => −4 ÷ (−10)
+L’élasticité de l’offre vaut 0,4. L’offre est : :: Inélastique / Élastique / Impossible à classer | 0,4 < 1 : l’offre réagit peu au prix.
+
+@depense
+P = 7 € et Q = 120. Recette totale ? => 7 × 120 | €
+RT = 900 € et Q = 60. Prix ? => 900 ÷ 60 | €
+Le prix passe de 10 à 12 €, Q de 100 à 90. Variation de RT ? => 12 × 90 − 10 × 100 | €
+Qd = 200 − 10P. Quel prix donne la plus grande recette ? => 200 ÷ (10 + 10) | € | ε = −1 quand 10P = 200 − 10P.
+|ε| = 0,6. Comment augmenter la recette ? :: Augmenter le prix / Baisser le prix / Ne rien changer | Demande inélastique : Q baisse moins vite que P ne monte.
+La recette totale est à son maximum. Que vaut Rm ? => 0 | € | Une unité de plus n’ajoute plus rien.
+
+@surplus
+Tu acceptes de payer 12 € et le prix est de 8 €. Ton surplus ? => 12 − 8 | €
+Trois acheteurs acceptent 10, 7 et 5 €. Le prix est de 6 €. Surplus total ? => (10 − 6) + (7 − 6) | € | Le troisième n’achète pas.
+Tu paies 9 € et ton surplus est de 3 €. Quel prix maximal acceptais-tu ? => 9 + 3 | €
+Une unité coûte 5 € à produire et se vend 8 €. Surplus du producteur ? => 8 − 5 | €
+Trois unités ont un Cm de 2, 4 et 7 €. Le prix est de 6 €. Surplus total du producteur ? => (6 − 2) + (6 − 4) | € | La troisième n’est pas produite.
+Le prix est de 10 € et le surplus de l’unité est de 4 €. Son Cm ? => 10 − 4 | €
+Un triangle de perte sèche a une base de 20 et une hauteur de 8. Perte sèche ? => 0,5 × 20 × 8 | €
+Q tombe de 100 à 80. À 80, l’écart entre la demande et le Cm est de 5 €. Perte sèche ? => 0,5 × (100 − 80) × 5 | €
+Monopole : Q = 30, P = 50, Cm = 20. Concurrence parfaite : Q = 60. Perte sèche ? => 0,5 × (60 − 30) × (50 − 20) | €
+
+@controle
+L’équilibre est à 10 €, le plafond à 7 €. Effet ? :: Une pénurie / Un excédent / Aucun | 7 < 10 : le plafond est actif.
+L’équilibre est à 10 €, le plafond à 12 €. Effet ? :: Aucun / Une pénurie / Un excédent | 12 > 10 : le marché reste à 10 €.
+Un plafond actif donne Qd = 90 et Qo = 50. Quantité échangée ? => 50 | unités | En pénurie, on échange Qo.
+L’équilibre est à 10 €, le plancher à 13 €. Effet ? :: Un excédent / Une pénurie / Aucun | 13 > 10 : le plancher est actif.
+L’équilibre est à 10 €, le plancher à 8 €. Effet ? :: Aucun / Un excédent / Une pénurie | 8 < 10 : le marché reste à 10 €.
+Un plancher actif donne Qd = 70 et Qo = 110. Quantité échangée ? => 70 | unités | En excédent, on échange Qd.
+L’excédent est de 40 unités, le plancher de 15 €. Coût du rachat ? => 40 × 15 | €
+Au plancher de 12 €, Qd = 70 et Qo = 110. Coût du rachat ? => (110 − 70) × 12 | €
+L’État dépense 900 € pour racheter l’excédent au plancher de 18 €. Excédent ? => 900 ÷ 18 | unités
+
+@taxe
+Qo = 20P et la taxe est de 3 €. Nouvelle offre ? :: Qo = −60 + 20P / Qo = 60 + 20P / Qo = 17P | 20 × (P − 3) = 20P − 60.
+Qo = −10 + 5P et la taxe est de 2 €. Nouvel intercept ? => −10 − 5 × 2
+Qo = 10P et la taxe est de 2 €. L’acheteur paie 9 €. Que vaut Qo ? => 10 × (9 − 2) | unités
+La taxe est de 4 € et Q₂ = 150. Recette de l’État ? => 4 × 150 | €
+On échange 200 unités sans taxe, 160 avec une taxe de 5 €. Recette de l’État ? => 5 × 160 | € | On prend la quantité avec la taxe.
+La recette est de 450 € et Q₂ = 90. Taxe par unité ? => 450 ÷ 90 | €
+P₁ = 8 €, P₂ = 10 € et Q₂ = 100. Part des consommateurs ? => (10 − 8) × 100 | €
+P₁ = 12 €, P₂ = 13,50 € et Q₂ = 40. Part des consommateurs ? => (13,5 − 12) × 40 | €
+P₁ = 7 €, Q₂ = 60 et les consommateurs supportent 180 €. Que vaut P₂ ? => 7 + 180 ÷ 60 | €
+P₁ = 8 €, P₂ = 10 €, t = 5 € et Q₂ = 100. Part des producteurs ? => (8 − (10 − 5)) × 100 | €
+P₁ = 12 €, P₂ = 13,50 €, t = 2 € et Q₂ = 40. Part des producteurs ? => (12 − (13,5 − 2)) × 40 | €
+La recette est de 500 €, dont 200 € supportés par les consommateurs. Part des producteurs ? => 500 − 200 | € | Les deux parts forment la recette.
+
+@subvention
+Qo = 10P et la subvention est de 3 €. Nouvelle offre ? :: Qo = 30 + 10P / Qo = −30 + 10P / Qo = 13P | 10 × (P + 3) = 10P + 30.
+Qo = −40 + 8P et la subvention est de 2 €. Nouvel intercept ? => −40 + 8 × 2
+Qo = 10P et la subvention est de 3 €. L’acheteur paie 5 €. Que vaut Qo ? => 10 × (5 + 3) | unités
+L’acheteur paie 7 € et la subvention est de 2 €. Prix reçu par le producteur ? => 7 + 2 | €
+Le producteur reçoit 15 € et la subvention est de 4 €. Prix payé ? => 15 − 4 | €
+L’acheteur paie 6 €, le producteur reçoit 8,50 €. Subvention ? => 8,5 − 6 | €
+La subvention est de 2 € et Q₂ = 300. Coût pour l’État ? => 2 × 300 | €
+Q passe de 100 à 130 grâce à une subvention de 3 €. Coût pour l’État ? => 3 × 130 | € | Toutes les unités sont subventionnées, pas seulement les 30 nouvelles.
+Le coût est de 800 € et Q₂ = 200. Subvention par unité ? => 800 ÷ 200 | €
+
+@tva
+Qo = 24P et la taxe est de 20 %. Nouvelle pente de l’offre ? => 24 ÷ (1 + 0,2)
+Qo = −30 + 25P et la taxe est de 25 %. Nouvelle pente de l’offre ? => 25 ÷ (1 + 0,25) | | L’intercept reste −30.
+La taxe est de 21 %. Par quoi remplaces-tu P dans l’offre ? :: P ÷ 1,21 / P × 1,21 / P − 0,21 | 1 + 0,21 = 1,21 et on divise.
+L’acheteur paie 12 €, taxe de 20 % comprise. Prix gardé ? => 12 ÷ (1 + 0,2) | €
+L’acheteur paie 50 €, taxe de 25 % comprise. Prix gardé ? => 50 ÷ (1 + 0,25) | € | Retirer 25 % donnerait 37,50 € : c’est faux.
+Le vendeur garde 30 € et la taxe est de 10 %. Prix payé ? => 30 × (1 + 0,1) | €
+P payé = 12 €, prix gardé = 10 € et Q = 80. Recette de l’État ? => (12 − 10) × 80 | €
+P payé = 25 €, taxe de 25 % et Q = 40. Recette de l’État ? => (25 − 25 ÷ (1 + 0,25)) × 40 | €
+La recette est de 300 €, P payé = 18 €, prix gardé = 15 €. Que vaut Q ? => 300 ÷ (18 − 15) | unités
+
+@externalite
+Cm = 12 € et le dommage est de 3 € par unité. Coût marginal social ? => 12 + 3 | €
+Le coût marginal social est de 20 €, le Cm de 14 €. Dommage par unité ? => 20 − 14 | €
+Cm = 4 + 2Q et le dommage est de 3 € par unité. Coût marginal social à Q = 5 ? => 4 + 2 × 5 + 3 | €
+Chaque unité cause 2,50 € de dommage. Taxe pigouvienne ? => 2,5 | € par unité
+200 unités causent 600 € de dommage, autant chacune. Taxe pigouvienne ? => 600 ÷ 200 | € par unité
+Le dommage est de 3 € par unité, la taxe de 1 €. Le marché produit : :: Encore trop / Juste assez / Pas assez | La taxe ne couvre pas tout le dommage.
+
+@productivite
+5 travailleurs font 60 pièces. PM ? => 60 ÷ 5 | pièces
+PM = 8 avec 7 travailleurs. Que vaut Q ? => 8 × 7 | pièces
+Q = 90 et PM = 15. Combien de travailleurs ? => 90 ÷ 15 | travailleurs
+De 4 à 5 travailleurs, Q passe de 50 à 62. Pm du 5e ? => (62 − 50) ÷ (5 − 4) | pièces
+De 10 à 12 travailleurs, Q passe de 100 à 130. Pm ? => (130 − 100) ÷ (12 − 10) | pièces
+6 travailleurs font 80 pièces. Le 7e a une Pm de 9. Que vaut Q avec 7 ? => 80 + 9 | pièces
+PM = 11 et le travailleur suivant a une Pm de 14. La PM : :: Monte / Baisse / Ne change pas | 14 > 11 : il tire la moyenne vers le haut.
+PM = 9 et le travailleur suivant a une Pm de 6. La PM : :: Baisse / Monte / Ne change pas | 6 < 9 : il tire la moyenne vers le bas.
+La PM est à son maximum et vaut 12. Que vaut Pm ? => 12 | pièces | La courbe Pm coupe la courbe PM à son maximum.
+Pm = 0. Qu’est-ce qui est à son maximum ? :: La production Q / La productivité moyenne / Le coût fixe | Le dernier travailleur n’ajoute plus rien.
+Pm des travailleurs 1 à 5 : 10, 7, 4, 1, −3. Avec combien de travailleurs Q est-elle maximale ? => 4 | travailleurs | Le 4e ajoute encore 1, le 5e enlève 3.
+Pm passe de 8 à 5. La production Q : :: Augmente encore / Diminue / Reste stable | Pm est toujours positive : Q monte, mais moins vite.
+
+@couts
+CF = 40 € et CV = 75 €. CT ? => 40 + 75 | €
+CT = 200 € et CF = 80 €. CV ? => 200 − 80 | €
+CT = 100 + 6Q. Que vaut CF ? => 100 + 6 × 0 | € | CF est le CT à Q = 0.
+CT passe de 150 à 168 €, Q de 10 à 12. Cm ? => (168 − 150) ÷ (12 − 10) | €
+CV passe de 60 à 72 € pour une unité de plus. Cm ? => (72 − 60) ÷ 1 | €
+Le coût fixe augmente de 50 €. Le Cm : :: Ne change pas / Augmente de 50 € / Augmente un peu | CF ne dépend pas de Q : il s’annule dans ΔCT.
+CT = 240 € et Q = 12. CM ? => 240 ÷ 12 | €
+CM = 15 € et Q = 8. CT ? => 15 × 8 | €
+CF = 30 €, CV = 90 € et Q = 10. CM ? => (30 + 90) ÷ 10 | €
+CV = 96 € et Q = 8. CVM ? => 96 ÷ 8 | €
+CT = 150 €, CF = 60 € et Q = 15. CVM ? => (150 − 60) ÷ 15 | €
+CVM = 7 € et Q = 20. CV ? => 7 × 20 | €
+CF = 200 € et Q = 50. CFM ? => 200 ÷ 50 | €
+CF = 120 €. Q passe de 10 à 30. Nouveau CFM ? => 120 ÷ 30 | € | Il valait 12 € : il baisse toujours quand Q augmente.
+CFM = 5 € et Q = 16. CF ? => 5 × 16 | €
+CVM = 9 € et CFM = 4 €. CM ? => 9 + 4 | €
+CM = 20 € et CVM = 14 €. CFM ? => 20 − 14 | €
+CM = 20 €, CVM = 14 € et Q = 10. CF ? => (20 − 14) × 10 | €
+
+@recettes
+P = 15 € et Q = 40. RT ? => 15 × 40 | €
+RT = 360 € et P = 9 €. Q ? => 360 ÷ 9 | unités
+P = 50 − 2Q. RT à Q = 10 ? => (50 − 2 × 10) × 10 | €
+RT = 480 € et Q = 40. RM ? => 480 ÷ 40 | €
+Le prix est de 18 €. RM ? => 18 | € | RM est toujours égale au prix.
+P = 80 − 3Q. RM à Q = 10 ? => 80 − 3 × 10 | €
+RT passe de 100 à 130 €, Q de 5 à 7. Rm ? => (130 − 100) ÷ (7 − 5) | €
+Q = 4 se vend à 20 €, Q = 5 à 18 €. Rm de la 5e unité ? => 5 × 18 − 4 × 20 | € | Rm est plus petite que le prix de 18 €.
+Une firme preneuse de prix vend à 25 €. Rm ? => 25 | € | Le prix ne bouge pas : chaque unité ajoute 25 €.
+
+@profit
+RT = 500 € et CT = 380 €. Profit ? => 500 − 380 | €
+Le profit est de 60 € et CT = 240 €. RT ? => 240 + 60 | €
+RT = 200 € et CT = 250 €. Profit ? => 200 − 250 | € | Négatif : c’est une perte.
+P = 14 €, CM = 9 € et Q = 30. Profit ? => (14 − 9) × 30 | €
+P = 10 €, CM = 12 € et Q = 20. Profit ? => (10 − 12) × 20 | €
+Le profit est de 200 €, P = 15 € et Q = 50. CM ? => 15 − 200 ÷ 50 | €
+Rm = 80 − 4Q et Cm = 20. Quelle quantité maximise le profit ? => (80 − 20) ÷ 4 | unités
+Rm = 12 € et Cm = 9 € pour l’unité suivante. Que faire ? :: Produire plus / Produire moins / Ne rien changer | L’unité de plus ajoute 3 € au profit.
+Rm = 50 − 2Q et Cm = 10 + 2Q. Quelle quantité maximise le profit ? => (50 − 10) ÷ (2 + 2) | unités
+
+@fermer
+P = 12 €, CVM = 9 €, CM = 15 €. À court terme : :: Produire à perte / Fermer / Produire avec un profit | 12 ≥ 9, mais 12 < 15.
+P = 8 €, CVM = 9 €. À court terme : :: Fermer / Produire à perte / Produire avec un profit | 8 < 9 : chaque unité ne paie même pas son coût variable.
+Le minimum du CVM est de 11 €. À partir de quel prix la firme produit-elle à court terme ? => 11 | €
+P = 12 €, CM = 15 €. À long terme : :: Quitter le marché / Produire à perte / Attendre | 12 < 15 : à long terme, tous les coûts doivent être couverts.
+P = 16 €, CM = 15 €. À long terme : :: Rester / Quitter le marché | 16 ≥ 15.
+Le minimum du CM est de 18 €. À partir de quel prix la firme reste-t-elle à long terme ? => 18 | €
+CF = 70 €. La firme ferme à court terme. Profit ? => 0 − 70 | € | Le coût fixe reste à payer.
+CF = 70 €. En produisant, la firme perd 40 €. Combien évite-t-elle de perdre en produisant ? => 70 − 40 | €
+CF = 70 €. En produisant, la firme perd 90 €. À court terme : :: Fermer / Produire | Fermer ne coûte que 70 €.
+
+@facteurs
+La Pm du travail est de 30, le salaire de 15 €. Production par euro ? => 30 ÷ 15 | unités
+La Pm du capital est de 50 et son prix de 25 €. Le salaire est de 10 €. Quelle Pm du travail donne la combinaison optimale ? => 50 ÷ 25 × 10 | unités
+Production par euro : 3 pour le travail, 2 pour le capital. Que faire ? :: Plus de travail, moins de capital / Plus de capital, moins de travail / Ne rien changer | On renforce le facteur qui rapporte le plus par euro.
+La production passe de 200 à 260. % production ? => (260 − 200) ÷ 200 × 100 | %
+La production passe de 50 à 120. % production ? => (120 − 50) ÷ 50 × 100 | %
+La production est de 80 et augmente de 25 %. Nouvelle production ? => 80 × (1 + 25 ÷ 100) | unités
+Les facteurs font +50 %, la production passe de 200 à 320. Rendements ? :: Croissants / Constants / Décroissants | 120 ÷ 200 = 60 %, et 60 > 50.
+Les facteurs doublent, la production est multipliée par 2,5. Rendements ? :: Croissants / Constants / Décroissants | +150 % contre +100 %.
+Les rendements sont croissants et les facteurs font +20 %. La production augmente : :: De plus de 20 % / De 20 % / De moins de 20 % | % production > % facteurs.
+Les facteurs font +40 %, la production passe de 50 à 70. Rendements ? :: Constants / Croissants / Décroissants | 20 ÷ 50 = 40 %.
+Les facteurs triplent, la production passe de 30 à 90. Rendements ? :: Constants / Croissants / Décroissants | +200 % des deux côtés.
+Les rendements sont constants, la production est de 120 et les facteurs font +25 %. Nouvelle production ? => 120 × (1 + 25 ÷ 100) | unités
+Les facteurs font +100 %, la production passe de 100 à 180. Rendements ? :: Décroissants / Constants / Croissants | 80 % < 100 %.
+Les facteurs font +10 %, la production +7 %. Rendements ? :: Décroissants / Constants / Croissants | 7 < 10.
+Les rendements sont décroissants et tous les facteurs augmentent. La production : :: Augmente moins vite que les facteurs / Baisse / Ne change pas | Décroissants ne veut pas dire que la production baisse.
+
+@cpp
+Le prix du marché est de 14 €. Rm d’une firme en concurrence parfaite ? => 14 | €
+P = 26 € et Cm = 6 + 4q. Quantité de la firme ? => (26 − 6) ÷ 4 | unités
+P = 20 € et l’unité suivante a un Cm de 15 €. La firme : :: Produit plus / Produit moins / Ne change rien | P > Cm : l’unité ajoute 5 € au profit.
+Cm = 4 + 2q et le minimum du CVM est de 4 €. Quantité offerte à 12 € ? => (12 − 4) ÷ 2 | unités
+Le minimum du CVM est de 10 € et le prix de 8 €. Quantité offerte par la firme ? => 0 | unités | Le prix est sous le minimum du CVM : elle ferme.
+L’offre de la firme se lit sur la courbe : :: Du Cm, au-dessus du minimum du CVM / Du CM, partout / De la Rm, partout | Sous le minimum du CVM, l’offre est nulle.
+50 firmes offrent chacune 8 unités. Offre de l’industrie ? => 50 × 8 | unités
+100 firmes identiques ont une offre q = −2 + 0,5P. Offre de l’industrie à 10 € ? => 100 × (−2 + 0,5 × 10) | unités
+À 9 €, la firme A offre 12, B offre 7 et C offre 5. Offre de l’industrie ? => 12 + 7 + 5 | unités
+Le minimum du CM est de 16 €. Prix de long terme ? => 16 | €
+Le prix est égal au minimum du CM. Profit de la firme ? => 0 | €
+Les firmes font un profit à court terme. Ensuite : :: Des firmes entrent et P baisse / Des firmes sortent et P monte / Rien ne change | Jusqu’à ce que le profit soit nul.
+Q du marché = 2 400 et q = 8 par firme. Nombre de firmes ? => 2 400 ÷ 8 | firmes
+Qd = 1 000 − 20P, P = 10 € et q = 4 par firme. Nombre de firmes ? => (1 000 − 20 × 10) ÷ 4 | firmes
+150 firmes produisent chacune 12 unités. Q du marché ? => 150 × 12 | unités
+
+@monopole
+Rm = 90 − 2Q et Cm = 30. Quantité du monopole ? => (90 − 30) ÷ 2 | unités
+Rm = 120 − 6Q et Cm = 12. Quantité du monopole ? => (120 − 12) ÷ 6 | unités
+Le coût fixe du monopole augmente de 100 €. S’il continue à produire, sa quantité : :: Ne change pas / Baisse / Augmente | Ni Rm ni Cm ne bougent.
+P = 90 − Q et le monopole produit 30. Prix ? => 90 − 30 | €
+P = 50 − 2Q, Rm = 50 − 4Q et Cm = 10. Prix du monopole ? => 50 − 2 × ((50 − 10) ÷ 4) | € | D’abord Q = 10 avec Rm = Cm, puis la demande.
+Tu as trouvé Q avec Rm = Cm. Où lis-tu le prix ? :: Sur la demande / Sur la Rm / Sur le Cm | La Rm sert à trouver Q, jamais le prix.
+P = 60 €, CM = 40 € et Q = 30. Profit ? => (60 − 40) × 30 | €
+P = 60 €, Cm constant de 20 €, CF = 150 € et Q = 30. Profit ? => (60 − (20 + 150 ÷ 30)) × 30 | € | CM = Cm + CF ÷ Q = 25 €.
+Un monopole peut-il garder un profit à long terme ? :: Oui / Non | L’entrée de concurrents est bloquée.
+
+@limite
+Le CM minimum d’un entrant est de 18 €. Prix limite, au plus ? => 18 | €
+P = 40 − Q et le prix limite est de 18 €. Quantité vendue ? => 40 − 18 | unités
+Le monopole vend à 25 €. Le CM minimum d’un entrant est de 18 €. Que risque-t-il ? :: L’entrée d’un concurrent / Rien / Une pénurie | À 25 €, l’entrant ferait un profit.
+
+@monopolistique
+Rm = 40 − 2Q et Cm = 8. Quantité à court terme ? => (40 − 8) ÷ 2 | unités
+P = 40 − Q, Rm = 40 − 2Q et Cm = 8. Prix à court terme ? => 40 − (40 − 8) ÷ 2 | € | D’abord Q = 16, puis la demande.
+À court terme, P = 24 €, CM = 20 € et Q = 16. Profit ? => (24 − 20) × 16 | €
+À long terme, le CM à la quantité choisie est de 32 €. Prix ? => 32 | €
+Quel est le profit d’une firme à long terme ? => 0 | € | Des concurrents entrent tant qu’il y a un profit.
+À long terme, comment est le prix ? :: Plus grand que le Cm / Égal au Cm / Plus petit que le Cm | P = CM, mais Rm = Cm et Rm < P.
+
+@cartel
+Rm du secteur = 100 − 2Q et Cm du cartel = 20. Quantité du cartel ? => (100 − 20) ÷ 2 | unités
+Rm du secteur = 120 − 4Q et Cm du cartel = 2Q. Quantité du cartel ? => 120 ÷ (4 + 2) | unités
+P = 100 − Q et le cartel produit 40. Prix ? => 100 − 40 | € | Comme un monopole : le prix se lit sur la demande.
+Pour un Cm de 10 €, la firme A produit 5 et B produit 8. Quantité du cartel à ce Cm ? => 5 + 8 | unités
+3 firmes identiques produisent chacune 6 quand leur Cm est de 12 €. Quantité du cartel à ce Cm ? => 3 × 6 | unités
+Pour le Cm du cartel, qu’additionne-t-on ? :: Les quantités, au même Cm / Les Cm, à la même quantité | Addition horizontale : la quantité est sur l’axe horizontal.
+Le profit total est de 3 600 €, pour 4 firmes à parts égales. Profit par firme ? => 3 600 ÷ 4 | €
+P = 50 €, CM = 30 €, Q = 60, 3 firmes à parts égales. Profit par firme ? => (50 − 30) × 60 ÷ 3 | €
+Chacune des 6 firmes reçoit 250 €. Profit total ? => 250 × 6 | €
+
+@coudee
+Tu augmentes ton prix. Tes concurrents : :: Ne suivent pas / Suivent | Ils gardent leur prix et prennent tes clients.
+Ton prix passe de 10 à 11 €, ta quantité de 100 à 70. Variation de RT ? => 11 × 70 − 10 × 100 | €
+Au-dessus du coude, ta demande est : :: Élastique / Peu élastique | Les clients partent chez les concurrents, qui n’ont pas augmenté.
+Tu baisses ton prix. Tes concurrents : :: Suivent / Ne suivent pas | Ils ne veulent pas perdre leurs clients.
+Ton prix passe de 10 à 9 €, ta quantité de 100 à 104. Variation de RT ? => 9 × 104 − 10 × 100 | €
+Sous le coude, ta demande est : :: Peu élastique / Élastique | Tout le monde a baissé : tu gagnes peu de clients.
+Le trou de Rm va de 2 à 9 €. Le Cm passe de 4 à 7 €. Effet ? :: Q et P ne changent pas / Q baisse et P monte / Q monte et P baisse | 7 est encore dans le trou.
+Le trou de Rm va de 2 à 9 €. Le Cm passe de 7 à 11 €. Effet ? :: Q baisse et P monte / Q et P ne changent pas / Q monte et P baisse | 11 > 9 : le Cm sort du trou par le haut.
+Le trou de Rm va de 2 à 9 €. Jusqu’à quel Cm le prix reste-t-il le même ? => 9 | €
+
+@jeux
+Le choix A rapporte 3 ou 10. Le choix B rapporte 5 ou 6. Choix maximin ? :: B / A | Pires résultats : 3 pour A, 5 pour B. On prend le meilleur : 5.
+Pires résultats de trois choix : 2, 6 et 4. Quel résultat le maximin garantit-il ? => 6 | | C’est le meilleur des pires.
+C rapporte −2 ou 20, D rapporte 0 ou 4, E rapporte 1 ou 2. Choix maximin ? :: E / C / D | Pires résultats : −2, 0 et 1.
+Le choix A rapporte 3 ou 10. Le choix B rapporte 5 ou 6. Choix maximax ? :: A / B | Meilleurs résultats : 10 pour A, 6 pour B.
+A rapporte 4 ou 9, B rapporte 7 ou 8. Quel résultat vise le maximax ? => 9 | | C’est le meilleur des meilleurs.
+C rapporte −2 ou 20, D rapporte 0 ou 4, E rapporte 1 ou 2. Choix maximax ? :: C / D / E | Meilleurs résultats : 20, 4 et 2.
+Dans une case, chaque joueur perdrait en changeant seul. Est-ce un équilibre de Nash ? :: Oui / Non | Personne n’a intérêt à changer seul.
+Dans une case, A gagnerait 2 de plus en changeant seul. Est-ce un équilibre de Nash ? :: Non / Oui | Un seul joueur tenté de changer suffit.
+Deux joueurs coopèrent : (10 ; 10). Les deux trichent : (6 ; 6). Un seul triche : 12 pour lui, 3 pour l’autre. Équilibre de Nash ? :: (6 ; 6) / (10 ; 10) / (12 ; 3) | À (6 ; 6), arrêter seul de tricher fait tomber à 3.
+On peut passer de (6 ; 6) à (10 ; 10). La case (6 ; 6) est-elle un optimum de Pareto ? :: Non / Oui | Les deux joueurs gagnent à changer : personne n’est lésé.
+Les cases sont (10 ; 10), (6 ; 6), (12 ; 3) et (3 ; 12). La case (12 ; 3) est-elle un optimum de Pareto ? :: Oui / Non | Toute autre case fait perdre le premier joueur.
+Un équilibre de Nash est-il toujours un optimum de Pareto ? :: Non / Oui | Le dilemme du prisonnier montre le contraire.
+
+@budget
+Px = 4 €, Py = 5 €, Qx = 10 et Qy = 6. Dépense totale ? => 4 × 10 + 5 × 6 | €
+R = 100 €, Px = 5 €, Py = 10 € et Qx = 8. Le reste va à Y. Que vaut Qy ? => (100 − 5 × 8) ÷ 10 | unités
+R = 60 €, Px = 3 €, Py = 4 €. Le panier (10 ; 10) est : :: Trop cher / Sur la droite de budget / Sous la droite de budget | 3 × 10 + 4 × 10 = 70 €, plus que 60 €.
+R = 40 €, Px = 2 €, Py = 4 € et Qx = 6. Que vaut Qy sur la droite de budget ? => 40 ÷ 4 − (2 ÷ 4) × 6 | unités
+Px = 6 € et Py = 3 €. À combien de Y renonces-tu pour 1 X de plus ? => 6 ÷ 3 | Y
+Px = 5 € et Py = 2 €, X est sur l’axe horizontal. Pente de la droite de budget ? => −5 ÷ 2
+R = 80 € et Py = 5 €. Intercept sur l’axe Y ? => 80 ÷ 5 | unités
+R = 80 € et Px = 4 €. Intercept sur l’axe X ? => 80 ÷ 4 | unités
+L’intercept sur l’axe X est 25 et Px = 6 €. Revenu ? => 25 × 6 | €
+
+@optimum
+Pour 2 X de plus, tu renonces à 6 Y, à satisfaction égale. TMS ? => 6 ÷ 2
+Les paniers (4 ; 20) et (6 ; 10) te plaisent autant. TMS entre les deux ? => (20 − 10) ÷ (6 − 4)
+TMS = 3, constant. À combien de Y renonces-tu pour 2 X de plus ? => 3 × 2 | Y
+Px = 8 € et Py = 2 €. Que vaut le TMS à l’optimum ? => 8 ÷ 2
+À l’optimum, TMS = 1,5 et Py = 4 €. Que vaut Px ? => 1,5 × 4 | €
+TMS = Px ÷ Py, mais le panier ne coûte que 30 € pour un revenu de 40 €. Est-il optimal ? :: Non / Oui | Il faut aussi être sur la droite de budget.
+TMS = 4 et Px ÷ Py = 3. Que faire ? :: Acheter plus de X / Acheter plus de Y / Ne rien changer | X vaut 4 Y pour toi et n’en coûte que 3.
+TMS = 1, Px = 6 € et Py = 3 €. Que faire ? :: Acheter plus de Y / Acheter plus de X / Ne rien changer | Px ÷ Py = 2 : X coûte plus de Y qu’il n’en vaut pour toi.
+Substituts parfaits : TMS = 3, R = 60 €, Px = 4 €, Py = 2 €. Que vaut Qx ? => 60 ÷ 4 | unités | 3 > 4 ÷ 2 : tout le budget va à X.
+
+@es-er
+De f à g, X passe de 10 à 7. Effet de substitution ? => 7 − 10
+Q1 = 12 et ES = −4. Que vaut Q2 ? => 12 + (−4) | unités
+Px augmente. L’effet de substitution sur X est : :: Négatif / Positif / Nul | X devient plus cher que Y : on le remplace, toujours.
+De g à h, X passe de 7 à 5. Effet de revenu ? => 5 − 7
+Q2 = 7 et Q3 = 9. Effet de revenu ? => 9 − 7
+Px augmente : ES = −3 et ER = −2. X est un bien : :: Normal / Inférieur / De Giffen | Les deux effets vont dans le même sens.
+ES = −3 et ER = −2. Effet total ? => −3 + (−2)
+ES = −4 et ER = +1. Effet total ? => −4 + 1
+Px augmente : ES = −1 et ER = +2. X est un bien : :: De Giffen / Normal / Inférieur, sans être de Giffen | L’effet total est +1 : la quantité monte avec le prix.
+
+@marche-demande
+À 5 €, A achète 12, B achète 8 et C achète 3. Demande du marché ? => 12 + 8 + 3 | unités
+q₁ = 20 − 2P et q₂ = 30 − 3P. Demande du marché à 4 € ? => (20 − 2 × 4) + (30 − 3 × 4) | unités
+q₁ = 10 − P et q₂ = 12 − 3P. Demande du marché à 6 € ? => 10 − 6 | unités | Le second n’achète plus au-dessus de 4 €.

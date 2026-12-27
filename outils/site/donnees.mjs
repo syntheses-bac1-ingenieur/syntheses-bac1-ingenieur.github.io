@@ -9,7 +9,7 @@ export const MATIERES=[
   {id:'microeconomie',nom:'Microéconomie',R:[
     {s:'microeconomie',nom:'Microéconomie',i:'7 chapitres',t:'Synthèse de microéconomie',d:'Offre, demande, intervention publique, coûts, concurrence, théorie des jeux et choix du consommateur, avec des graphiques à manipuler et des QCM.',f:'7 chapitres, un formulaire'},
     {s:'microeconomie-exercices',nom:'Exercices de microéconomie',i:'101 exercices',t:'Syllabus d’exercices pratiques',d:'Des petits calculs, une compétence à la fois, puis des exercices complets, avec les graphiques à tracer. Solutions masquées, version imprimable.',f:'7 chapitres, 101 exercices, 350 questions corrigées, 98 graphiques à tracer'},
-    {s:'microeconomie-formulaire',o:'microeconomie',nom:'Formulaire de microéconomie',i:'Formulaire',t:'Formulaire de calcul',d:'Toutes les formules avec leurs méthodes, un exemple chiffré et le piège, et les quatre structures de marché comparées. Calculateur, version imprimable.',f:'32 fiches de calcul, 4 marchés comparés'}]},
+    {s:'microeconomie-formulaire',o:'microeconomie',nom:'Formulaire de microéconomie',i:'Formulaire',t:'Formulaire de calcul',d:'Toutes les formules avec leurs méthodes et le piège, trois mini-exercices par formule, et les quatre structures de marché comparées. Calculateur, version imprimable.',f:'32 fiches de calcul, 291 mini-exercices'}]},
   {id:'statistique',nom:'Statistique',R:[
     {s:'statistique',nom:'Statistique',i:'8 chapitres',t:'Statistique descriptive',d:'Séries statistiques, tableaux, tendance centrale, dispersion, régression et corrélation, avec des calculateurs pas à pas.',f:'8 chapitres, 47 exercices, 4 calculateurs'}]},
   {id:'droit',nom:'Droit civil',R:[
