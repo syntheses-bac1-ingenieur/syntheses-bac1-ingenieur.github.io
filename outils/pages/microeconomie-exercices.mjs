@@ -29,8 +29,8 @@ const reperes=t=>{const Q=t.split(/(?=<div class="q")/);let n=0;
     Q[a]=Q[a].replace(/(?=<textarea|<button class="show")/,()=>v).replace(/(<p class="qt">[^?]*?<\/p>[\s\S]*?)<div class="space"[^>]*><\/div>\n/,'$1')});
   return[Q.join(''),n]};
 export default {
-  onglet:'Microéconomie, syllabus d’exercices',court:'Exercices de micro',debut:'#top',vide:'70 exercices, 233 questions',mode:'defile',etapes:'.ex',quoi:'Ce syllabus peut',
-  desc:'Syllabus d’exercices pratiques de microéconomie, bac 1 ingénieur de gestion : 70 exercices, 233 questions avec solution détaillée et 50 graphiques à tracer, des petits calculs aux exercices complets, à faire en ligne ou à imprimer.',
+  onglet:'Microéconomie, syllabus d’exercices',court:'Exercices de micro',debut:'#top',vide:'101 exercices, 350 questions',mode:'defile',etapes:'.ex',quoi:'Ce syllabus peut',
+  desc:'Syllabus d’exercices pratiques de microéconomie, bac 1 ingénieur de gestion : 101 exercices, 350 questions avec solution détaillée et 98 graphiques à tracer, des petits calculs aux exercices complets, à faire en ligne ou à imprimer.',
   plan:[{h:'#top',vue:'top',t:'Mode d’emploi et sommaire',compte:0},...CH.map((t,i)=>({h:'#ch'+(i+1),vue:'ch'+(i+1),n:i+1,t}))],
   liens:[['/cours/microeconomie/','livre','Synthèse de micro'],['/cours/microeconomie-formulaire/','livre','Formulaire de calcul']],
   recettes:[
@@ -108,7 +108,7 @@ table.t{width:auto;min-width:min(100%,18rem)}.t :is(th,td){padding-inline:.85rem
     if(S.length!==7)throw new Error('chapitres : '+S.length);
     const n=(t,re)=>(t.match(re)||[]).length,gammes=t=>n(t,/class="num">Gamme/g),complets=t=>n(t,/class="num">Exercice/g);
     const tot=S.join(''),G=gammes(tot),X=complets(tot),Q=n(tot,/<div class="q"/g),[corps2,A]=reperes(tot);
-    if(G+X!==70||Q!==233||A!==50)throw new Error(`comptes : ${G} gammes, ${X} exercices, ${Q} questions, ${A} repères`);
+    if(G+X!==101||Q!==350||A!==98)throw new Error(`comptes : ${G} gammes, ${X} exercices, ${Q} questions, ${A} repères`);
     // mode d'emploi : un encadré par consigne, libellé dans la marge
     const P=[...how.dedans.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)].map(m=>m[1]);if(P.length!==3)throw new Error('mode d’emploi');
     const maj=x=>x.trim().replace(/^./,c=>c.toUpperCase()),sans=x=>{const m=/^<b>([^<]*?)\s*:<\/b>([\s\S]*)$/.exec(x);return[m[1],maj(m[2])]};
