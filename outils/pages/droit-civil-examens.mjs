@@ -1,3 +1,4 @@
+import{cssExamen}from'../style/examen.mjs';
 const CH=['Introduction au droit','Le droit de la preuve','Le droit des sûretés','Le droit des biens','Le droit de propriété','Droits réels d’usage et sûretés réelles','Les obligations et les contrats'];
 export default {
   onglet:'Droit civil : schémas et examens blancs',court:'Droit civil : examens',debut:'#accueil',vide:'7 parties',
@@ -15,7 +16,7 @@ export default {
     ['question','.qq',{ENONCE:'p:not(.fb)'}],['option',['.qq .opts button','.dopts button'],{JUSTE:'.ok',FAUX:'.ko'}],
     ['outil','.tool'],['resultat','.tool .out'],
   ],
-  css:`
+  css:cssExamen+`
 .view{display:none}.view.on{display:block}
 .k-more{margin:0 0 1rem;border-block:1px solid var(--filet)}.k-more>summary{display:flex;align-items:center;gap:.6rem;min-height:3.25rem;list-style:none;font-weight:620;cursor:pointer}.k-more>summary::-webkit-details-marker{display:none}.k-more>summary::after{content:"";width:1.1rem;height:1.1rem;margin-left:auto;background:var(--encre-3);-webkit-mask:var(--ic-bas) center/contain no-repeat;mask:var(--ic-bas) center/contain no-repeat;transition:transform .22s var(--sortie)}.k-more[open]>summary::after{transform:rotate(180deg)}
 .k-more :is(ol,ul){padding:.25rem 0 1.5rem 1.3rem;max-width:var(--mesure)}.k-more li+li{margin-top:.5rem}

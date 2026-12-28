@@ -1,3 +1,4 @@
+import{cssExamen}from'../style/examen.mjs';
 const CH=['Introduction au droit','Le droit de la preuve','Le droit des sûretés','Le droit des biens','Le droit de propriété','Les droits réels d’usage','Les obligations et les contrats'];
 export default {
   onglet:'Droit civil',court:'Droit civil',debut:'#accueil',vide:'7 chapitres',
@@ -17,7 +18,7 @@ export default {
     ['question','main .q',{ENONCE:'.qq'}],['option','.opt',{JUSTE:'.ok',FAUX:'.ko'}],['retour','.q .fb'],
     ['outil','.tool'],['resultat','.tool .out'],
   ],
-  css:`
+  css:cssExamen+`
 .k-plain,.k-intro+.k-wrap{display:grid;gap:1rem}
 /* accueil : chapitres */
 .cards{border-top:1px solid var(--encre);margin-bottom:3.5rem}

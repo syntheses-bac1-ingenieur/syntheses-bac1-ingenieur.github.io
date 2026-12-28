@@ -295,16 +295,6 @@
      "r": "Ch. 2, sections 1 et 2, p. 9 à 13"
     },
     {
-     "n": 45,
-     "f": "45-successifs-et-intuitu-personae",
-     "t": "Contrats successifs et intuitu personae",
-     "d": 146,
-     "p": [
-      7
-     ],
-     "r": "Ch. 2, sections 4 et 5, p. 16 à 18"
-    },
-    {
      "n": 46,
      "f": "46-autonomie-et-convention-loi",
      "t": "Autonomie de la volonté et convention-loi",
@@ -313,16 +303,6 @@
       7
      ],
      "r": "Ch. 3, sections 1 à 4, p. 22 à 26"
-    },
-    {
-     "n": 47,
-     "f": "47-relativite-et-opposabilite",
-     "t": "Relativité et opposabilité",
-     "d": 160,
-     "p": [
-      7
-     ],
-     "r": "Ch. 3, sections 5 à 7, p. 27 à 31"
     },
     {
      "n": 48,
@@ -406,16 +386,6 @@
      "r": "I, C.6, b, p. 14 à 18"
     },
     {
-     "n": 60,
-     "f": "60-possession-effets-et-presomptions",
-     "t": "Possession : effets et présomptions",
-     "d": 151,
-     "p": [
-      4
-     ],
-     "r": "II, B, points 4 et 5, p. 32 à 37"
-    },
-    {
      "n": 67,
      "f": "67-gage-et-hypotheque-en-detail",
      "t": "Gage et hypothèque en détail",
@@ -456,7 +426,7 @@
      "n": 26,
      "f": "26-types-de-contrats",
      "t": "Les types de contrats",
-     "nt": "saute civils/commerciaux et principaux/accessoires",
+     "nt": "saute onéreux/gratuit, successifs, civils/commerciaux et principaux/accessoires",
      "d": 122,
      "p": [
       7
@@ -519,6 +489,28 @@
      ]
     },
     {
+     "n": 45,
+     "f": "45-successifs-et-intuitu-personae",
+     "t": "Contrats successifs et intuitu personae",
+     "nt": "saute instantané/successif, garde intuitu personae",
+     "d": 146,
+     "p": [
+      7
+     ],
+     "r": "Ch. 2, sections 4 et 5, p. 16 à 18"
+    },
+    {
+     "n": 47,
+     "f": "47-relativite-et-opposabilite",
+     "t": "Relativité et opposabilité",
+     "nt": "garde la relativité et la bonne foi ; simulation et action paulienne, à survoler",
+     "d": 160,
+     "p": [
+      7
+     ],
+     "r": "Ch. 3, sections 5 à 7, p. 27 à 31"
+    },
+    {
      "n": 54,
      "f": "54-principes-du-droit-public",
      "t": "Les principes du droit public",
@@ -539,6 +531,17 @@
       1
      ],
      "r": "p. 18 à 20, 24 et 25"
+    },
+    {
+     "n": 60,
+     "f": "60-possession-effets-et-presomptions",
+     "t": "Possession : effets et présomptions",
+     "nt": "saute la jonction des possessions",
+     "d": 151,
+     "p": [
+      4
+     ],
+     "r": "II, B, points 4 et 5, p. 32 à 37"
     },
     {
      "n": 61,
