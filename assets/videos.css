@@ -14,6 +14,7 @@
 .sans-n li a{grid-template-columns:minmax(0,1fr) auto 1.25rem}.sans-n .n{display:none}
 .serie .n,.serie .d{color:var(--encre-3);font-size:.9375rem;font-variant-numeric:tabular-nums}.serie .d{white-space:nowrap}
 .serie .t{font-weight:560;line-height:1.4;transition:color .14s ease}.serie .t small{display:block;margin-top:.1rem;font-size:.9062rem;font-weight:400;color:var(--encre-2);line-height:1.45}
+.serie .t .x0{color:var(--ok)}.serie .t .x1 b{color:var(--laiton-2);font-weight:600}.serie .t .x2{color:var(--ko)}.serie .t :is(.x0,.x2){font-weight:600}
 .serie .etat{position:relative;align-self:center;justify-self:end;display:flex;align-items:flex-end;gap:2px;width:1rem;height:1rem}
 .serie .etat i{display:none;flex:1;height:100%;background:var(--laiton);transform:scaleY(.3);transform-origin:50% 100%}
 .serie a.vue:not([aria-current]) .etat::before{content:"";position:absolute;inset:0;background:var(--laiton-2);-webkit-mask:var(--ic-coche) center/contain no-repeat;mask:var(--ic-coche) center/contain no-repeat}

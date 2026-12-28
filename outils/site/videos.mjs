@@ -8,12 +8,12 @@ const ech=t=>t.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
 // adresses d'origine : utilisées seulement pour une vidéo dont le fichier n'est pas encore dans le dépôt
 const ORIGINE={droit:'https://claude.ai/artifact/DzkoLNNgPWT3jEewowozzp',micro:'https://claude.ai/artifact/SQNDuv4oLYbhoWkQHpQhVA#videos-micro',anglais:'https://claude.ai/artifact/9h1kvxcqqxBaHqtBVYCfVZ#videos'};
 const MAT={
-  droit:{t:'Droit civil',intro:'Dans l’ordre du syllabus : les 7 parties, puis les thèmes. Sans mention sous le titre, la vidéo est à étudier pour l’examen.',cours:'/cours/droit-civil/'},
+  droit:{t:'Droit civil',intro:'Dans l’ordre du syllabus : les 7 parties, puis les thèmes. Sous chaque titre : à étudier, en partie ou pas à étudier pour l’examen, d’après des notes d’étudiants à confirmer avec le prof.',cours:'/cours/droit-civil/'},
   micro:{t:'Microéconomie',intro:'Une vidéo par grande notion des chapitres 1 à 7 : graphiques animés, exemples chiffrés, pièges d’examen et quiz.',cours:'/cours/microeconomie/'},
   anglais:{t:'Anglais',intro:'Trois vidéos pour réviser les temps et le vocabulaire des Units 3 à 6.',cours:'/cours/anglais/#temps'},
 };
-const mention=v=>v.c===2?'Pas à l’examen':v.nt?`En partie : ${v.nt}`:'';
-const rangee=(k,v,n)=>`<li><a href="#${id(k,v)}" data-v="${id(k,v)}"><span class="n">${n}</span><span class="t">${v.t}${mention(v)?`<small>${mention(v)}</small>`:''}</span><span class="d">${duree(v.d)}</span><span class="etat" aria-hidden="true"><i></i><i></i><i></i></span></a></li>`;
+const mention=(k,v)=>k==='droit'?`<small class="x${v.c||0}">${v.c===2?'✗ Pas à étudier':v.c?`<b>± En partie</b> : ${v.nt}`:'✓ À étudier'}</small>`:'';
+const rangee=(k,v,n)=>`<li><a href="#${id(k,v)}" data-v="${id(k,v)}"><span class="n">${n}</span><span class="t">${v.t}${mention(k,v)}</span><span class="d">${duree(v.d)}</span><span class="etat" aria-hidden="true"><i></i><i></i><i></i></span></a></li>`;
 // en droit, le numéro affiché suit l'ordre du syllabus (partie.rang) ; v.n reste l'identifiant, pour garder les liens partagés et les vidéos vues
 const num=(k,v,j,x)=>k==='droit'?`${j+1}.${x+1}`:v.n||'';
 const serie=(k,g,j)=>{const t=g.t,m=/^(?:Chapitre|Partie) (\d) · (.+)$/.exec(t);return `<section${k==='anglais'?' class="sans-n"':''}><h2>${m?`<span class="ch">${m[1]}</span>${m[2]}`:t}<span class="nb">${g.i.length}</span></h2>${g.i[0].s?'':'<ol>'}${g.i.map((v,x)=>(v.s?`${x?'</ol>':''}<h3>${v.s}</h3><ol>`:'')+rangee(k,v,num(k,v,j,x))).join('')}</ol></section>`};
@@ -27,7 +27,7 @@ export default {
 <div class="salle">
 <div class="programme">
 <div class="k-tabs" role="tablist" aria-label="Matière">${Object.entries(MAT).map(([k,m],i)=>`<button type="button" role="tab" id="o-${k}" aria-controls="v-${k}" aria-selected="${!i}"${i?' tabindex="-1"':''}>${m.t} <span>${nb(k)}</span></button>`).join('')}</div>
-${Object.entries(MAT).map(([k,m],i)=>`<div class="k-panel serie" id="v-${k}" role="tabpanel" aria-labelledby="o-${k}"${i?' hidden':''}><p class="intro">${m.intro}</p>${nb(k)>10?`<div class="filtre"><i class="ic" style="--i:var(--ic-loupe)"></i><input type="search" aria-label="Filtrer les vidéos de ${ech(m.t.toLowerCase())}" placeholder="Filtrer les titres" autocomplete="off" spellcheck="false"></div>`:''}${k==='droit'?`<label class="tri"><input type="checkbox" id="exam">Masquer ce qui n’est pas à l’examen</label>`:''}${D[k].map((g,j)=>serie(k,g,j)).join('')}<p class="vide" hidden>Aucun titre ne correspond. Essaie un mot plus court.</p></div>`).join('\n')}
+${Object.entries(MAT).map(([k,m],i)=>`<div class="k-panel serie" id="v-${k}" role="tabpanel" aria-labelledby="o-${k}"${i?' hidden':''}><p class="intro">${m.intro}</p>${nb(k)>10?`<div class="filtre"><i class="ic" style="--i:var(--ic-loupe)"></i><input type="search" aria-label="Filtrer les vidéos de ${ech(m.t.toLowerCase())}" placeholder="Filtrer les titres" autocomplete="off" spellcheck="false"></div>`:''}${k==='droit'?`<label class="tri"><input type="checkbox" id="exam">Masquer les vidéos à ne pas étudier</label>`:''}${D[k].map((g,j)=>serie(k,g,j)).join('')}<p class="vide" hidden>Aucun titre ne correspond. Essaie un mot plus court.</p></div>`).join('\n')}
 </div>
 <section class="ecran" id="ecran" aria-label="Lecteur vidéo">
 <button class="ferme" type="button" aria-label="Fermer le lecteur"><i class="ic" style="--i:var(--ic-croix)"></i></button>
@@ -58,6 +58,7 @@ ${Object.entries(MAT).map(([k,m],i)=>`<div class="k-panel serie" id="v-${k}" rol
 .sans-n li a{grid-template-columns:minmax(0,1fr) auto 1.25rem}.sans-n .n{display:none}
 .serie .n,.serie .d{color:var(--encre-3);font-size:.9375rem;font-variant-numeric:tabular-nums}.serie .d{white-space:nowrap}
 .serie .t{font-weight:560;line-height:1.4;transition:color .14s ease}.serie .t small{display:block;margin-top:.1rem;font-size:.9062rem;font-weight:400;color:var(--encre-2);line-height:1.45}
+.serie .t .x0{color:var(--ok)}.serie .t .x1 b{color:var(--laiton-2);font-weight:600}.serie .t .x2{color:var(--ko)}.serie .t :is(.x0,.x2){font-weight:600}
 .serie .etat{position:relative;align-self:center;justify-self:end;display:flex;align-items:flex-end;gap:2px;width:1rem;height:1rem}
 .serie .etat i{display:none;flex:1;height:100%;background:var(--laiton);transform:scaleY(.3);transform-origin:50% 100%}
 .serie a.vue:not([aria-current]) .etat::before{content:"";position:absolute;inset:0;background:var(--laiton-2);-webkit-mask:var(--ic-coche) center/contain no-repeat;mask:var(--ic-coche) center/contain no-repeat}
