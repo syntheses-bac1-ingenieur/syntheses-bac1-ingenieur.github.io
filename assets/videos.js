@@ -23,15 +23,22 @@ O_.forEach((t, i) => {
 });
 
 /* ---------- filtre ---------- */
-$$('.filtre input').forEach(c => c.addEventListener('input', () => {
-  const p = c.closest('.serie'), m = sansAccent(c.value.trim()).split(/\s+/).filter(Boolean); let n = 0;
-  $$('section', p).forEach(s => { let k = 0; $$('li', s).forEach(l => { const ok = m.every(w => sansAccent(l.textContent).includes(w)); l.hidden = !ok; if (ok) k++; }); s.hidden = !k; $('.nb', s).textContent = k; n += k; });
+const exam = $('#exam'), hors = v => exam.checked && v.c === 2;
+const trier = p => {
+  const m = sansAccent($('.filtre input', p).value.trim()).split(/\s+/).filter(Boolean); let n = 0;
+  $$('section', p).forEach(s => { let k = 0; $$('ol', s).forEach(o => { let q = 0; $$('li', o).forEach(l => { const ok = !hors(L[PAR[$('a', l).dataset.v]]) && m.every(w => sansAccent(l.textContent).includes(w)); l.hidden = !ok; if (ok) q++; }); if (o.previousElementSibling.matches('h3')) o.previousElementSibling.hidden = !q; k += q; }); s.hidden = !k; $('.nb', s).textContent = k; n += k; });
   $('.vide', p).hidden = !!n;
-}));
+};
+$$('.filtre input').forEach(c => c.addEventListener('input', () => trier(c.closest('.serie'))));
+exam.checked = lis('s-exam', false); if (exam.checked) trier($('#v-droit'));
+exam.addEventListener('change', () => { ecris('s-exam', exam.checked); trier($('#v-droit')); bornes(); });
 
 /* ---------- lecteur ---------- */
 const MESS = { absente: 'Cette vidéo n’est pas encore hébergée sur le site. En attendant, elle se lit sur sa page d’origine.', erreur: 'La vidéo n’a pas pu se charger. Vérifie ta connexion, puis relance la lecture.' };
 const message = (t, u) => { abs.hidden = !t; lire.hidden = !!t; if (!t) return; $('p', abs).textContent = MESS[t]; const a = $('.btn', abs); a.hidden = !u; if (u) a.href = u; };
+// voisine dans la même matière, sans les vidéos masquées ; -1 au bout de la liste
+const voisin = (d, ok = () => true) => { let i = cur + d; while (L[i]?.k === L[cur].k && (hors(L[i]) || !ok(L[i]))) i += d; return L[i]?.k === L[cur].k ? i : -1; };
+const bornes = () => $$('.pas').forEach(b => b.disabled = voisin(+b.dataset.pas) < 0);
 const choisir = (i, o = {}) => {
   if (i < 0 || i >= L.length) return; const v = L[i], change = i !== cur; cur = i;
   $$('.serie a[aria-current]').forEach(a => a.removeAttribute('aria-current')); lien(v).setAttribute('aria-current', 'true');
@@ -40,17 +47,17 @@ const choisir = (i, o = {}) => {
     vd.pause(); vd.controls = false; vd.removeAttribute('src'); vd.load(); B.classList.remove('joue'); ecran.classList.remove('charge');
     habiller();
     $('#vt').textContent = v.t; $('.meta').textContent = M[v.k][0] + (v.n ? ', vidéo ' + v.n : '') + (v.d ? ' · ' + duree(v.d) : '');
-    const c = v.k === 'droit' ? ['À étudier pour l’examen.', 'À étudier en partie' + NB + ': ' + (v.nt || '') + '.', 'Pas à l’examen.'][v.c] : ''; $('.note').textContent = c;
+    const c = v.k === 'droit' ? ['À étudier pour l’examen.', 'À étudier en partie' + NB + ': ' + (v.nt || '') + '.', 'Pas à l’examen.'][v.c || 0] : ''; $('.note').textContent = c;
     const r = $('.ref'); r.textContent = '';
     if (v.k === 'droit') { r.append('Syllabus, ' + (v.p.length > 1 ? 'parties ' + v.p.slice(0, -1).join(', ') + ' et ' + v.p.at(-1) : 'partie ' + v.p[0]) + (v.r ? NB + ': ' + v.r : '') + '. '); }
-    const a = document.createElement('a'); a.href = v.p ? M[v.k][1] + (v.k === 'droit' ? '#c' : '#ch') + v.p[0] : M[v.k][1]; a.textContent = v.k === 'droit' ? 'Relire la partie ' + v.p[0] : v.k === 'micro' ? 'Relire le chapitre ' + v.p[0] : 'Relire les temps'; r.append(a);
+    const a = document.createElement('a'); a.href = v.g ? M[v.k][1] + (v.k === 'droit' ? '#c' : '#ch') + v.g : M[v.k][1]; a.textContent = v.k === 'droit' ? 'Relire la partie ' + v.g : v.k === 'micro' ? 'Relire le chapitre ' + v.g : 'Relire les temps'; r.append(a);
     ecran.classList.remove('passe'); void ecran.offsetWidth; if (!o.muet) ecran.classList.add('passe');
-    $$('.pas').forEach(b => b.disabled = !L[i + +b.dataset.pas] || L[i + +b.dataset.pas].k !== v.k);
+    bornes();
   }
   const non = F && !F[v.f]; message(non ? 'absente' : '', O[v.k]); if (!non) lire.hidden = !!vd.getAttribute('src');
   if (!o.muet) { const s = lis('s-vus', {}); s.$ = v.id; ecris('s-vus', s); vus = s; if (large.matches) voir(lien(v)); }
 };
-const voir = a => { const r = a.getBoundingClientRect(); if (r.top < 120 || r.bottom > innerHeight - 40) scrollTo({ top: scrollY + r.top - innerHeight * .4, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
+const voir = a => { if (!a.offsetParent) return; const r = a.getBoundingClientRect(); if (r.top < 120 || r.bottom > innerHeight - 40) scrollTo({ top: scrollY + r.top - innerHeight * .4, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
 // la position de départ voyage avec l'adresse (#t=) : elle ne peut pas s'appliquer à la vidéo suivante
 const mettre = (v, p) => { vd.src = '/videos/' + chemin(v) + (p ? '#t=' + p : ''); };
 const jouer = () => {
@@ -60,7 +67,7 @@ const jouer = () => {
   vd.play().catch(e => { if (e.name === 'NotAllowedError') { ecran.classList.remove('charge'); lire.hidden = false; } });
   if ('mediaSession' in navigator) { navigator.mediaSession.metadata = new MediaMetadata({ title: v.t, artist: M[v.k][0], album: 'Synthèses de bac 1', artwork: [{ src: vd.poster, type: 'image/webp' }] }); for (const [n, d] of [['previoustrack', -1], ['nexttrack', 1]]) navigator.mediaSession.setActionHandler(n, () => pas(d)); }
 };
-const pas = d => { const i = cur + d; if (!L[i] || L[i].k !== L[cur].k) return; choisir(i); adresse(); jouer(); };
+const pas = d => { const i = voisin(d); if (i < 0) return; choisir(i); adresse(); jouer(); };
 const adresse = () => history.replaceState(history.state, '', '#' + L[cur].id);
 lire.addEventListener('click', jouer);
 vd.addEventListener('play', () => { if (!vus.$) choisir(cur); });
@@ -69,15 +76,15 @@ vd.addEventListener('pause', () => B.classList.remove('joue'));
 vd.addEventListener('error', () => { if (vd.getAttribute('src')) { ecran.classList.remove('charge'); vd.removeAttribute('src'); vd.controls = false; message('erreur'); lire.hidden = false; } });
 const noter = (id, x) => { const s = lis('s-vus', {}); s[id] = { ...s[id], ...x }; ecris('s-vus', s); vus = s; peindre(); };
 let der = 0; vd.addEventListener('timeupdate', () => { const v = L[cur]; if (!v || !vd.duration || Math.abs(vd.currentTime - der) < 5) return; der = vd.currentTime; noter(v.id, vd.currentTime / vd.duration > .9 ? { v: 1, p: 0 } : { p: Math.round(vd.currentTime) }); });
-vd.addEventListener('ended', () => { noter(L[cur].id, { v: 1, p: 0 }); if (!suite.checked) { return; } let i = cur + 1; while (L[i] && L[i].k === L[cur].k && F && !F[L[i].f]) i++; if (L[i] && L[i].k === L[cur].k) { choisir(i); adresse(); jouer(); } });
+vd.addEventListener('ended', () => { noter(L[cur].id, { v: 1, p: 0 }); if (!suite.checked) { return; } const i = voisin(1, v => !F || F[v.f]); if (i >= 0) { choisir(i); adresse(); jouer(); } });
 $$('.pas').forEach(b => b.addEventListener('click', () => pas(+b.dataset.pas)));
 $$('[name=vit]').forEach(r => { r.addEventListener('change', () => { vd.playbackRate = vd.defaultPlaybackRate = +r.value; ecris('s-vit', r.value); }); if (lis('s-vit', '1') === r.value) r.checked = true; });
 suite.checked = lis('s-suite', true); suite.addEventListener('change', () => ecris('s-suite', suite.checked));
 
 /* ---------- téléphone : lecteur par-dessus la liste, le bouton retour le ferme ---------- */
-const hors = on => $$('.avert,.barre,.programme,.tete,.pied').forEach(e => { e.inert = on; });
-const ouvrir = () => { if (large.matches || ouvert) return; ouvert = true; ecran.classList.add('ouvert'); hors(true); H.style.overflow = 'hidden'; history.pushState({ lecteur: 1 }, '', '#' + L[cur].id); $('.ferme').focus({ preventScroll: true }); };
-const fermer = () => { if (!ouvert) return; ouvert = false; vd.pause(); ecran.classList.remove('ouvert'); hors(false); H.style.overflow = ''; lien(L[cur])?.focus({ preventScroll: true }); };
+const figer = on => $$('.avert,.barre,.programme,.tete,.pied').forEach(e => { e.inert = on; });
+const ouvrir = () => { if (large.matches || ouvert) return; ouvert = true; ecran.classList.add('ouvert'); figer(true); H.style.overflow = 'hidden'; history.pushState({ lecteur: 1 }, '', '#' + L[cur].id); $('.ferme').focus({ preventScroll: true }); };
+const fermer = () => { if (!ouvert) return; ouvert = false; vd.pause(); ecran.classList.remove('ouvert'); figer(false); H.style.overflow = ''; lien(L[cur])?.focus({ preventScroll: true }); };
 $('.ferme').addEventListener('click', () => { if (history.state?.lecteur) history.back(); else fermer(); });
 addEventListener('popstate', () => { if (ouvert && !history.state?.lecteur) fermer(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && ouvert) { e.preventDefault(); $('.ferme').click(); } });
@@ -88,7 +95,7 @@ const tourner = () => {
   const lit = !vd.paused; vd.preload = 'auto'; vd.defaultPlaybackRate = vd.playbackRate; mettre(L[cur], vd.readyState ? vd.currentTime : t); if (lit) jouer();
 };
 paysage.addEventListener('change', tourner); document.addEventListener('fullscreenchange', tourner); vd.addEventListener('webkitendfullscreen', tourner);
-large.addEventListener('change', () => { if (large.matches && ouvert) { ouvert = false; ecran.classList.remove('ouvert'); hors(false); H.style.overflow = ''; } });
+large.addEventListener('change', () => { if (large.matches && ouvert) { ouvert = false; ecran.classList.remove('ouvert'); figer(false); H.style.overflow = ''; } });
 
 $('.programme').addEventListener('click', e => { const a = e.target.closest('a[data-v]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); choisir(PAR[a.dataset.v]); if (large.matches) adresse(); else ouvrir(); jouer(); });
 

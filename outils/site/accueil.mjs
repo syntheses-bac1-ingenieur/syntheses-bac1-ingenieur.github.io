@@ -26,7 +26,7 @@ export default {
 ${MATIERES.map(m=>`<section class="salle-m" id="${m.id}" aria-labelledby="t-${m.id}"><h2 id="t-${m.id}">${m.nom}</h2><div class="pieces">${m.R.map((r,i)=>piece(r,m.R.length%2===1&&i===m.R.length-1)).join('')}</div></section>`).join('\n')}
 </div>
 <section class="annexes" aria-label="Vidéos et commentaires">
-<div class="cine" data-zone><div class="cine-t"><h2><a href="/videos/">${TOUT} vidéos courtes</a></h2><p>Une notion par vidéo, avec voix off et sous-titres. En droit, elles sont classées selon la matière d’examen.</p><ul>${[['droit','Droit civil'],['micro','Microéconomie'],['anglais','Anglais']].map(([k,t])=>`<li><a href="/videos/#${k}">${t}</a> <span>${N[k]}</span></li>`).join('')}</ul></div>${objet('videos','(min-width:68rem) 34vw, 92vw')}</div>
+<div class="cine" data-zone><div class="cine-t"><h2><a href="/videos/">${TOUT} vidéos courtes</a></h2><p>Une notion par vidéo, avec voix off et sous-titres. En droit et en micro, elles suivent l’ordre du cours.</p><ul>${[['droit','Droit civil'],['micro','Microéconomie'],['anglais','Anglais']].map(([k,t])=>`<li><a href="/videos/#${k}">${t}</a> <span>${N[k]}</span></li>`).join('')}</ul></div>${objet('videos','(min-width:68rem) 34vw, 92vw')}</div>
 <div class="mot" data-zone>${objet('commentaires','(min-width:68rem) 24vw, 60vw')}<h2><a href="/commentaires/">Une erreur, une question ?</a></h2><p>Écris-la dans les commentaires. Elle aide aussi ceux qui étudient le même chapitre.</p></div>
 </section>
 </main>`,
