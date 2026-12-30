@@ -2,7 +2,7 @@
 Sans numéro : toutes. Demande ffmpeg, numpy et Pillow ; compter trois minutes par vidéo et par cœur.
 
 Part de la vidéo verticale d'avant l'habillage : celle de videos/droit/ si elle vient d'être déposée, sinon celle de l'historique git.
-- Image : fond uni à la place des disques, titre et renvoi au syllabus repris de site/videos.json, présentatrice en toge dans un cadre, sous-titres clairs sur laque.
+- Image : fond uni à la place des disques, titre et renvoi au syllabus repris de site/videos.json, présentatrice en toge, sa bulle à côté d'elle.
 - Son : l'ancienne musique est soustraite (même boucle, même calage), la voix ralentie sans changer de hauteur, puis musique.py ajoutée bien plus bas.
 Écrit videos/droit/<nom>.mp4 (720 x 1280), <nom>-pc.mp4 (1280 x 720) et leurs affiches, met à jour les durées de site/videos.json ; relancer ensuite outils/build.mjs.
 Une seule exécution à la fois : deux en même temps écraseraient les durées l'une de l'autre.
@@ -20,9 +20,10 @@ ALLURE = .92                             # 1 : allure d'origine de la voix
 VOIX, NIVEAU = 10 ** (-13 / 20), 10 ** (-37 / 20)     # niveaux efficaces de la voix (la même partout) et de la musique ; l'ancienne musique était à -26 dB
 N, SR = 800, musique.SR                  # images de la mise en situation, son
 W, H = 720, 1280
-Y0, Y1 = 158, 925                        # bande du contenu dans la source
-CREME, ROSE, JAUNE = (np.array(c, np.float32) for c in ((254, 243, 226), (255, 210, 193), (254, 218, 140)))
-SCENE, CADRE, LAQUE, SUR, SUR2, LAITON = (233, 238, 235), (241, 228, 198), (13, 16, 15), (243, 239, 228), (170, 181, 175), (216, 179, 106)
+Y0, Y1, BAS = 158, 925, 1268             # dans la source : bande du contenu, puis présentatrice et bulle jusqu'au bas du buste
+BULLE, SOUS = (976, 1114, 268), 1122     # haut, bas et gauche de la bulle ; bas de son ombre
+CREME, ROSE, JAUNE, BLEU = (np.array(c, np.float32) for c in ((254, 243, 226), (255, 210, 193), (254, 218, 140), (183, 219, 243)))
+SCENE, ENCRE, GRIS, LAITON, FILET = (233, 238, 235), (36, 20, 66), (92, 98, 104), (134, 94, 22), (208, 216, 212)
 # couleurs opaques relevées dans les vidéos : elles servent à retrouver la transparence des bords
 PAL = np.array([[255, 255, 255], [36, 20, 66], [106, 62, 159], [255, 106, 86], [36, 184, 168], [255, 200, 66], [60, 177, 115], [45, 125, 208], [231, 70, 77], [225, 246, 234],
                 [122, 198, 250], [30, 26, 52], [242, 190, 154], [232, 226, 241]], np.float32)
@@ -40,12 +41,13 @@ def table(fond, neuf, ecart):
 
 
 def disques(t):
-    """centre et rayon des disques rose et jaune (lois relevées sur les vidéos)"""
-    return (60 + 26.667 * np.sin(.35 * t), 993.333 + 24 * np.cos(.30 * t), 206.67, ROSE), (673.3 + 26.667 * np.sin(.35 * t + 2), 433.33 + 24 * np.cos(.30 * t + 1), 153.5, JAUNE)
+    """centre, rayon et couleur des disques (lois relevées sur les vidéos)"""
+    return (60 + 26.667 * np.sin(.35 * t), 993.333 + 24 * np.cos(.30 * t), 206.67, ROSE), (673.3 + 26.667 * np.sin(.35 * t + 2), 433.33 + 24 * np.cos(.30 * t + 1), 153.5, JAUNE), \
+        (526.67 + 26.667 * np.sin(.35 * t + 4), 1140 + 24 * np.cos(.30 * t + 2), 98, BLEU)
 
 
 class Fond:
-    def __init__(self, neuf): self.neuf = np.float32(neuf); self.T = {id(c): table(c, neuf, e) for c, e in ((CREME, 22), (ROSE, 18), (JAUNE, 18))}
+    def __init__(self, neuf): self.neuf = np.float32(neuf); self.T = {id(c): table(c, neuf, e) for c, e in ((CREME, 22), (ROSE, 18), (JAUNE, 18), (BLEU, 18))}
 
     def change(self, z, couleur, marge):
         """les pixels z (n x 3) posés sur un fond de cette couleur, avec le nouveau fond"""
@@ -76,13 +78,13 @@ TOGE, PLI, SATIN, LINGE, OMBRE = (34, 35, 44), (54, 56, 69), (47, 49, 61), (252,
 
 
 class Toge:
-    """remplace le pull de la présentatrice (image de 252 x 308 rendue par Fond) par une toge, un rabat plissé et une épitoge bordée de blanc"""
+    """remplace le pull de la présentatrice (coin de 380 pixels de large rendu par Fond, à partir de la ligne 936) par une toge, un rabat plissé et une épitoge bordée de blanc"""
     def __init__(self, pull):
         c = np.arange(64, dtype=np.float32) * 4 + 2; q = np.stack(np.meshgrid(c, c, c, indexing='ij'), -1).reshape(-1, 3); pull = np.float32(pull)
-        # part du pull dans chaque couleur : pixel = part x pull + reste x voisin (cadre, linge, cheveux, peau)
-        X = np.float32([CADRE, (255, 255, 255), (60, 35, 24), (242, 196, 124), (215, 160, 100)]); V = pull - X
+        # part du pull dans chaque couleur : pixel = part x pull + reste x voisin (fond, linge, cheveux, peau)
+        X = np.float32([SCENE, (255, 255, 255), (60, 35, 24), (242, 196, 124), (215, 160, 100)]); V = pull - X
         s = np.clip(((q[:, None] - X) * V).sum(2) / (V * V).sum(1), 0, 1); res = np.abs(q[:, None] - X - s[..., None] * V).max(2); b = res.argmin(1); n = np.arange(len(b))
-        self.part, self.strict = (np.where((res[n, b] < e) & (s[n, b] > m), s[n, b], 0).astype(np.float32) for e, m in ((48, 0), (26, .4))); self.ecart = np.float32(TOGE) - pull; self.bas = 204.
+        self.part, self.strict = (np.where((res[n, b] < e) & (s[n, b] > m), s[n, b], 0).astype(np.float32) for e, m in ((48, .12), (26, .4))); self.ecart = np.float32(TOGE) - pull; self.bas = 204.
         k = 4; im = Image.new('RGBA', (252 * k, 200 * k)); d = ImageDraw.Draw(im); P = lambda *p: [(x * k, (y + 20) * k) for x, y in p]    # y = 0 : bas du col
         for x0, x1 in ((112, 96), (84, 62), (164, 180), (192, 208)): d.line(P((x0, 34), ((x0 + x1) / 2, 90), (x1, 170)), fill=PLI + (255,), width=2 * k, joint='curve')
         d.polygon(P((118, -14), (131, 2), (133, 170), (117, 170), (112, 40)), fill=SATIN + (255,)); d.polygon(P((158, -14), (145, 2), (143, 170), (159, 170), (164, 40)), fill=SATIN + (255,))
@@ -95,17 +97,18 @@ class Toge:
         for y, h, l in ((26, 34, 19), (-4, 38, 15)):
             d.polygon(P((131, y), (145, y), (138 + l, y + h), (138 + l * .5, y + h + 4), (138, y + h + 1), (138 - l * .5, y + h + 4), (138 - l, y + h)), fill=LINGE + (255,))
             for t in (-.62, -.22, .22, .62): d.line(P((138 + 7 * t, y + 5), (138 + l * t, y + h - 1)), fill=OMBRE + (255,), width=round(1.3 * k))
-        a = np.asarray(im.resize((252, 200), Image.LANCZOS), np.float32); self.calque = np.zeros((430, 252, 4), np.float32); self.calque[230:430] = a
+        a = np.asarray(im.resize((252, 200), Image.LANCZOS), np.float32); self.calque = np.zeros((430, 380, 4), np.float32); self.calque[230:430, :252] = a
 
-    def __call__(self, q):
+    def __call__(self, q, bulle):
         k = q >> 2; k = (k[..., 0].astype(np.int32) << 12) | (k[..., 1].astype(np.int32) << 6) | k[..., 2]; a = self.part[k]
         a[:150, 70:188] = a[150:172, 70:172] = 0; a[172:194, 120:157] = self.strict[k[172:194, 120:157]]    # visage et cou : la peau et la bouche peuvent avoir la couleur du pull
+        if bulle: a[BULLE[0] - 936:BULLE[1] - 936, BULLE[2]:] = 0
         # le col suit la respiration : son bas est lu au milieu du buste ; caché par une main, il garde sa place
         z = q[180:225, 134:143].min(2).mean(1); b = np.flatnonzero(z > 225)
         if len(b) > 4 and b[-1] < 43: i = b[-1]; self.bas += .5 * (180 + i + np.clip((z[i + 1] - 80) / 170, 0, 1) - self.bas)
         r = q + a[..., None] * self.ecart; y = 250 - self.bas; i = int(np.floor(y)); u = y - i
         # le calque est décalé d'une fraction de pixel : pas de sautillement
-        c = (1 - u) * self.calque[i:i + 308] + u * self.calque[i + 1:i + 309]; r += (np.clip(a, 0, 1) * c[..., 3] / 255)[..., None] * (c[..., :3] - r)
+        c = (1 - u) * self.calque[i:i + len(q)] + u * self.calque[i + 1:i + 1 + len(q)]; r += (np.clip(a, 0, 1) * c[..., 3] / 255)[..., None] * (c[..., :3] - r)
         return np.clip(r + .5, 0, 255).astype(np.uint8)
 
 
@@ -132,64 +135,55 @@ def ecrit(d, x, y, texte, nom, tailles, largeur, lignes, couleur, interligne=1.2
     return y
 
 
-def arrondi(l, h, r):
-    im = Image.new('L', (l * 4, h * 4)); ImageDraw.Draw(im).rounded_rectangle([0, 0, l * 4 - 1, h * 4 - 1], r * 4, fill=255); return np.asarray(im.resize((l, h), Image.LANCZOS), np.float32)[..., None] / 255
-
-
 def partie(v): return 'Partie ' + str(v['p'][0]) if len(v['p']) == 1 else 'Parties ' + ', '.join(map(str, v['p'][:-1])) + ' et ' + str(v['p'][-1])
 
 
 def insecables(t): return t.replace(' :', '\u00a0:').replace(' ?', '\u00a0?').replace('p. ', 'p.\u00a0')
 
 
-PANNEAU = (24, 940, 672, 316)            # vertical : panneau de la présentatrice et des sous-titres
-TV, TP = (12, 12, 246, 292), (36, 36, 285, 340)      # cadre de la présentatrice : dans le panneau vertical, dans la colonne de gauche
-
-
 def socle_vertical(v):
-    im = Image.new('RGB', (W, H), SCENE); d = ImageDraw.Draw(im); d.rectangle([0, 0, W, Y0 - 9], fill=LAQUE)
-    r = f" · {v['r']}" if v.get('r') else ''
-    ecrit(d, 47, 56, insecables(partie(v) + r), 'SemiBold', (23, 22, 21, 20), 640, 1, LAITON)
-    t = insecables(v['t']); un = police('Bold', 30).getlength(t) <= 640; ecrit(d, 47, 110 if un else 93, t, 'Bold', (40, 38, 36, 34, 32, 30) if un else (30, 28), 640, 1 if un else 2, SUR, 1.16)
-    x, y, l, h = PANNEAU; d.rounded_rectangle([x, y, x + l - 1, y + h - 1], 28, fill=LAQUE)
-    return np.array(im)
+    im = Image.new('RGB', (W, H), SCENE); d = ImageDraw.Draw(im); r = f" · {v['r']}" if v.get('r') else ''
+    ecrit(d, 42, 54, insecables(partie(v) + r), 'SemiBold', (23, 22, 21, 20), 640, 1, LAITON)
+    t = insecables(v['t']); un = police('Bold', 30).getlength(t) <= 640; ecrit(d, 42, 100 if un else 88, t, 'Bold', (36, 34, 32, 30) if un else (28, 26), 640, 1 if un else 2, ENCRE, 1.16)
+    d.rectangle([42, 136, W - 43, 137], fill=FILET); return np.array(im)
 
 
 def socle_pc(v):
-    im = Image.new('RGB', (1280, 720), SCENE); d = ImageDraw.Draw(im); d.rectangle([0, 0, 589, 719], fill=LAQUE); x = 348
-    ecrit(d, x, 62, partie(v), 'SemiBold', (24, 22), 214, 1, LAITON)
-    y = ecrit(d, x, 108, insecables(v['t']), 'Bold', (32, 30, 28, 26, 24), 218, 5, SUR, 1.24)
-    if v.get('r'): ecrit(d, x, y + 14, insecables(v['r']), 'SemiBold', (18, 17, 16), 214, 4, SUR2, 1.4)
+    im = Image.new('RGB', (1280, 720), SCENE); d = ImageDraw.Draw(im)
+    ecrit(d, 44, 66, partie(v), 'SemiBold', (24,), 540, 1, LAITON)
+    y = ecrit(d, 44, 120, insecables(v['t']), 'Bold', (42, 38, 34), 580, 3, ENCRE, 1.2)
+    if v.get('r'): ecrit(d, 44, y - 4, insecables(v['r']), 'SemiBold', (20, 18), 540, 2, GRIS, 1.4)
     return np.array(im)
 
 
-MASQUES = [arrondi(l, h, 18) for _, _, l, h in (TV, TP)]
-
-
 def bulle(f):
-    """transparence du sous-titre lu dans la bulle, ou None sans bulle entière"""
-    z = f[985:1105, 284:674].min(2)
-    if min(z[:3].min(), z[-3:].min(), z[:, :5].min(), z[:, -4:].min()) < 230: return None
-    return np.clip((251 - f[985:1105, 284:674].mean(2)) / 208, 0, 1)
+    """vrai si la bulle est entière : son intérieur est blanc sur les bords"""
+    z = f[985:1105, 284:674].min(2); return min(z[:3].min(), z[-3:].min(), z[:, :5].min(), z[:, -4:].min()) >= 230
 
 
-def pose(toile, a, x, y):
-    h, l = a.shape; z = toile[y:y + h, x:x + l]; z[:] = (z + a[..., None] * (np.float32(SUR) - z) + .5).astype(np.uint8)
+def pointe():
+    """pointe de la bulle, tournée vers la présentatrice : 30 x 42 pixels, transparence entre 0 et 1"""
+    k = 8; im = Image.new('RGBA', (30 * k, 42 * k), (255, 255, 255, 0)); d = ImageDraw.Draw(im); T = [(x * k, y * k) for x, y in ((22.5, 7), (4, 21), (22.5, 35))]
+    d.polygon(T + [(29 * k, 35 * k), (29 * k, 7 * k)], fill=(255, 255, 255, 255)); d.line(T, fill=ENCRE + (255,), width=round(2.8 * k), joint='curve')
+    a = np.array(im.resize((30, 42), Image.LANCZOS), np.float32); a[..., 3] /= 255; return a
 
 
-def compose(f, t, V, P, scene, cadre, toge):
+POINTE = pointe()
+
+
+def compose(f, t, V, P, scene, toge):
     """les deux images, verticale et PC"""
-    v, p = V.copy(), P.copy()
+    v, p = V.copy(), P.copy(); b = bulle(f)
     # le chronomètre du quiz déborde sur l'ancienne ligne « Syllabus » : sa moitié droite est libre, l'autre est son reflet
     f[Y0:186, 47:610] = CREME; c = f[Y0:186, 610:680]; f[Y0:186, 540:610] = c[:, ::-1]
-    z = scene(f, Y0, Y1, W, t); v[Y0:Y1] = z; p[7:713, 604:1267] = np.asarray(Image.fromarray(z).resize((663, 706), Image.LANCZOS))
-    q = toge(cadre(f, 936, 1244, 252, t))
-    for toile, (x, y, l, h), m, (ox, oy) in ((v, TV, MASQUES[0], PANNEAU[:2]), (p, TP, MASQUES[1], (0, 0))):
-        im = q[8:8 + h, 4:4 + l] if l == 246 else np.asarray(Image.fromarray(q[:, 3:]).resize((l, round(308 * l / 249)), Image.LANCZOS))[4:4 + h]
-        r = toile[oy + y:oy + y + h, ox + x:ox + x + l]; r[:] = (r + m * (im.astype(np.float32) - r) + .5).astype(np.uint8)
-    a = bulle(f)
-    if a is not None:
-        pose(v, a, 290, 1038); pose(p, np.asarray(Image.fromarray(a.astype(np.float32)).resize((507, 156), Image.BILINEAR)), 41, 470)
+    z = scene(f, Y0, BAS, W, t); q = z[936 - Y0:, :380]; q[:] = toge(q, b); haut, elle = z[:Y1 - Y0], z[Y1 - Y0:]; n = len(elle)
+    elle[SOUS - Y1:, 380:] = SCENE                                      # sous la bulle, à droite de la main : rien que le disque bleu
+    if b:
+        elle[985 - Y1:1105 - Y1, 273:684] = f[985:1105, 273:684]; elle[1010 - Y1:1052 - Y1, 273:284] = 255    # sous-titre intact
+        o = elle[1112 - Y1:SOUS - Y1, 285:672]; m = np.minimum(np.median(o[:, 95:], 1).mean(1) / np.mean(SCENE), 1)[:, None, None] * np.float32(SCENE); i = np.abs(o - m).max(2) < 45; o[i] = np.broadcast_to(m, o.shape)[i]    # ombre unie, sauf sous le bras
+        o = elle[1010 - Y1:1052 - Y1, 246:276]; o[:] = (o + POINTE[..., 3:] * (POINTE[..., :3] - o) + .5).astype(np.uint8)
+    v[Y0:Y1] = haut; v[H - n:] = elle
+    p[29:691, 676:] = np.asarray(Image.fromarray(haut).resize((621, 662), Image.LANCZOS))[:, :604]; p[720 - n:, :694] = elle[:, :694]
     return v, p
 
 
@@ -229,14 +223,14 @@ def habiller(source, v, coupure, travail):
     """source : vidéo verticale d'avant l'habillage ; coupure : première image de la mise en situation, ou None"""
     nom = v['f']; t = f'{travail}/{nom}'; assert ancienne(source), f'mise en page inconnue : {source}'
     total = int(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=nb_frames', '-of', 'csv=p=0', source], capture_output=True, text=True).stdout)
-    son(source, t + '.m4a', total); V, P, scene, cadre = socle_vertical(v), socle_pc(v), Fond(SCENE), Fond(CADRE)
+    son(source, t + '.m4a', total); V, P, scene = socle_vertical(v), socle_pc(v), Fond(SCENE)
     sorties = ecrire(t + '.mp4', W, H, t + '.m4a', 26), ecrire(t + '-pc.mp4', 1280, 720, t + '.m4a', 28); n = 0; toge = None
     lit = subprocess.Popen(['ffmpeg', '-v', 'error', '-threads', '1', '-i', source, '-vf', 'scale=flags=accurate_rnd+full_chroma_int,format=rgb24', '-fps_mode', 'passthrough', '-f', 'rawvideo', '-'], stdout=subprocess.PIPE)
     while len(b := lit.stdout.read(W * H * 3)) == W * H * 3:
         # pendant la mise en situation, les disques repassent à l'envers puis à l'endroit (voir situations.py)
         k = -1 if coupure is None else n - coupure; j = n if k < 0 else n - N if k >= N else coupure - 400 + (399 - k if k < 400 else k - 400)
         f = np.frombuffer(bytearray(b), np.uint8).reshape(H, W, 3); toge = toge or Toge(np.median(f[1190:1235, 90:180].reshape(-1, 3), 0))
-        I = compose(f, j / 30, V, P, scene, cadre, toge)
+        I = compose(f, j / 30, V, P, scene, toge)
         for s, i in zip(sorties, I): s.stdin.write(i.tobytes())
         if n == 135: vues = I
         n += 1
