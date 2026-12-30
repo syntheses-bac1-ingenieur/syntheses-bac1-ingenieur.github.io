@@ -38,7 +38,7 @@
      "n": 37,
      "f": "37-la-pyramide-des-normes",
      "t": "La pyramide des normes",
-     "d": 69,
+     "d": 75,
      "p": [
       1
      ],
@@ -51,7 +51,7 @@
      "s": "Les branches du droit",
      "c": 1,
      "nt": "retiens ce que couvrent ces branches ; les principes, à survoler",
-     "d": 141,
+     "d": 153,
      "p": [
       1
      ],
@@ -73,7 +73,7 @@
      "n": 42,
      "f": "42-le-droit-fiscal",
      "t": "Le droit fiscal",
-     "d": 122,
+     "d": 132,
      "p": [
       1
      ],
@@ -85,7 +85,7 @@
      "t": "Sécurité sociale et droit du travail",
      "c": 1,
      "nt": "retiens ce que couvrent ces branches ; les détails des régimes, à survoler",
-     "d": 140,
+     "d": 152,
      "p": [
       1
      ],
@@ -95,7 +95,7 @@
      "n": 41,
      "f": "41-droit-de-l-entreprise",
      "t": "Le droit de l’entreprise",
-     "d": 134,
+     "d": 145,
      "p": [
       1
      ],
@@ -107,7 +107,7 @@
      "t": "Les conflits de lois dans l’espace",
      "s": "Conflits de lois, actes et tribunaux",
      "c": 2,
-     "d": 118,
+     "d": 128,
      "p": [
       1
      ],
@@ -118,7 +118,7 @@
      "f": "06-loi-dans-le-temps",
      "t": "La loi dans le temps",
      "c": 2,
-     "d": 97,
+     "d": 106,
      "p": [
       1
      ],
@@ -129,7 +129,7 @@
      "f": "53-actes-et-faits-juridiques",
      "t": "Actes et faits juridiques",
      "c": 2,
-     "d": 116,
+     "d": 126,
      "p": [
       1
      ],
@@ -140,7 +140,7 @@
      "f": "05-tribunaux",
      "t": "Les tribunaux",
      "c": 2,
-     "d": 123,
+     "d": 134,
      "p": [
       1
      ],
@@ -151,7 +151,7 @@
      "f": "38-la-pyramide-judiciaire",
      "t": "La pyramide judiciaire",
      "c": 2,
-     "d": 68,
+     "d": 74,
      "p": [
       1
      ],
@@ -166,7 +166,7 @@
      "n": 7,
      "f": "07-preuve-libre-ou-reglementee",
      "t": "Preuve libre ou réglementée",
-     "d": 129,
+     "d": 140,
      "p": [
       2
      ],
@@ -176,7 +176,7 @@
      "n": 8,
      "f": "08-facture-et-comptabilite",
      "t": "Facture et comptabilité",
-     "d": 125,
+     "d": 136,
      "p": [
       2
      ],
@@ -186,7 +186,7 @@
      "n": 57,
      "f": "57-charge-et-degre-de-preuve",
      "t": "Charge et degré de la preuve",
-     "d": 129,
+     "d": 141,
      "p": [
       2
      ],
@@ -201,7 +201,7 @@
      "n": 9,
      "f": "09-hypotheque",
      "t": "L’hypothèque",
-     "d": 116,
+     "d": 126,
      "p": [
       3
      ],
@@ -211,7 +211,7 @@
      "n": 10,
      "f": "10-cautionnement",
      "t": "Le cautionnement",
-     "d": 113,
+     "d": 123,
      "p": [
       3
      ],
@@ -221,7 +221,7 @@
      "n": 11,
      "f": "11-gage",
      "t": "Le gage",
-     "d": 102,
+     "d": 111,
      "p": [
       3
      ],
@@ -237,7 +237,7 @@
      "f": "12-bien-patrimoine-res-nullius",
      "t": "Bien, patrimoine, res nullius",
      "s": "Classer les biens",
-     "d": 117,
+     "d": 128,
      "p": [
       4
      ],
@@ -247,7 +247,7 @@
      "n": 58,
      "f": "58-corporels-incorporels-consommables",
      "t": "Corporels, incorporels, consommables",
-     "d": 135,
+     "d": 146,
      "p": [
       4
      ],
@@ -257,7 +257,7 @@
      "n": 14,
      "f": "14-genre-espece-et-risques",
      "t": "Genre, espèce et risques",
-     "d": 109,
+     "d": 118,
      "p": [
       4
      ],
@@ -267,7 +267,7 @@
      "n": 13,
      "f": "13-meuble-ou-immeuble",
      "t": "Meuble ou immeuble ?",
-     "d": 109,
+     "d": 118,
      "p": [
       4
      ],
@@ -277,7 +277,7 @@
      "n": 59,
      "f": "59-meuble-ou-immeuble-ce-que-ca-change",
      "t": "Meuble ou immeuble : ce que ça change",
-     "d": 122,
+     "d": 133,
      "p": [
       4
      ],
@@ -292,13 +292,13 @@
       4
      ],
      "r": "p. 2 à 4 (partie 3) et p. 14 à 16 (partie 4)",
-     "d": 190
+     "d": 207
     },
     {
      "n": 52,
      "f": "52-universalites-et-hors-commerce",
      "t": "Universalités et biens hors commerce",
-     "d": 144,
+     "d": 156,
      "p": [
       4
      ],
@@ -308,7 +308,7 @@
      "n": 15,
      "f": "15-copropriete",
      "t": "La copropriété",
-     "d": 110,
+     "d": 120,
      "p": [
       4
      ],
@@ -319,7 +319,7 @@
      "f": "35-schema-les-9-droits-reels",
      "t": "Schéma : les 9 droits réels",
      "s": "Droits réels et possession",
-     "d": 88,
+     "d": 96,
      "p": [
       4
      ],
@@ -329,7 +329,7 @@
      "n": 16,
      "f": "16-possession-detention",
      "t": "Possession et détention",
-     "d": 92,
+     "d": 100,
      "p": [
       4
      ],
@@ -341,7 +341,7 @@
      "t": "Possession : effets et présomptions",
      "c": 1,
      "nt": "saute la jonction des possessions",
-     "d": 151,
+     "d": 164,
      "p": [
       4
      ],
@@ -357,7 +357,7 @@
      "f": "17-propriete-et-ses-limites",
      "t": "La propriété et ses limites",
      "s": "Être et devenir propriétaire",
-     "d": 119,
+     "d": 129,
      "p": [
       5
      ],
@@ -369,7 +369,7 @@
      "t": "Modes dérivés et originaires",
      "c": 1,
      "nt": "à comprendre seulement, pas à apprendre",
-     "d": 132,
+     "d": 144,
      "p": [
       5
      ],
@@ -380,7 +380,7 @@
      "f": "18-tresor-et-occupation",
      "t": "Trésor et occupation",
      "c": 2,
-     "d": 110,
+     "d": 119,
      "p": [
       5
      ],
@@ -392,7 +392,7 @@
      "t": "La prescription acquisitive",
      "c": 1,
      "nt": "saute l’interruption et la suspension",
-     "d": 110,
+     "d": 119,
      "p": [
       5
      ],
@@ -403,7 +403,7 @@
      "f": "62-prescription-extinctive",
      "t": "La prescription extinctive",
      "c": 2,
-     "d": 148,
+     "d": 161,
      "p": [
       5
      ],
@@ -413,7 +413,7 @@
      "n": 20,
      "f": "20-accession",
      "t": "L’accession",
-     "d": 108,
+     "d": 117,
      "p": [
       5
      ],
@@ -426,7 +426,7 @@
      "s": "Perdre, protéger, mémoriser",
      "c": 1,
      "nt": "l’extinction est à connaître ; spécification et fruits, à comprendre",
-     "d": 134,
+     "d": 146,
      "p": [
       5
      ],
@@ -437,7 +437,7 @@
      "f": "64-revendication-et-mise-en-demeure",
      "t": "Revendication et mise en demeure",
      "c": 2,
-     "d": 148,
+     "d": 161,
      "p": [
       5
      ],
@@ -447,7 +447,7 @@
      "n": 39,
      "f": "39-astuces-memo-les-biens",
      "t": "Astuces mémo : les biens",
-     "d": 76,
+     "d": 82,
      "p": [
       3,
       4,
@@ -464,7 +464,7 @@
      "f": "36-schema-le-demembrement",
      "t": "Schéma : le démembrement",
      "s": "L’usufruit",
-     "d": 77,
+     "d": 84,
      "p": [
       6
      ],
@@ -476,7 +476,7 @@
      "t": "L’usufruit",
      "c": 1,
      "nt": "saute les causes de fin autres que décès, terme, consolidation",
-     "d": 126,
+     "d": 137,
      "p": [
       6
      ],
@@ -486,7 +486,7 @@
      "n": 43,
      "f": "43-usufruit-en-detail",
      "t": "L’usufruit en détail",
-     "d": 150,
+     "d": 163,
      "p": [
       6
      ],
@@ -498,7 +498,7 @@
      "t": "Usufruit : cas particuliers",
      "c": 1,
      "nt": "saute le quasi-usufruit et les actions",
-     "d": 155,
+     "d": 169,
      "p": [
       6
      ],
@@ -509,7 +509,7 @@
      "f": "22-servitudes",
      "t": "Les servitudes",
      "s": "Servitudes, superficie et emphytéose",
-     "d": 113,
+     "d": 123,
      "p": [
       6
      ],
@@ -521,7 +521,7 @@
      "t": "Servitudes : classification et régime",
      "c": 1,
      "nt": "saute les actions",
-     "d": 163,
+     "d": 177,
      "p": [
       6
      ],
@@ -531,7 +531,7 @@
      "n": 23,
      "f": "23-superficie-emphyteose",
      "t": "Superficie et emphytéose",
-     "d": 111,
+     "d": 120,
      "p": [
       6
      ],
@@ -542,7 +542,7 @@
      "f": "24-concours-et-privileges",
      "t": "Concours et privilèges",
      "s": "Les sûretés réelles",
-     "d": 113,
+     "d": 123,
      "p": [
       6
      ],
@@ -552,7 +552,7 @@
      "n": 67,
      "f": "67-gage-et-hypotheque-en-detail",
      "t": "Gage et hypothèque en détail",
-     "d": 159,
+     "d": 173,
      "p": [
       6
      ],
@@ -568,7 +568,7 @@
      "f": "25-obligations",
      "t": "Les obligations",
      "s": "Obligations et types de contrats",
-     "d": 116,
+     "d": 126,
      "p": [
       7
      ],
@@ -580,7 +580,7 @@
      "t": "Les types de contrats",
      "c": 1,
      "nt": "saute onéreux/gratuit, successifs, civils/commerciaux et principaux/accessoires",
-     "d": 122,
+     "d": 133,
      "p": [
       7
      ],
@@ -590,7 +590,7 @@
      "n": 44,
      "f": "44-formalites-et-article-8-9",
      "t": "Formalités et article 8.9",
-     "d": 154,
+     "d": 167,
      "p": [
       7
      ],
@@ -602,7 +602,7 @@
      "t": "Contrats successifs et intuitu personae",
      "c": 1,
      "nt": "saute instantané/successif, garde intuitu personae",
-     "d": 146,
+     "d": 158,
      "p": [
       7
      ],
@@ -613,7 +613,7 @@
      "f": "68-autres-classifications-des-contrats",
      "t": "Autres classifications des contrats",
      "c": 2,
-     "d": 148,
+     "d": 161,
      "p": [
       7
      ],
@@ -624,7 +624,7 @@
      "f": "46-autonomie-et-convention-loi",
      "t": "Autonomie de la volonté et convention-loi",
      "s": "Les principes du contrat",
-     "d": 137,
+     "d": 149,
      "p": [
       7
      ],
@@ -636,7 +636,7 @@
      "t": "Relativité et opposabilité",
      "c": 1,
      "nt": "garde la relativité et la bonne foi ; simulation et action paulienne, à survoler",
-     "d": 160,
+     "d": 174,
      "p": [
       7
      ],
@@ -649,7 +649,7 @@
      "s": "Former un contrat valable",
      "c": 1,
      "nt": "saute la lésion",
-     "d": 128,
+     "d": 139,
      "p": [
       7
      ],
@@ -661,7 +661,7 @@
      "t": "Consentement, capacité, simulation",
      "c": 1,
      "nt": "saute l’abus de circonstances",
-     "d": 150,
+     "d": 163,
      "p": [
       7
      ],
@@ -671,7 +671,7 @@
      "n": 28,
      "f": "28-dol",
      "t": "Le dol",
-     "d": 106,
+     "d": 115,
      "p": [
       7
      ],
@@ -681,7 +681,7 @@
      "n": 48,
      "f": "48-objet-et-cause",
      "t": "Objet et cause",
-     "d": 139,
+     "d": 151,
      "p": [
       7
      ],
@@ -693,7 +693,7 @@
      "t": "Nullité absolue ou relative",
      "c": 1,
      "nt": "saute le délai pour agir",
-     "d": 111,
+     "d": 121,
      "p": [
       7
      ],
@@ -704,7 +704,7 @@
      "f": "30-offre-acceptation-promesse",
      "t": "Offre, acceptation, promesse",
      "c": 2,
-     "d": 116,
+     "d": 126,
      "p": [
       7
      ],
@@ -715,7 +715,7 @@
      "f": "49-duree-du-contrat",
      "t": "La durée du contrat",
      "s": "La vie du contrat",
-     "d": 142,
+     "d": 155,
      "p": [
       7
      ],
@@ -727,7 +727,7 @@
      "t": "L’inexécution",
      "c": 1,
      "nt": "saute le recours au juge",
-     "d": 125,
+     "d": 136,
      "p": [
       7
      ],
@@ -739,7 +739,7 @@
      "t": "Remèdes et clauses",
      "c": 1,
      "nt": "garde seulement l’exception d’inexécution anticipée",
-     "d": 152,
+     "d": 166,
      "p": [
       7
      ],
@@ -751,7 +751,7 @@
      "t": "La force majeure",
      "c": 1,
      "nt": "à survoler, les notes disent « à vérifier »",
-     "d": 103,
+     "d": 112,
      "p": [
       7
      ],
@@ -761,7 +761,7 @@
      "n": 50,
      "f": "50-dissolution-ex-tunc-ex-nunc",
      "t": "Dissolution ex tunc ou ex nunc",
-     "d": 137,
+     "d": 149,
      "p": [
       7
      ],
@@ -772,7 +772,7 @@
      "f": "33-la-vente",
      "t": "La vente",
      "s": "Contrats spéciaux et mémo",
-     "d": 115,
+     "d": 125,
      "p": [
       7
      ],
@@ -783,7 +783,7 @@
      "f": "71-echange-et-services",
      "t": "L’échange et les services",
      "c": 2,
-     "d": 135,
+     "d": 147,
      "p": [
       7
      ],
@@ -795,7 +795,7 @@
      "t": "Prêt et dépôt",
      "c": 1,
      "nt": "saute le dépôt",
-     "d": 123,
+     "d": 134,
      "p": [
       7
      ],
@@ -806,7 +806,7 @@
      "f": "72-les-depots-speciaux",
      "t": "Les dépôts spéciaux",
      "c": 2,
-     "d": 139,
+     "d": 151,
      "p": [
       7
      ],
@@ -817,7 +817,7 @@
      "f": "73-mandat-et-cautionnement",
      "t": "Mandat et cautionnement",
      "c": 2,
-     "d": 131,
+     "d": 143,
      "p": [
       7
      ],
@@ -828,7 +828,7 @@
      "f": "74-affacturage-franchise-leasing",
      "t": "Affacturage, franchise, leasing",
      "c": 2,
-     "d": 152,
+     "d": 166,
      "p": [
       7
      ],
@@ -840,7 +840,7 @@
      "t": "Astuces mémo : contrats et preuve",
      "c": 1,
      "nt": "saute l’astuce sur la lésion",
-     "d": 71,
+     "d": 77,
      "p": [
       2,
       7

@@ -202,7 +202,7 @@ def son(source, cible, images):
     voix = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-i', '-', '-af', f'atempo={ALLURE}', '-f', 'f32le', '-'], input=voix.tobytes(), capture_output=True, check=True).stdout, np.float32)
     n = round(images / 30 / ALLURE * SR); x = np.zeros(n, np.float32); x[:min(n, len(voix))] = voix[:n]
     m = musique.boucle(); t = np.arange(n) / SR; x += m[np.arange(n) % len(m)] * NIVEAU * np.minimum(1, t / 1.5) * np.minimum(1, (n / SR - t) / 2.5)
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-i', '-', '-c:a', 'aac', '-b:a', '80k', cible], input=x.astype(np.float32).tobytes(), check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-i', '-', '-c:a', 'aac', '-b:a', '64k', cible], input=x.astype(np.float32).tobytes(), check=True)
 
 
 # ---------------------------------------------------------------- vidéo entière
