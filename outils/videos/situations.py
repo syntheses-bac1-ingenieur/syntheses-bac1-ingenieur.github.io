@@ -1,23 +1,24 @@
 """Ajoute aux vidéos de droit une scène « Mise en situation » de 26,7 s, juste avant le quiz :
     python3 outils/videos/situations.py <voix fr_FR-siwis-medium.onnx> [numéros…]
-Sans numéro : toutes les vidéos de situations.json. Demande ffmpeg, numpy, Pillow et piper-tts ; compter cinq minutes par vidéo.
+Sans numéro : toutes les vidéos de situations.json. Demande ffmpeg, numpy, Pillow et piper-tts ; compter dix minutes par vidéo.
 La voix se télécharge sur https://huggingface.co/rhasspy/piper-voices (fr/fr_FR/siwis/medium).
 
 situations.json — numéro : [image de la coupe, titre, cas, cas, cas] ; cas : [icône, situation, verdict, ton, situation dite, réponse dite].
 Part toujours de la vidéo d'origine, relue dans l'historique git : on peut donc relancer après avoir corrigé un texte.
-Écrit videos/droit/<nom>.mp4 et <nom>-pc.mp4, met à jour les durées de site/videos.json ; relancer ensuite outils/build.mjs.
+La scène est dessinée dans l'ancienne mise en page, puis habillage.py refait l'image et le son de toute la vidéo.
+Écrit videos/droit/<nom>.mp4 et <nom>-pc.mp4, leurs affiches, met à jour les durées de site/videos.json ; relancer ensuite outils/build.mjs.
 Une seule exécution à la fois : deux en même temps écraseraient les durées l'une de l'autre.
 
 800 images = 26,667 s = 3 boucles exactes de la musique : image et son restent calés après l'insertion.
 """
-import json, os, shutil, subprocess, sys, tempfile
+import json, os, subprocess, sys, tempfile
 from concurrent.futures import ProcessPoolExecutor, as_completed
-import pc
+import habillage
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 ORIGINE = {'51': '8bfdc7d'}               # état du dépôt où la vidéo est encore sans mise en situation ; 061b8a6 pour toutes les autres
-ICI, VID, CREME, ROSE, ENCRE = pc.ICI, pc.VID, pc.FOND, pc.ROSE, pc.ENCRE
+ICI, CREME, ROSE, ENCRE = habillage.ICI, habillage.CREME, habillage.ROSE, (36, 20, 66)
 N, SR, PAR = 800, 44100, 1470            # images ajoutées, son, échantillons par image
 L, H, Y0, Y1 = 720, 1280, 185, 925       # vidéo, et bande redessinée (entre l'en-tête et le personnage)
 K = 3                                    # suréchantillonnage des dessins
@@ -73,7 +74,7 @@ def boite(d, x0, y0, x1, y1, r, couleur): d.rounded_rectangle([round(v * K) for 
 def titre(texte, accent):
     """un mot entre astérisques prend la couleur de la vidéo ; renvoie le calque et sa hauteur"""
     f = police('Bold', 56); mots = iter(insecables(texte).split(' ')); vif = False
-    lignes = [' '.join(next(mots) for _ in l.split(' ')) for l in pc.coupe(insecables(texte).replace('*', ''), f, 626 * K)]; assert len(lignes) <= 2, texte
+    lignes = [' '.join(next(mots) for _ in l.split(' ')) for l in habillage.coupe(insecables(texte).replace('*', ''), f, 626 * K)]; assert len(lignes) <= 2, texte
     def dessine(im, d):
         nonlocal vif
         for i, l in enumerate(lignes):
@@ -99,7 +100,7 @@ def pastille(texte, couleur, ton):
 
 def carte(icone, texte):
     for px in (26, 24.5, 23):
-        f = police('SemiBold', px); lignes = pc.coupe(insecables(texte), f, 503 * K)
+        f = police('SemiBold', px); lignes = habillage.coupe(insecables(texte), f, 503 * K)
         if len(lignes) <= 2: break
     assert len(lignes) <= 2, texte
     h = 76 + 33 * len(lignes)
@@ -124,9 +125,9 @@ def sous_titres(texte):
     """découpe une phrase en légendes de deux lignes au plus, de préférence après une ponctuation"""
     f = police('Bold', 29.33); m = insecables(texte).split(' '); B = [(0, [])] + [None] * len(m)
     for j in range(1, len(m) + 1):
-        B[j] = min((B[i][0] + (len(t) - 27) ** 2 / 120 + (t[-1] not in ',:;.?!') * 1.5, B[i][1] + [t]) for i in range(j) if B[i] for t in [' '.join(m[i:j])] if len(t) < 44 and len(pc.coupe(t, f, 372 * K)) <= 2)
+        B[j] = min((B[i][0] + (len(t) - 27) ** 2 / 120 + (t[-1] not in ',:;.?!') * 1.5, B[i][1] + [t]) for i in range(j) if B[i] for t in [' '.join(m[i:j])] if len(t) < 44 and len(habillage.coupe(t, f, 372 * K)) <= 2)
     def image(t):
-        l = pc.coupe(t, f, 372 * K)
+        l = habillage.coupe(t, f, 372 * K)
         return calque(400, 80, lambda im, d: [d.text((200 * K, (39 + 35.2 * (i - (len(l) - 1) / 2)) * K), x, font=f, fill=ENCRE, anchor='mm') for i, x in enumerate(l)])
     return [(len(t), image(t)) for t in B[-1][1]]
 
@@ -189,8 +190,7 @@ def bouche(f, tete, h):
 
 
 def scene(avant, coupe, accent, texte, cas, T, son):
-    """les 800 images ajoutées ; avant : les 400 images qui précèdent la coupe, rejouées à l'envers puis à l'endroit.
-    Renvoie pour chacune : l'image verticale, l'image pour la version PC (sans disque rose derrière les cartes), l'instant des disques."""
+    """les 800 images ajoutées ; avant : les 400 images qui précèdent la coupe, rejouées à l'envers puis à l'endroit"""
     fixe = calque(police('Bold', 24).getlength('Mise en situation') / K + 30, 47, lambda im, d: (boite(d, 0, 0, im.width / K, 47, 8, accent + (255,)), d.text((15 * K, 23.5 * K), 'Mise en situation', font=police('Bold', 24), fill=(255, 255, 255), anchor='lm')))
     grand, ht = titre(texte, accent); C = [carte(c[0], c[1]) for c in cas]; P = [pastille(c[2], TON.get(c[3], accent), c[3]) for c in cas]; doute = pastille('?', (176, 168, 182), '')
     total = 47 + 10 + ht + 22 + sum(h for _, h in C) + 40; y = round(557 - total / 2); assert y > 195 and y + total < 915, texte
@@ -202,44 +202,39 @@ def scene(avant, coupe, accent, texte, cas, T, son):
         for l, im in S: LEG.append((round(q), im)); q += (b - a) * l / n
     tete = tetes([f[940:1140, :260] for f in avant]); r = np.pad(son, (735, 735)); ouvert = np.interp([np.sqrt((r[k * PAR:(k + 1) * PAR] ** 2).mean()) for k in range(N)], VOLUME, OUVERT)
     for k in range(N):
-        j = 399 - k if k < 400 else k - 400; t = (coupe - 400 + j) / 30; f = avant[j].copy(); sortie = min(1, (N - .5 - k) / 9); V = []
-        for rose in (True, False):
-            z = np.empty((Y1 - Y0, L, 3), np.float32); z[:] = CREME; rond(z, 673.3 + 26.667 * np.sin(.35 * t + 2), 433.33 + 24 * np.cos(.30 * t + 1), 152, (254, 218, 140))
-            if rose: rond(z, 60 + 26.667 * np.sin(.35 * t), 993.333 + 24 * np.cos(.30 * t), 206.67, ROSE)
-            nu = z.copy() if sortie < 1 else None
-            if k >= 3: surgit(z, fixe, 47, yt - 57 - Y0, k - 2, 7, .5)
-            if k >= 5: e = glisse(k - 4, 14); pose(z, grand, 47, round(yt + 10 * (1 - e)) - Y0, e)
-            for i, (c, h) in enumerate(C):
-                d = k - round(T[2 * i][0]) + 3
-                if d < 1: continue
-                e = glisse(d, 14); dx = round(-40 * (1 - e)); pose(z, c, 47 + dx, Yc[i] - Y0, e); q = k - round(T[2 * i + 1][0]) + 1
-                if q < 1: pose(z, doute, 152 + dx, Yc[i] + h - 54 - Y0, e)
-                else: surgit(z, P[i], 152, Yc[i] + h - 54 - Y0, q, 9, .3)
-            if nu is not None: z = nu + sortie * (z - nu)
-            V.append(z)
+        j = 399 - k if k < 400 else k - 400; t = (coupe - 400 + j) / 30; f = avant[j].copy(); sortie = min(1, (N - .5 - k) / 9)
+        z = np.empty((Y1 - Y0, L, 3), np.float32); z[:] = CREME; rond(z, 673.3 + 26.667 * np.sin(.35 * t + 2), 433.33 + 24 * np.cos(.30 * t + 1), 152, (254, 218, 140))
+        rond(z, 60 + 26.667 * np.sin(.35 * t), 993.333 + 24 * np.cos(.30 * t), 206.67, ROSE)
+        nu = z.copy() if sortie < 1 else None
+        if k >= 3: surgit(z, fixe, 47, yt - 57 - Y0, k - 2, 7, .5)
+        if k >= 5: e = glisse(k - 4, 14); pose(z, grand, 47, round(yt + 10 * (1 - e)) - Y0, e)
+        for i, (c, h) in enumerate(C):
+            d = k - round(T[2 * i][0]) + 3
+            if d < 1: continue
+            e = glisse(d, 14); dx = round(-40 * (1 - e)); pose(z, c, 47 + dx, Yc[i] - Y0, e); q = k - round(T[2 * i + 1][0]) + 1
+            if q < 1: pose(z, doute, 152 + dx, Yc[i] + h - 54 - Y0, e)
+            else: surgit(z, P[i], 152, Yc[i] + h - 54 - Y0, q, 9, .3)
+        if nu is not None: z = nu + sortie * (z - nu)
         # bulle : toujours redessinée quand l'image d'origine en a une, et dès la quatrième image
         q = f[1000:1090, 300:660].min(2)
         if 4 <= k < N - 8 or (q > 250).mean() > .3:
             b = f[965:1130].astype(np.float32); pose(b, B, 255, 5); i = max([i for i, (a, _) in enumerate(LEG) if a <= k], default=None)
             if i is not None: pose(b, LEG[i][1], 279, 41, min(1, (k - LEG[i][0] + 1) / 6))
             f[965:1130] = b + .5
-        bouche(f, tete[j], ouvert[k]); g = f.copy()
-        for v, z in zip((f, g), V): v[Y0:Y1] = np.clip(z + .5, 0, 255)
-        yield f, g, t
+        bouche(f, tete[j], ouvert[k]); f[Y0:Y1] = np.clip(z + .5, 0, 255); yield f
 
 
 # ---------------------------------------------------------------- vidéo entière
 
-SORTIE = ['-vf', 'scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=%s', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-c:v', 'libx264', '-threads', '1']
+def ecrire(cible, son):
+    """copie de travail, presque sans perte : habillage.py la relit"""
+    return subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{L}x{H}', '-r', '30', '-i', '-', '-i', son, '-map', '0:v', '-map', '1:a', '-c:a', 'copy',
+                             '-vf', 'scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv444p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
+                             '-c:v', 'libx264', '-threads', '1', '-preset', 'ultrafast', '-crf', '8', cible], stdin=subprocess.PIPE)
 
 
-def ecrire(cible, son, format, *reglages):
-    sortie = [x % format if '%s' in x else x for x in SORTIE]
-    return subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{L}x{H}', '-r', '30', '-i', '-', '-i', son, '-map', '0:v', '-map', '1:a', '-c:a', 'copy', *sortie, *reglages, '-movflags', '+faststart', cible], stdin=subprocess.PIPE)
-
-
-def monter(nom, titre_video, donnees, modele, travail):
-    coupe, texte, *cas = donnees; t = f'{travail}/{nom}'; source = t + '-origine.mp4'
+def monter(v, donnees, modele, travail):
+    coupe, texte, *cas = donnees; nom = v['f']; t = f'{travail}/{nom}'; source = t + '-origine.mp4'
     with open(source, 'wb') as s: subprocess.run(['git', '-C', ICI, 'show', f'{ORIGINE.get(nom[:2], "061b8a6")}:videos/droit/{nom}.mp4'], stdout=s, check=True)
     from piper_tts import PiperVoice
     x, T, debit = parole(PiperVoice.load(modele), cas)
@@ -250,26 +245,22 @@ def monter(nom, titre_video, donnees, modele, travail):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-i', '-', '-c:a', 'aac', '-b:a', '80k', t + '.m4a'], input=son.astype(np.float32).tobytes(), check=True)
 
     lire = subprocess.Popen(['ffmpeg', '-v', 'error', '-threads', '1', '-i', source, '-vf', 'scale=flags=accurate_rnd+full_chroma_int,format=rgb24', '-fps_mode', 'passthrough', '-f', 'rawvideo', '-'], stdout=subprocess.PIPE)
-    vertical = ecrire(t + '.mp4', t + '.m4a', 'yuv420p', '-preset', 'medium', '-tune', 'animation', '-crf', '26', '-g', '250')
-    maitre = ecrire(t + '-maitre.mp4', t + '.m4a', 'yuv444p', '-preset', 'ultrafast', '-crf', '8')          # sert de source à la version PC
+    maitre = ecrire(t + '-maitre.mp4', t + '.m4a')
     total = N + int(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=nb_frames', '-of', 'csv=p=0', source], capture_output=True, text=True).stdout)
-    avant, instants, n = [], [], 0; x0, accent = reperes(source, coupe)
-    def emet(instant, *images):
-        for i in images: barre(i, x0, len(instants) / total, accent)
-        vertical.stdin.write(images[0].tobytes()); maitre.stdin.write(images[-1].tobytes()); instants.append(instant)
+    avant, emises, n = [], 0, 0; x0, accent = reperes(source, coupe)
+    def emet(i):
+        nonlocal emises; barre(i, x0, emises / total, accent); maitre.stdin.write(i.tobytes()); emises += 1
     while len(b := lire.stdout.read(L * H * 3)) == L * H * 3:
         if n == coupe:
-            for f, g, instant in scene(avant, coupe, accent, texte, cas, T, x): emet((instant, True), f, g)
+            for f in scene(avant, coupe, accent, texte, cas, T, x): emet(f)
             avant.clear()
         f = np.frombuffer(bytearray(b), np.uint8).reshape(H, L, 3)
         if coupe - 400 <= n < coupe: avant.append(f.copy())
-        emet((n / 30, False), f); n += 1
-    assert lire.wait() == 0 and len(instants) == total, nom
-    for p in (vertical, maitre): p.stdin.close(); assert p.wait() == 0, nom
-    pc.convertir(t + '-maitre.mp4', titre_video, t + '-pc.mp4', f'{VID}affiches/{nom}-pc.webp', instants.__getitem__)
-    for s in ('', '-pc'): shutil.move(f'{t}{s}.mp4', f'{VID}droit/{nom}{s}.mp4')
-    for s in ('-origine.mp4', '-maitre.mp4', '.m4a'): os.remove(t + s)
-    return nom, len(instants), f'débit {debit:.2f}'
+        emet(f); n += 1
+    assert lire.wait() == 0 and emises == total, nom
+    maitre.stdin.close(); assert maitre.wait() == 0, nom; os.remove(source)
+    d = habillage.habiller(t + '-maitre.mp4', v, coupe, travail); os.remove(t + '-maitre.mp4')
+    return nom, d, f'débit {debit:.2f}'
 
 
 def reperes(source, coupe):
@@ -281,9 +272,9 @@ def reperes(source, coupe):
 
 if __name__ == '__main__':
     modele, *choix = sys.argv[1:]; D = json.load(open(ICI + 'situations.json', encoding='utf-8')); fiche = ICI + '../site/videos.json'; S = json.load(open(fiche, encoding='utf-8'))
-    V = {v['f'][:2]: v for g in S['droit'] for v in g['i']}; travail = tempfile.mkdtemp()
-    with ProcessPoolExecutor() as e:
-        F = [e.submit(monter, V[n]['f'], V[n]['t'], D[n], os.path.abspath(modele), travail) for n in choix or D]
+    V = {v['f'][:2]: v for g in S['droit'] for v in g['i']}
+    with tempfile.TemporaryDirectory(dir=ICI + '../..', prefix='.habillage-') as travail, ProcessPoolExecutor() as e:
+        F = [e.submit(monter, V[n], D[n], os.path.abspath(modele), travail) for n in choix or D]
         for i, x in enumerate(as_completed(F), 1):
-            nom, images, debit = x.result(); V[nom[:2]]['d'] = round(images / 30); open(fiche, 'w', encoding='utf-8').write(json.dumps(S, ensure_ascii=False, indent=1))
-            print(f'{i}/{len(F)}', nom, images, 'images', debit, flush=True)
+            nom, d, debit = x.result(); V[nom[:2]]['d'] = d; open(fiche, 'w', encoding='utf-8').write(json.dumps(S, ensure_ascii=False, indent=1))
+            print(f'{i}/{len(F)}', nom, d, 's', debit, flush=True)

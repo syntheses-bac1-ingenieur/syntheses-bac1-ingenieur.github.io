@@ -2,7 +2,7 @@
 (() => {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const { L, O, M } = JSON.parse($('#liste').textContent), PAR = Object.fromEntries(L.map((v, i) => [v.id, i]));
-const H = document.documentElement, B = document.body, ecran = $('#ecran'), vd = $('#vd'), cadre = $('.cadre'), lire = $('.lire'), abs = $('.manque'), suite = $('#suite');
+const H = document.documentElement, B = document.body, ecran = $('#ecran'), vd = $('#vd'), cadre = $('.cadre'), lire = $('.lire'), abs = $('.manque'), suite = $('#suite'), poste = $('.poste'), marche = $('.marche'), pos = $('#pos'), vol = $('#vol'), son = $('.son');
 const lis = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, ecris = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 const large = matchMedia('(min-width:68rem)'), paysage = matchMedia('(min-width:68rem),(orientation:landscape),(hover:hover) and (pointer:fine)'), NB = '\u00a0';
 const lien = v => $('[data-v="' + v.id + '"]'), sansAccent = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’']/g, ' ');
@@ -44,36 +44,60 @@ const choisir = (i, o = {}) => {
   $$('.serie a[aria-current]').forEach(a => a.removeAttribute('aria-current')); lien(v).setAttribute('aria-current', 'true');
   if (!o.muet || !$('#v-' + v.k).hidden) onglet(v.k);
   if (change) {
-    vd.pause(); vd.controls = false; vd.removeAttribute('src'); vd.load(); B.classList.remove('joue'); ecran.classList.remove('charge');
+    vd.pause(); vd.removeAttribute('src'); vd.load(); B.classList.remove('joue'); ecran.classList.remove('charge');
     habiller();
     $('#vt').textContent = v.t; $('.meta').textContent = M[v.k][0] + (v.n ? ', vidéo ' + v.n : '') + (v.d ? ' · ' + duree(v.d) : '');
-    const c = v.k === 'droit' ? ['À étudier pour l’examen.', 'À étudier en partie' + NB + ': ' + (v.nt || '') + '.', 'Pas à l’examen.'][v.c || 0] : ''; $('.note').textContent = c;
+    const c = v.k === 'droit' ? ['À étudier pour l’examen.', 'À étudier en partie' + NB + ': ' + (v.nt || '') + '.', 'Pas à l’examen.'][v.c || 0] : ''; $('.note').textContent = c; $('.note').className = 'note x' + (v.c || 0);
     const r = $('.ref'); r.textContent = '';
     if (v.k === 'droit') { r.append('Syllabus, ' + (v.p.length > 1 ? 'parties ' + v.p.slice(0, -1).join(', ') + ' et ' + v.p.at(-1) : 'partie ' + v.p[0]) + (v.r ? NB + ': ' + v.r : '') + '. '); }
     const a = document.createElement('a'); a.href = v.g ? M[v.k][1] + (v.k === 'droit' ? '#c' : '#ch') + v.g : M[v.k][1]; a.textContent = v.k === 'droit' ? 'Relire la partie ' + v.g : v.k === 'micro' ? 'Relire le chapitre ' + v.g : 'Relire les temps'; r.append(a);
     ecran.classList.remove('passe'); void ecran.offsetWidth; if (!o.muet) ecran.classList.add('passe');
-    bornes();
+    bornes(); avancer();
   }
   const non = F && !F[v.f]; message(non ? 'absente' : '', O[v.k]); if (!non) lire.hidden = !!vd.getAttribute('src');
   if (!o.muet) { const s = lis('s-vus', {}); s.$ = v.id; ecris('s-vus', s); vus = s; if (large.matches) voir(lien(v)); }
 };
-const voir = a => { if (!a.offsetParent) return; const r = a.getBoundingClientRect(); if (r.top < 120 || r.bottom > innerHeight - 40) scrollTo({ top: scrollY + r.top - innerHeight * .4, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
+const voir = a => { const p = $('.programme'), r = a.getBoundingClientRect(), q = p.getBoundingClientRect(); if (r.height && (r.top < q.top + 70 || r.bottom > q.bottom - 20)) p.scrollTo({ top: p.scrollTop + r.top - q.top - q.height * .4, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
 // la position de départ voyage avec l'adresse (#t=) : elle ne peut pas s'appliquer à la vidéo suivante
 const mettre = (v, p) => { vd.src = '/videos/' + chemin(v) + (p ? '#t=' + p : ''); };
-const jouer = () => {
+const jouer = depart => {
   const v = L[cur]; if (!v || (F && !F[v.f])) return;
-  if (!vd.getAttribute('src')) { const p = vus[v.id]?.p; mettre(v, p > 8 && !(v.d && p > v.d - 12) ? p : 0); vd.defaultPlaybackRate = vd.playbackRate = +($('[name=vit]:checked').value); }
-  vd.controls = true; lire.hidden = true; ecran.classList.add('charge');
+  if (!vd.getAttribute('src')) { const p = depart ?? vus[v.id]?.p; mettre(v, p > 8 && !(v.d && p > v.d - 12) ? p : 0); vd.defaultPlaybackRate = vd.playbackRate = +($('[name=vit]:checked').value); }
+  lire.hidden = true; ecran.classList.add('charge');
+  if (large.matches && $('.pupitre').getBoundingClientRect().bottom > innerHeight) ecran.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
   vd.play().catch(e => { if (e.name === 'NotAllowedError') { ecran.classList.remove('charge'); lire.hidden = false; } });
   if ('mediaSession' in navigator) { navigator.mediaSession.metadata = new MediaMetadata({ title: v.t, artist: M[v.k][0], album: 'Synthèses de bac 1', artwork: [{ src: vd.poster, type: 'image/webp' }] }); for (const [n, d] of [['previoustrack', -1], ['nexttrack', 1]]) navigator.mediaSession.setActionHandler(n, () => pas(d)); }
 };
 const pas = d => { const i = voisin(d); if (i < 0) return; choisir(i); adresse(); jouer(); };
 const adresse = () => history.replaceState(history.state, '', '#' + L[cur].id);
-lire.addEventListener('click', jouer);
+lire.addEventListener('click', () => jouer());
+
+/* ---------- commandes ---------- */
+const court = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'), jauge = (e, x) => { e.value = x; e.style.setProperty('--p', (e.value - e.min) / (e.max - e.min) || 0); };
+const avancer = () => { const d = vd.duration || L[cur].d || 0, t = vd.getAttribute('src') ? vd.currentTime : 0; pos.max = d || 100; jauge(pos, t); pos.setAttribute('aria-valuetext', court(t) + ' sur ' + court(d)); $('.ici').textContent = court(t); $('.fin').textContent = court(d); };
+const basculer = () => { if (vd.paused) jouer(); else vd.pause(); }, sauter = s => { if (vd.duration) { vd.currentTime = Math.min(vd.duration - .1, Math.max(0, vd.currentTime + s)); avancer(); } };
+const taire = () => { son.setAttribute('aria-pressed', vd.muted); jauge(vol, vd.muted ? 0 : vd.volume); };
+// l'iPhone n'agrandit que la vidéo elle-même, avec ses propres commandes
+const agrandir = () => document.fullscreenElement ? document.exitFullscreen() : poste.requestFullscreen ? poste.requestFullscreen().catch(() => {}) : vd.webkitEnterFullscreen?.();
+marche.addEventListener('click', basculer); vd.addEventListener('click', basculer); vd.addEventListener('dblclick', agrandir); $('.plein').addEventListener('click', agrandir);
+$$('.saut').forEach(b => b.addEventListener('click', () => sauter(+b.dataset.saut)));
+pos.addEventListener('input', () => { if (vd.duration) { vd.currentTime = +pos.value; avancer(); } else jauge(pos, pos.value); });
+pos.addEventListener('change', () => { if (!vd.getAttribute('src')) jouer(+pos.value); });
+for (const n of ['timeupdate', 'durationchange', 'emptied']) vd.addEventListener(n, () => { if (cur >= 0) avancer(); });
+vol.addEventListener('input', () => { vd.volume = +vol.value; vd.muted = !+vol.value; }); son.addEventListener('click', () => { vd.muted = !vd.muted; if (!vd.muted && !vd.volume) vd.volume = 1; });
+vd.addEventListener('volumechange', () => { taire(); ecris('s-vol', vd.volume); }); vd.volume = Math.min(1, Math.max(0, +lis('s-vol', 1) || 0)) || 1; taire();
+vd.addEventListener('waiting', () => ecran.classList.add('charge'));
+for (const [n, t] of [['play', 'Pause'], ['pause', 'Lire']]) vd.addEventListener(n, () => marche.setAttribute('aria-label', t));
+// clavier : espace, flèches, F et M, sauf quand un bouton, un lien ou un champ a la main
+addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || !vd.getAttribute('src') || e.target.closest?.('a,button,input,textarea,select,dialog')) return;
+  const f = { ' ': basculer, k: basculer, ArrowLeft: () => sauter(-5), ArrowRight: () => sauter(5), f: agrandir, m: () => son.click() }[e.key]; if (f) { e.preventDefault(); f(); }
+});
+
 vd.addEventListener('play', () => { if (!vus.$) choisir(cur); });
 vd.addEventListener('playing', () => { B.classList.add('joue'); ecran.classList.remove('charge'); });
 vd.addEventListener('pause', () => B.classList.remove('joue'));
-vd.addEventListener('error', () => { if (vd.getAttribute('src')) { ecran.classList.remove('charge'); vd.removeAttribute('src'); vd.controls = false; message('erreur'); lire.hidden = false; } });
+vd.addEventListener('error', () => { if (vd.getAttribute('src')) { ecran.classList.remove('charge'); vd.removeAttribute('src'); message('erreur'); lire.hidden = false; } });
 const noter = (id, x) => { const s = lis('s-vus', {}); s[id] = { ...s[id], ...x }; ecris('s-vus', s); vus = s; peindre(); };
 let der = 0; vd.addEventListener('timeupdate', () => { const v = L[cur]; if (!v || !vd.duration || Math.abs(vd.currentTime - der) < 5) return; der = vd.currentTime; noter(v.id, vd.currentTime / vd.duration > .9 ? { v: 1, p: 0 } : { p: Math.round(vd.currentTime) }); });
 vd.addEventListener('ended', () => { noter(L[cur].id, { v: 1, p: 0 }); if (!suite.checked) { return; } const i = voisin(1, v => !F || F[v.f]); if (i >= 0) { choisir(i); adresse(); jouer(); } });

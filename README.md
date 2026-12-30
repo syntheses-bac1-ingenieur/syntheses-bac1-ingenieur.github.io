@@ -8,7 +8,7 @@ Douze synthèses interactives (comptabilité, mathématiques, microéconomie, st
 
 Ouvrir le sous-dossier voulu de `videos/`, puis **Add file → Upload files**, déposer un fichier `.mp4` du même nom (25 Mo au plus par cette voie) et valider avec **Commit changes**. Si un fichier manque, la page Vidéos renvoie vers la page d'origine de la vidéo.
 
-Le droit civil et l'anglais existent en deux formats : `<nom>.mp4`, vertical, pour un téléphone tenu droit, et `<nom>-pc.mp4`, 16:9, pour les autres écrans. Le second se fabrique à partir du premier et se refait après chaque remplacement, en nommant la vidéo : `python3 outils/videos/pc.py 51` (droit) ou `python3 outils/videos/anglais.py futur` (anglais), puis `node outils/build.mjs`.
+Le droit civil et l'anglais existent en deux formats : `<nom>.mp4`, vertical, pour un téléphone tenu droit, et `<nom>-pc.mp4`, 16:9, pour les autres écrans. Après chaque remplacement, lancer le script de la matière en nommant la vidéo : `python3 outils/videos/habillage.py 51` (droit : refait les deux formats, la voix et la musique à partir d'une vidéo dans l'ancienne mise en page) ou `python3 outils/videos/anglais.py futur` (anglais : fabrique le format 16:9), puis `node outils/build.mjs`.
 
 GitHub limite le site publié à 1 Go. Les vidéos en occupent presque tout : vérifier la taille de `videos/` avant d'en ajouter.
 
