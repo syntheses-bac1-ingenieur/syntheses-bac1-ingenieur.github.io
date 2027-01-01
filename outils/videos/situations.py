@@ -7,6 +7,7 @@ situations.json — numéro : [image de la coupe, titre, cas, cas, cas] ; cas : 
 Part toujours de la vidéo d'origine, relue dans l'historique git : on peut donc relancer après avoir corrigé un texte.
 La scène est dessinée dans l'ancienne mise en page, puis habillage.py refait l'image et le son de toute la vidéo.
 Écrit videos/droit/<nom>.mp4 et <nom>-pc.mp4, leurs affiches, met à jour les durées de site/videos.json ; relancer ensuite outils/build.mjs.
+Ensuite, quiz.py pour les vidéos de quiz.json.
 Une seule exécution à la fois : deux en même temps écraseraient les durées l'une de l'autre.
 
 800 images = 26,667 s = 3 boucles exactes de la musique : image et son restent calés après l'insertion.
@@ -121,15 +122,17 @@ def bulle():
     return calque(445, 155, dessine)
 
 
+def legende(t):
+    f = police('Bold', 29.33); l = habillage.coupe(t, f, 372 * K)
+    return calque(400, 80, lambda im, d: [d.text((200 * K, (39 + 35.2 * (i - (len(l) - 1) / 2)) * K), x, font=f, fill=ENCRE, anchor='mm') for i, x in enumerate(l)])
+
+
 def sous_titres(texte):
     """découpe une phrase en légendes de deux lignes au plus, de préférence après une ponctuation"""
     f = police('Bold', 29.33); m = insecables(texte).split(' '); B = [(0, [])] + [None] * len(m)
     for j in range(1, len(m) + 1):
         B[j] = min((B[i][0] + (len(t) - 27) ** 2 / 120 + (t[-1] not in ',:;.?!') * 1.5, B[i][1] + [t]) for i in range(j) if B[i] for t in [' '.join(m[i:j])] if len(t) < 44 and len(habillage.coupe(t, f, 372 * K)) <= 2)
-    def image(t):
-        l = habillage.coupe(t, f, 372 * K)
-        return calque(400, 80, lambda im, d: [d.text((200 * K, (39 + 35.2 * (i - (len(l) - 1) / 2)) * K), x, font=f, fill=ENCRE, anchor='mm') for i, x in enumerate(l)])
-    return [(len(t), image(t)) for t in B[-1][1]]
+    return [(len(t), legende(t)) for t in B[-1][1]]
 
 
 # ---------------------------------------------------------------- image par image

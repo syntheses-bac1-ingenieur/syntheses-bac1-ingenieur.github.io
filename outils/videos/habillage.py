@@ -5,6 +5,7 @@ Part de la vidéo verticale d'avant l'habillage : celle de videos/droit/ si elle
 - Image : fond uni à la place des disques, titre et renvoi au syllabus repris de site/videos.json, présentatrice en toge, sa bulle à côté d'elle.
 - Son : l'ancienne musique est soustraite (même boucle, même calage), la voix ralentie sans changer de hauteur, puis musique.py ajoutée bien plus bas.
 Écrit videos/droit/<nom>.mp4 (720 x 1280), <nom>-pc.mp4 (1280 x 720) et leurs affiches, met à jour les durées de site/videos.json ; relancer ensuite outils/build.mjs.
+Ensuite, quiz.py pour les vidéos de quiz.json : sans lui, leur bonne réponse revient en B.
 Une seule exécution à la fois : deux en même temps écraseraient les durées l'une de l'autre.
 """
 import json, os, subprocess, sys, tempfile
@@ -171,7 +172,7 @@ def pointe():
 POINTE = pointe()
 
 
-def compose(f, t, V, P, scene, toge):
+def compose(f, t, V, P, scene, toge, rangs=None):
     """les deux images, verticale et PC"""
     v, p = V.copy(), P.copy(); b = bulle(f)
     # le chronomètre du quiz déborde sur l'ancienne ligne « Syllabus » : sa moitié droite est libre, l'autre est son reflet
@@ -182,6 +183,7 @@ def compose(f, t, V, P, scene, toge):
         elle[985 - Y1:1105 - Y1, 273:684] = f[985:1105, 273:684]; elle[1010 - Y1:1052 - Y1, 273:284] = 255    # sous-titre intact
         o = elle[1112 - Y1:SOUS - Y1, 285:672]; m = np.minimum(np.median(o[:, 95:], 1).mean(1) / np.mean(SCENE), 1)[:, None, None] * np.float32(SCENE); i = np.abs(o - m).max(2) < 45; o[i] = np.broadcast_to(m, o.shape)[i]    # ombre unie, sauf sous le bras
         o = elle[1010 - Y1:1052 - Y1, 246:276]; o[:] = (o + POINTE[..., 3:] * (POINTE[..., :3] - o) + .5).astype(np.uint8)
+    if rangs: rangs(haut)
     v[Y0:Y1] = haut; v[H - n:] = elle
     p[29:691, 676:] = np.asarray(Image.fromarray(haut).resize((621, 662), Image.LANCZOS))[:, :604]; p[720 - n:, :694] = elle[:, :694]
     return v, p
@@ -194,10 +196,11 @@ def lire(source):
     return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', source, '-af', 'aresample=ochl=mono:rematrix_maxval=1', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout, np.float32)
 
 
-def son(source, cible, images):
+def son(source, cible, images, retouche=None):
     a = lire(source); b = lire(ICI + 'musique.flac'); voix = a - b[np.arange(len(a)) % len(b)]
     niveau = lambda x, q: np.quantile(np.sqrt((x[:len(x) // 2205 * 2205].reshape(-1, 2205) ** 2).mean(1)), q)
     assert niveau(voix, .04) < .3 * niveau(a, .04), f'ancienne musique mal soustraite : {source}'
+    if retouche: voix = retouche(voix)
     voix *= min(VOIX / niveau(voix, .7), .93 / np.abs(voix).max())
     voix = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-i', '-', '-af', f'atempo={ALLURE}', '-f', 'f32le', '-'], input=voix.tobytes(), capture_output=True, check=True).stdout, np.float32)
     n = round(images / 30 / ALLURE * SR); x = np.zeros(n, np.float32); x[:min(n, len(voix))] = voix[:n]
@@ -214,27 +217,38 @@ def ancienne(source):
 
 
 def ecrire(cible, l, h, piste, crf):
-    return subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{l}x{h}', '-r', str(30 * ALLURE), '-i', '-', '-i', piste, '-map', '0:v', '-map', '1:a', '-c:a', 'copy',
+    return subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{l}x{h}', '-r', str(30 * ALLURE), '-i', '-', *(['-i', piste, '-map', '0:v', '-map', '1:a', '-c:a', 'copy'] if piste else []),
                              '-vf', 'scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
                              '-c:v', 'libx264', '-threads', '1', '-preset', 'medium', '-tune', 'animation', '-crf', str(crf), '-g', '250', '-movflags', '+faststart', cible], stdin=subprocess.PIPE)
+
+
+def instant(n, coupure):
+    """âge des disques à l'image n ; pendant la mise en situation, ils repassent à l'envers puis à l'endroit (voir situations.py)"""
+    k = -1 if coupure is None else n - coupure; return (n if k < 0 else n - N if k >= N else coupure - 400 + (399 - k if k < 400 else k - 400)) / 30
+
+
+def images(source, v, coupure, quiz=None, debut=0):
+    """numéro et images habillées (verticale, PC) à partir de l'image debut ; coupure : première image de la mise en situation, ou None ; quiz : voir quiz.py"""
+    V, P, scene, toge, n = socle_vertical(v), socle_pc(v), Fond(SCENE), None, debut
+    lit = subprocess.Popen(['ffmpeg', '-v', 'error', '-threads', '1', '-i', source, '-vf', f'trim=start_frame={debut},scale=flags=accurate_rnd+full_chroma_int,format=rgb24', '-fps_mode', 'passthrough', '-f', 'rawvideo', '-'], stdout=subprocess.PIPE)
+    try:
+        while len(b := lit.stdout.read(W * H * 3)) == W * H * 3:
+            f = np.frombuffer(bytearray(b), np.uint8).reshape(H, W, 3); toge = toge or Toge(np.median(f[1190:1235, 90:180].reshape(-1, 3), 0))
+            if quiz: quiz.avant(f, n)
+            yield n, compose(f, instant(n, coupure), V, P, scene, toge, quiz and (lambda haut: quiz.rangs(haut, n))); n += 1
+        assert lit.wait() == 0, source
+    finally: lit.kill(); lit.wait()
 
 
 def habiller(source, v, coupure, travail):
     """source : vidéo verticale d'avant l'habillage ; coupure : première image de la mise en situation, ou None"""
     nom = v['f']; t = f'{travail}/{nom}'; assert ancienne(source), f'mise en page inconnue : {source}'
     total = int(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=nb_frames', '-of', 'csv=p=0', source], capture_output=True, text=True).stdout)
-    son(source, t + '.m4a', total); V, P, scene = socle_vertical(v), socle_pc(v), Fond(SCENE)
-    sorties = ecrire(t + '.mp4', W, H, t + '.m4a', 26), ecrire(t + '-pc.mp4', 1280, 720, t + '.m4a', 28); n = 0; toge = None
-    lit = subprocess.Popen(['ffmpeg', '-v', 'error', '-threads', '1', '-i', source, '-vf', 'scale=flags=accurate_rnd+full_chroma_int,format=rgb24', '-fps_mode', 'passthrough', '-f', 'rawvideo', '-'], stdout=subprocess.PIPE)
-    while len(b := lit.stdout.read(W * H * 3)) == W * H * 3:
-        # pendant la mise en situation, les disques repassent à l'envers puis à l'endroit (voir situations.py)
-        k = -1 if coupure is None else n - coupure; j = n if k < 0 else n - N if k >= N else coupure - 400 + (399 - k if k < 400 else k - 400)
-        f = np.frombuffer(bytearray(b), np.uint8).reshape(H, W, 3); toge = toge or Toge(np.median(f[1190:1235, 90:180].reshape(-1, 3), 0))
-        I = compose(f, j / 30, V, P, scene, toge)
+    son(source, t + '.m4a', total); sorties = ecrire(t + '.mp4', W, H, t + '.m4a', 26), ecrire(t + '-pc.mp4', 1280, 720, t + '.m4a', 28); n = 0
+    for n, I in images(source, v, coupure):
         for s, i in zip(sorties, I): s.stdin.write(i.tobytes())
         if n == 135: vues = I
-        n += 1
-    assert lit.wait() == 0 and n == total, nom
+    n += 1; assert n == total, nom
     for s in sorties: s.stdin.close(); assert s.wait() == 0, nom
     for s, i, taille in zip(('', '-pc'), vues, ((540, 960), (960, 540))):
         os.replace(f'{t}{s}.mp4', f'{VID}droit/{nom}{s}.mp4'); Image.fromarray(i).resize(taille, Image.LANCZOS).save(f'{VID}affiches/{nom}{s}.webp', 'WEBP', quality=82, method=6)
